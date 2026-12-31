@@ -239,6 +239,7 @@ class Compiler {
       }
       case 'mem': {
         const of = this.typeOf(n.of, env);
+        if (isOuterItem(n, of, env)) return of;
         if (of.t === 'list') {
           const field = of.of?.f?.[n.name];
           return field?.t === 'bool' ? of : { t: 'list', of: field ?? ANY };
@@ -273,7 +274,9 @@ class Compiler {
   /** A name or path as a state reference, or undefined when it has to be computed. @param {Ast} n @param {Env} env @returns {string | undefined} */
   quietRef(n, env) {
     if (n.k === 'mem') {
-      if (this.typeOf(n.of, env).t === 'list') return undefined;
+      const of = this.typeOf(n.of, env);
+      if (isOuterItem(n, of, env)) return this.quietRef(n.of, env);
+      if (of.t === 'list') return undefined;
       const base = this.quietRef(n.of, env);
       return base && `${base}/${n.name}`;
     }
@@ -1197,6 +1200,8 @@ function holds(n, kinds) {
 const ADDRESS = /^(https?:\/\/|\/data\/)/;
 /** @param {any[] | undefined} start @param {any[]} rest */
 const join = (start, rest) => start && [...start, ...rest];
+/** outer.item: the item of the list around this one, unless that item has a field called item. @param {Ast} n @param {Type} of @param {Env} env */
+const isOuterItem = (n, of, env) => !!env.outer && n.name === 'item' && n.of.k === 'name' && n.of.name === 'outer' && !of.f?.item;
 /** @param {Ast} n */
 const isUrl = (n) => n.k === 'str' && typeof n.parts[0] === 'string' && n.parts[0].startsWith('https://');
 /** Rows the person added, or that came with the site. @param {Ast} n */

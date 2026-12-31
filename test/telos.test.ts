@@ -176,6 +176,21 @@ costs = [{ by: "Ana", n: 3 }, { by: "Bo", n: 4 }, { by: "Ana", n: 5 }]
   assert.deepEqual(passages, ['8', '2', '4', '1']);
 });
 
+test('scope: outer.item is the item around the list, unless that item has a field called item', () => {
+  const passages = (source: string) => {
+    const { ui, state } = build(source);
+    return [...JSON.stringify(expand(ui, { state })).matchAll(/"([^"]*) votes"/g)].map((m) => m[1]);
+  };
+  const votes = 'votes = [{ spot: "Park" }, { spot: "Cafe" }, { spot: "Park" }]';
+  const count = '* places\n  # "{count(votes, spot == outer.item)} votes"';
+  assert.deepEqual(passages(`places = ["Park", "Cafe"]\n${votes}\n${count}`), ['2', '1']);
+  assert.deepEqual(passages(`places = [{ item: "Park" }, { item: "Cafe" }]\n${votes}\n${count}`), ['2', '1']);
+
+  const late = build(`places = []\n${votes}\n! "Load" { places = ["Park", "Cafe"] }\n${count}`);
+  const page = JSON.stringify(expand(late.ui, { state: { ...late.state, places: ['Park', 'Cafe'] } }));
+  assert.ok(page.includes('"2 votes"') && page.includes('"1 votes"'), page);
+});
+
 test('ask: the label may come before or after the choices', () => {
   assert.equal(ui('x = "a"\n? x "Pick" in ["a", "b"]').props.label, 'Pick');
   assert.equal(ui('x = "a"\n? x in ["a", "b"] "Pick"').props.label, 'Pick');
