@@ -107,6 +107,7 @@ pnpm build       # build the playground into dist/
 | `models/` | Model services |
 | `libraries/` | UI libraries |
 | `playground/` | A page for trying Telos |
+| `kit/` | The docs site, and a plugin with skills and tools for coding agents |
 | `test/` | Tests |
 
 ## License

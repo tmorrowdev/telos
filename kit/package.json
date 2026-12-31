@@ -1,0 +1,19 @@
+{
+  "name": "@telos/kit",
+  "version": "0.2.0",
+  "private": true,
+  "license": "BSD-3-Clause",
+  "description": "The Telos docs site, agent tools and skills, built from the compiler and prompt in this repo.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node build.ts",
+    "test": "node build.ts && node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "esbuild": "^0.25.0",
+    "vite": "^7.2.2",
+    "zod": "^3.23.8"
+  }
+}

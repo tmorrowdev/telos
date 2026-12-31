@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Telos docs</title>
+<meta name="claude:search" content="Documentation site for Telos, a language for software written by AI, rendered by your design system, and executed under your control. Readers edit source in a live playground drawn by two component libraries at once, learn the marks, state, trust, page, connection and chart syntax, and get tools for coding agents. Stone, black and brick reference page; a language reference or developer docs.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f2eee8);--mut:light-dark(#57514a,#b3aba1);--pan:light-dark(#fff,#221f1c);--line:light-dark(#bfb9b0,#443e38);--hot:light-dark(#b8321a,#ff8064);--fill:#c8371e;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1300px;margin:auto}
+h1,h2,h3{line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:14px}h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+pre{margin:0;overflow-x:auto;background:#141210;color:#f2eee8;padding:18px}pre,code,textarea,.big{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}pre,textarea{font-size:14px;line-height:1.6}code{font-size:.9em;overflow-wrap:anywhere}pre b{color:#ff8064;font-weight:600}pre i{color:#e8cf9b;font-style:normal}
+button,select{font:inherit;min-height:44px}button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-top:1px solid var(--line)}th{font-weight:700;border-top:3px solid var(--ink)}
+.try{background:none;border:0;padding:0;color:var(--hot);font-weight:700;display:block}.dark .try{color:#ff8064}
+.dark{background:#141210;color:#f2eee8}.dark pre{background:#25211d}summary{cursor:pointer;font-weight:700;padding:10px 0}.read{white-space:pre-wrap;max-height:520px;overflow:auto}.btn{background:var(--fill);color:#fff;border:0;font-weight:700;padding:0 22px}
+@media(max-width:600px){table{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:3px solid var(--ink);display:flex;gap:22px;align-items:center;padding:0 max(5vw,16px);overflow-x:auto;white-space:nowrap}.top a{flex:none;padding:13px 0;text-decoration:none;font-weight:500}.top a:first-child{font-weight:800;font-size:19px}.top a:hover{color:var(--hot)}
+.play{display:grid;gap:3px;background:var(--ink);border:3px solid var(--ink);margin-top:26px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"src src" "a b"}
+.src{grid-area:src;display:flex;flex-direction:column;background:#141210;color:#f2eee8}.bar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 14px;font-size:15px}.bar label{display:flex;gap:8px;align-items:center;font-weight:700}.bar select{border:0;background:transparent;color:inherit;font-weight:500;padding:0 4px;font-size:16px}.bar option{color:#141210;background:#fff}#about{color:#cfc7bc}
+#source{flex:1;min-height:250px;width:100%;border:0;background:#141210;color:#f2eee8;padding:6px 18px 14px;resize:vertical;white-space:pre;overflow:auto;font-size:16px;tab-size:2}#problems{margin:0;max-width:none;padding:10px 18px;white-space:pre-wrap;font-size:15px;background:#25211d;max-height:130px;overflow:auto}#problems[data-bad=true]{background:#5b1a0e}
+.pane{background:#fff;display:flex;flex-direction:column}.pane .bar{background:var(--pan)}.pane iframe{border:0;width:100%;flex:1 0 520px;background:#fff;color-scheme:light}#same{margin:12px 0 0;color:var(--mut);max-width:none}
+@media(min-width:1100px){.play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"src a b"}}
+@media(max-width:620px){.play{grid-template-columns:minmax(0,1fr);grid-template-areas:"src" "a" "b"}.pane iframe{flex-basis:440px}}
+</style>
+<nav class="top" aria-label="Sections"><a href="#top">Telos</a><a href="#marks">Marks</a><a href="#scale">Scale</a><a href="#place">Place</a><a href="#behavior">Behavior</a><a href="#trust">Trust</a><a href="#pages">Pages</a><a href="#connections">Connections</a><a href="#charts">Charts</a><a href="#libraries">Libraries</a><a href="#agents">For agents</a><a href="https://github.com/tmorrowdev/telos">GitHub</a></nav>
+<header class="band" id="top"><div class="in">
+<h1>A language for software written by AI, rendered by your design system, and executed under your control.</h1>
+<p style="margin-top:16px;font-size:19px">Write what something is for, and fixed rules turn it into a part from your library. Nothing the model writes runs as JavaScript. Edit the source and both sides follow.</p>
+<div class="play" id="play"><div class="src"><div class="bar"><label for="example">Example<select id="example"><option>To-do list</option></select></label><span id="about"></span></div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Telos source"></textarea><p id="problems" role="status">Loading</p></div>
+<div class="pane" style="grid-area:a"><div class="bar"><label for="lib-a">Drawn with<select id="lib-a"><option value="cre8">cre8</option><option value="html">Plain HTML</option></select></label></div><iframe id="pane-a" title="First preview"></iframe></div>
+<div class="pane" style="grid-area:b"><div class="bar"><label for="lib-b">Drawn with<select id="lib-b"><option value="html">Plain HTML</option><option value="cre8">cre8</option></select></label></div><iframe id="pane-b" title="Second preview"></iframe></div></div>
+<p id="same" role="status">Use one side and the other repeats it.</p>
+</div></header>
+
+<style>.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 32px}.marks div{border-top:3px solid var(--ink);padding:14px 0 24px}.big{display:block;font-weight:600;font-size:38px;line-height:1.2;color:var(--hot)}.marks p{margin:4px 0 0}</style>
+<section class="band" id="marks" style="background:var(--pan)"><div class="in"><h2>The mark says what you intend</h2><p>Start with an intent. The rest of the line says what it applies to.</p>
+<div class="marks">
+<div><code class="big">#</code><h3>Show</h3><p>Text, a number, a table, a chart</p></div><div><code class="big">?</code><h3>Ask</h3><p>Something the person fills in or picks</p></div><div><code class="big">!</code><h3>Act</h3><p>Something the person can do</p></div><div><code class="big">*</code><h3>Many</h3><p>Repeat over a list</p></div><div><code class="big">[ ]</code><h3>Surface</h3><p>A card or panel that holds things</p></div><div><code class="big">( )</code><h3>Stack</h3><p>A group with no surface of its own</p></div><div><code class="big">-&gt;</code><h3>When</h3><p>Show or do this only if something is true</p></div><div><code class="big">&lt;~</code><h3>Wait for</h3><p>A value from a web API or a model</p></div><div><code class="big">&amp;</code><h3>Connect</h3><p>Things tied to other things</p></div><div><code class="big">^</code><h3>Why</h3><p>A reason, a confidence or a source</p></div><div><code class="big">@</code><h3>Picture</h3><p>Described in words, or an address</p></div><div><code class="big">===</code><h3>Section</h3><p>A full-width stretch of page</p></div></div></div></section>
+
+<style>.sc div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.sc code{font-weight:600;color:var(--hot);font-size:18px}.sc span{line-height:1.15}.bt{display:inline-block;padding:9px 18px;font-weight:700}</style>
+<section class="band" id="scale"><div class="in"><h2>Repeat a mark to give it weight</h2><p>Weight is relative. The library decides the actual size, color and shape.</p>
+<div class="two"><div class="sc"><h3>Text</h3><div><code>#</code><span style="font-size:13.5px">Fine print</span></div><div><code>##</code><span>Body text</span></div><div><code>###</code><span style="font-size:24px;font-weight:700">A title</span></div><div><code>####</code><span style="font-size:54px;font-weight:800">$48,200</span></div></div>
+<div class="sc"><h3>Actions</h3><div><code>!</code><span><span class="bt" style="padding-left:0;color:var(--hot)">Quiet</span></span></div><div><code>!!</code><span><span class="bt" style="border:2px solid var(--ink)">Normal</span></span></div><div><code>!!!</code><span><span class="bt" style="background:var(--fill);color:#fff">The main action</span></span></div><h3 style="margin-top:22px">Lists</h3><div><code>*</code><span>Rows</span></div><div><code>**</code><span>Two across</span></div><div><code>***</code><span>Three across</span></div><div><code>****</code><span>A dense wall of cards</span></div></div></div>
+<p style="margin-top:22px"><strong>Coming from Markdown?</strong> The scale runs the other way. In Telos one <code>#</code> is the smallest text and four is the largest.</p>
+<h3 style="margin-top:30px">Tone joins the mark</h3><div class="two"><div><pre data-telos="tones">#+ "Good"   #! "Warning"   #- "Bad"   #? "Note"
+##! "Two items are running low."</pre></div><p>One <code>#</code> makes a small badge and two make a full message. <code>!-</code> marks an action as destructive.</p></div></div></section>
+
+<section class="band" id="place" style="background:var(--pan)"><div class="in"><h2>Position and data do the rest</h2>
+<div class="two"><div><h3>Place</h3><table><tr><th>Where you write it</th><th>What it means</th></tr><tr><td>Same line</td><td>Side by side, up to four</td></tr><tr><td>New line</td><td>Stacked</td></tr><tr><td>Indented</td><td>Inside the line above</td></tr><tr><td>Title first in <code>[ ]</code></td><td>The surface’s header</td></tr><tr><td>Only actions on the last line of <code>[ ]</code></td><td>The surface’s footer</td></tr></table></div>
+<div><h3>Touch</h3><table><tr><th>What you point at</th><th>What appears</th></tr><tr><td><code>?</code> on text</td><td>A field</td></tr><tr><td><code>?</code> on a number</td><td>A number box</td></tr><tr><td><code>?</code> on yes or no</td><td>A checkbox</td></tr><tr><td><code>?</code> on a date</td><td>A date picker</td></tr><tr><td><code>##</code> on a list of words</td><td>A list</td></tr><tr><td><code>##</code> on a list of objects</td><td>A table</td></tr></table></div></div>
+<h3 style="margin-top:34px">More ways to ask</h3><div class="two"><div><pre data-telos="asking" data-setup="size = &quot;M&quot;&#10;budget = 40&#10;stars = 4&#10;tags = [&quot;fast&quot;]&#10;note = &quot;&quot;">? size in ["S", "M", "L"] "Size"
+?? size in ["S", "M", "L"] "Every choice shown"
+? budget in 0..100 by 5 "Budget"
+? stars of 5 "Rating"
+? tags in ["fast", "quiet", "small"] "Choose several"
+?? note "Notes"</pre></div><table><tr><td>A menu</td></tr><tr><td>Every choice shown</td></tr><tr><td>A slider</td></tr><tr><td>A rating</td></tr><tr><td>Several choices, because <code>tags</code> is a list</td></tr><tr><td>A tall box for long text</td></tr></table></div>
+<h3 style="margin-top:34px">Intent words</h3><p>A word joined to a mark narrows its intent. <code>*</code> shows many things, and <code>*talk</code> says they are a conversation. The list is short on purpose: use one only when the data can’t show what you mean.</p><table><tr><th>Write</th><th>For</th></tr><tr><td><code>*steps</code></td><td>A plan, progress or log, in order</td></tr><tr><td><code>*talk</code></td><td>A conversation</td></tr><tr><td><code>*slides</code></td><td>Things to browse sideways</td></tr><tr><td><code>?tabs</code></td><td>Switching between views</td></tr><tr><td><code>#code</code></td><td>Code, or a command to copy</td></tr><tr><td><code>#prose</code></td><td>Longer text with its Markdown drawn</td></tr><tr><td><code>+ "More"</code></td><td>Folds away the lines under it</td></tr><tr><td><code>++ "Settings"</code></td><td>Opens the lines under it in a window</td></tr></table></div></section>
+
+<section class="band" id="behavior"><div class="in"><h2>Behavior sits beside what causes it</h2><div class="two"><div><h3>Memory or formula</h3><p>You don’t declare which names are state. A name that a question or an action changes is memory. A name that nothing changes is a formula, and it stays up to date by itself.</p><h3>Guards</h3><p><code>condition or stop "message"</code> ends the action and tells the person why.</p><h3>Telling and saving</h3><p><code>say "Saved"</code> shows a message, <code>copy text</code> copies, and <code>save list "tasks.csv"</code> downloads a file.</p><h3>On a clock</h3><p><code>every 1 { left &gt; 0 -&gt; left -= 1 }</code> repeats an action each second.</p></div>
+<div><pre data-telos="shop">price = 0
+goods = []
+total = sum(goods.price)
+
+[
+  ### "Prices"
+  ? price "Price in USD"   !!! "Add" {
+    price &gt; 0 or stop "Enter a price."
+    goods += { price: price }
+    price = 0
+    say "Added"
+  }
+  * goods
+    ## currency(price)   ! "Remove" { goods -= item }
+  else # "Nothing added yet."
+  #### currency(total)
+]</pre></div></div>
+<p style="margin-top:20px">Here <code>price</code> and <code>goods</code> are memory. <code>total</code> is a formula.</p></div></section>
+
+<style>.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px}</style>
+<section class="band dark" id="trust"><div class="in"><h2>Reasons, consent and a way back</h2><p>An interface written by a model has to say why, how sure it is and what will happen next.</p>
+<div class="trust"><div><h3>Why, how sure, where from</h3><pre data-telos="why" data-setup="sources = [{ title: &quot;City guide&quot;, url: &quot;https://example.com/guide&quot; }]">^ "It fits your budget"
+^ 0.8
+^ "City guide" "https://example.com/guide"
+^^ sources</pre></div><div><h3>Ask first, then allow undo</h3><pre data-telos="consent" data-setup="sent = no">!? "Send" "This emails 12 people." { sent = yes }
+sent -&gt; ## "Sent"
+undoable -&gt; ! "Undo" undo</pre></div><div><h3>What changed</h3><pre data-telos="changed" data-setup="sales = 48200&#10;lastMonth = 41000&#10;original = &quot;We open at nine.&quot;&#10;draft = &quot;We open at eight.&quot;">#### sales from lastMonth
+## draft from original</pre></div></div></div></section>
+
+<section class="band" id="pages" style="background:var(--pan)"><div class="in"><h2>Whole pages use sections and pictures</h2><div class="two"><div><pre data-telos="page">@logo "Halfmoon Coffee"   ! "Menu" "#menu"
+
+===== dark @ "a small coffee bar at dawn, seen from the street"
+#### "Coffee worth getting up for"
+!!! "See the menu" "#menu"
+
+==== soft "Menu"
+@@@ "latte art being poured, morning light"   (
+  ### "Roasted twelve steps from your cup"
+  "We roast on Tuesdays and Fridays."
+)
+
+=== foot
+"14 Mill Lane"</pre></div>
+<table><tr><th>Write</th><th>For</th></tr><tr><td><code>===</code> to <code>=====</code></td><td>A section. Longer means more space.</td></tr><tr><td><code>soft tint bold dark</code></td><td>Its background. These work on surfaces too: <code>[soft</code></td></tr><tr><td><code>foot</code></td><td>The page footer</td></tr><tr><td><code>"Menu"</code></td><td>The section’s name, for links such as <code>"#menu"</code></td></tr><tr><td><code>@</code> to <code>@@@@</code></td><td>A picture, thumbnail to panorama. On a section line it fills the section.</td></tr><tr><td><code>@logo</code></td><td>A wordmark, or a file and a name</td></tr><tr><td><code>~</code> to <code>~~~</code></td><td>A gap</td></tr></table></div>
+<p style="margin-top:22px">Words after <code>@</code> describe a picture to be made. A web address needs a second string saying what the picture shows. A logo and links above the first section become the site header, and a <code>=====</code> section with only words and actions is centered.</p></div></section>
+
+<section class="band" id="connections"><div class="in"><h2>Draw what is connected to what</h2><div class="two"><div><pre data-telos="flow" data-setup="visits = [{ from: &quot;Search&quot;, to: &quot;Shop&quot;, people: 60 }, { from: &quot;Email&quot;, to: &quot;Shop&quot;, people: 25 }, { from: &quot;Shop&quot;, to: &quot;Bag&quot;, people: 38 }, { from: &quot;Shop&quot;, to: &quot;Leave&quot;, people: 47 }]">&amp;&amp;flow visits by people "Where shoppers go"</pre>
+<pre data-telos="web" data-setup="ties = [{ from: &quot;Tokens&quot;, to: &quot;Themes&quot;, commits: 9 }, { from: &quot;Tokens&quot;, to: &quot;Docs&quot;, commits: 3 }, { from: &quot;Themes&quot;, to: &quot;Components&quot;, commits: 7 }]&#10;areas = [{ name: &quot;Tokens&quot;, kind: &quot;Design&quot; }, { name: &quot;Themes&quot;, kind: &quot;Design&quot; }, { name: &quot;Docs&quot;, kind: &quot;Words&quot; }, { name: &quot;Components&quot;, kind: &quot;Code&quot; }]">&amp;&amp;web ties by commits of areas "What changes together"</pre></div><div><p><code>&amp;web</code> is a network you can drag. <code>&amp;flow</code> shows movement from one place to the next. One to three <code>&amp;</code> marks set the height.</p><p>Rows need <code>from</code>, <code>to</code> and usually an amount. If yours are named differently, say which is which: <code>&amp;web orders from customer to product by qty</code>. <code>where</code> keeps some rows, and <code>of</code> supplies the things themselves. Repeated pairs are added up.</p></div></div></div></section>
+
+<section class="band" id="charts"><div class="in"><h2>Name the chart, keep the values live</h2><p>Charts use <a href="https://mermaid.js.org">Mermaid</a>’s words. Unlike Mermaid, labels go in quotes and a part takes any expression, so a chart follows whatever the person changes.</p><div class="two"><div><pre data-telos="charts" data-setup="sales = [{ month: &quot;Jan&quot;, revenue: 6200, target: 7000 }, { month: &quot;Feb&quot;, revenue: 7400, target: 7500 }, { month: &quot;Mar&quot;, revenue: 9100, target: 8000 }]&#10;costs = [{ name: &quot;Rent&quot;, amount: 1800 }, { name: &quot;Food&quot;, amount: 640 }, { name: &quot;Travel&quot;, amount: 310 }]&#10;skills = [{ name: &quot;Design&quot;, ann: 4 }, { name: &quot;Code&quot;, ann: 3 }, { name: &quot;Writing&quot;, ann: 5 }, { name: &quot;Research&quot;, ann: 2 }]">xychart "Revenue"
+  x-axis sales.month
+  y-axis "USD" 0 --&gt; 12000
+  bar "Actual" sales.revenue
+  line "Target" sales.target
+
+pie showData "Spending"
+  costs.name : costs.amount
+
+radar "Skills"
+  axis skills.name
+  curve "Ann" skills.ann
+  max 5</pre></div><div><pre data-telos="more-charts" data-setup="ideas = [{ name: &quot;Dark mode&quot;, effort: 0.3, value: 0.7 }, { name: &quot;New editor&quot;, effort: 0.8, value: 0.9 }, { name: &quot;Badges&quot;, effort: 0.4, value: 0.2 }]&#10;visits = [{ from: &quot;Search&quot;, to: &quot;Shop&quot;, people: 60 }, { from: &quot;Email&quot;, to: &quot;Shop&quot;, people: 25 }, { from: &quot;Shop&quot;, to: &quot;Bag&quot;, people: 38 }]&#10;sales = [{ month: &quot;Jan&quot;, revenue: 6200 }, { month: &quot;Feb&quot;, revenue: 7400 }]">quadrantChart "What to do first"
+  x-axis "Low effort" --&gt; "High effort"
+  y-axis "Low value" --&gt; "High value"
+  quadrant-2 "Do now"
+  ideas.name : [ideas.effort, ideas.value]
+
+sankey "Where visitors go"
+  visits.from, visits.to, visits.people
+
+table sales "Every sale"</pre></div></div>
+<table style="margin-top:22px"><tr><th>To show</th><th>Write</th></tr><tr><td>Change over time, or amounts side by side</td><td><code>xychart</code> with <code>bar</code> and <code>line</code></td></tr><tr><td>Shares of a whole</td><td><code>pie</code></td></tr><tr><td>A few things scored the same way</td><td><code>radar</code></td></tr><tr><td>Things placed by two judgements</td><td><code>quadrantChart</code></td></tr><tr><td>Amounts moving from one thing to the next</td><td><code>sankey</code>, or <code>&amp;flow</code> to filter the rows</td></tr><tr><td>The rows themselves</td><td><code>table</code></td></tr></table>
+<h3 style="margin-top:28px">Play a diagram through time</h3><div class="two"><div><pre data-telos="through-time" data-setup="moves = [{ from: &quot;Visit&quot;, to: &quot;Sign up&quot;, month: 1, users: 380 }, { from: &quot;Visit&quot;, to: &quot;Sign up&quot;, month: 6, users: 500 }, { from: &quot;Sign up&quot;, to: &quot;Paid&quot;, month: 1, users: 90 }, { from: &quot;Sign up&quot;, to: &quot;Paid&quot;, month: 6, users: 196 }]">now = 1
+playing = no
+every 1 { playing -&gt; { now += 1  now &gt;= 6 -&gt; playing = no } }
+! play { now &gt;= 6 -&gt; now = 1  playing = not playing }
+
+[
+  !!! if(playing, "Pause", "Play") play   ? now in 1..6 "Month"
+  &amp;&amp;&amp;flow moves by users where month &lt;= now "From visit to paid"
+]</pre></div><p>The slider and the clock change the same name, and the diagram moves smoothly from one state to the next. Tabs, sliders and menus filter a diagram the same way.</p></div></div></section>
+
+<section class="band" id="libraries" style="background:var(--pan)"><div class="in"><h2>Draw it with your own library</h2><p>Telos compiles to a tree of roles with every value filled in. A library draws each role. The language, state, actions and undo are shared, so a running app can change library without losing anything.</p>
+<table><tr><th>Your library is</th><th>Provide</th><th>Copy from</th></tr><tr><td>Custom elements or HTML</td><td><code>defineLibrary(name, catalog, table)</code></td><td><code>libraries/html.js</code></td></tr><tr><td>React or another framework</td><td><code>{ name, render(root, send, onError) }</code></td><td>The <code>Library</code> type in <code>core/library.js</code></td></tr></table><p style="margin-top:18px">Telos comes with cre8 web components and plain HTML. Add yours to <code>playground/libraries.js</code> to pick it in the <a href="https://github.com/tmorrowdev/telos">repo</a>’s playground.</p><details data-read="./roles.md"><summary>Every role and its values</summary><pre class="read">Loading</pre></details></div></section>
+
+<section class="band dark" id="agents"><div class="in"><h2>Give Telos to an agent</h2><p>The plugin has two skills and three tools. The tools run the real compiler on your computer.</p>
+<table><tr><td><code>telos-write</code></td><td>Skill: turn a request into checked Telos</td></tr><tr><td><code>telos-renderer</code></td><td>Skill: map Telos to another component library</td></tr><tr><td><code>telos_validate</code></td><td>Tool: every problem with its line, or what the source became</td></tr><tr><td><code>telos_render</code></td><td>Tool: a local address where the app runs, in one library or two side by side</td></tr><tr><td><code>telos_reference</code></td><td>Tool: the language by topic, and complete examples</td></tr></table>
+<h3 style="margin-top:30px">No plugin?</h3><p>Paste the reference into any model. It is cut from the guide Telos gives its own model.</p><button class="btn" data-copy="./language.md">Copy the language reference</button><details data-read="./language.md" style="margin-top:14px"><summary>Read the language reference</summary><pre class="read">Loading</pre></details></div></section>
+<footer class="band" style="padding-block:28px"><div class="in">Telos docs. Every example with a Try it button runs in the playground above.</div></footer>
+<script type="module" src="./page.js"></script>
+</body></html>
