@@ -1,0 +1,146 @@
+/* cre8: its tokens under Telos's names, and the spacing its components need here. */
+[data-library='cre8'],
+[data-library='cre8'] [data-mode='inverse'] {
+  --telos-border-radius-container: var(--cre8-border-radius-container);
+  --telos-border-radius-field: var(--cre8-border-radius-field);
+  --telos-border-radius-pill: var(--cre8-border-radius-pill);
+  --telos-border-radius-small: var(--cre8-border-radius-small);
+  --telos-chart-1: var(--cre8-chart-1);
+  --telos-chart-2: var(--cre8-chart-2);
+  --telos-chart-3: var(--cre8-chart-3);
+  --telos-chart-4: var(--cre8-chart-4);
+  --telos-chart-5: var(--cre8-chart-5);
+  --telos-chart-6: var(--cre8-chart-6);
+  --telos-color-bg-brand-strong: var(--cre8-color-bg-brand-strong);
+  --telos-color-bg-brand-xstrong: var(--cre8-color-bg-brand-xstrong);
+  --telos-color-bg-default: var(--cre8-color-bg-default);
+  --telos-color-bg-error: var(--cre8-color-bg-error);
+  --telos-color-bg-error-strong: var(--cre8-color-bg-error-strong);
+  --telos-color-bg-moderate: var(--cre8-color-bg-moderate);
+  --telos-color-bg-opacity-default: var(--cre8-color-bg-opacity-default);
+  --telos-color-bg-strong: var(--cre8-color-bg-strong);
+  --telos-color-bg-subtle: var(--cre8-color-bg-subtle);
+  --telos-color-bg-success: var(--cre8-color-bg-success);
+  --telos-color-bg-success-strong: var(--cre8-color-bg-success-strong);
+  --telos-color-border-active-outline: var(--cre8-color-border-active-outline);
+  --telos-color-border-brand: var(--cre8-color-border-brand);
+  --telos-color-border-default: var(--cre8-color-border-default);
+  --telos-color-border-strong: var(--cre8-color-border-strong);
+  --telos-color-content-brand: var(--cre8-color-content-brand);
+  --telos-color-content-default: var(--cre8-color-content-default);
+  --telos-color-content-error: var(--cre8-color-content-error);
+  --telos-color-content-knockout: var(--cre8-color-content-knockout);
+  --telos-color-content-link: var(--cre8-color-content-link);
+  --telos-color-content-subtle: var(--cre8-color-content-subtle);
+  --telos-focus-ring-color: var(--cre8-focus-ring-color);
+  --telos-font-family-base: var(--cre8-font-family-base);
+  --telos-font-family-mono: var(--cre8-font-family-mono);
+  --telos-spacing-12: var(--cre8-spacing-12);
+  --telos-spacing-120: var(--cre8-spacing-120);
+  --telos-spacing-14: var(--cre8-spacing-14);
+  --telos-spacing-16: var(--cre8-spacing-16);
+  --telos-spacing-24: var(--cre8-spacing-24);
+  --telos-spacing-32: var(--cre8-spacing-32);
+  --telos-spacing-4: var(--cre8-spacing-4);
+  --telos-spacing-40: var(--cre8-spacing-40);
+  --telos-spacing-64: var(--cre8-spacing-64);
+  --telos-spacing-8: var(--cre8-spacing-8);
+}
+.surface :is(cre8-layout-container, cre8-card, cre8-grid-item, telos-section) > * + * {
+  margin-top: 12px;
+}
+.surface :is(cre8-text-passage, cre8-inline-alert) {
+  display: block;
+}
+.surface cre8-badge {
+  display: block;
+  width: fit-content;
+}
+.surface cre8-text-passage + cre8-progress-meter {
+  margin-top: 4px;
+}
+@media (min-width: 768px) {
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item:not(:has(> :is(cre8-button, cre8-danger-button):only-child)) {
+      flex: 1 1 0;
+      min-width: 0;
+  }
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item {
+      align-self: center;
+  }
+  .surface cre8-grid > cre8-grid-item:has(> :is(cre8-button, cre8-danger-button):only-child) {
+      flex: none;
+      width: auto;
+  }
+  .surface cre8-grid:has(> cre8-grid-item > :is(cre8-field, cre8-select, cre8-date-picker)) > cre8-grid-item:nth-child(n) {
+      align-self: end;
+  }
+}
+.surface telos-section > cre8-heading + cre8-text-passage {
+  margin-top: var(--telos-spacing-12);
+}
+.surface telos-section :is(cre8-text-passage, cre8-heading) {
+  max-width: 65ch;
+}
+.surface telos-section[place='lead'] > cre8-heading {
+  max-width: none;
+}
+telos-section[place='lead'] > cre8-heading {
+  text-align: center;
+}
+telos-section[place='lead'] > cre8-heading {
+  text-wrap: balance;
+}
+.surface cre8-heading {
+  display: block;
+}
+.surface telos-section[place='lead'] > :is(cre8-button, cre8-button-group) {
+  display: block;
+  width: fit-content;
+}
+telos-page cre8-grid-item > :is(cre8-card, telos-surface):only-child,
+telos-page cre8-grid-item > telos-surface:only-child > cre8-card {
+  height: 100%;
+}
+telos-surface[tone='soft'] > cre8-card {
+  --cre8-card-bg: var(--telos-color-bg-subtle);
+}
+telos-surface[tone='tint'] > cre8-card {
+  --cre8-card-bg: var(--tint);
+}
+telos-surface[tone='bold'] > cre8-card {
+  --cre8-card-bg: var(--deep);
+}
+@media (min-width: 768px) {
+  .surface telos-section[place='foot'] > cre8-grid > cre8-grid-item,
+  .surface telos-section > cre8-grid:has(> cre8-grid-item > telos-picture:only-child) > cre8-grid-item {
+      align-self: center;
+  }
+}
+.surface :is(cre8-layout-container, cre8-card, telos-section, telos-step, telos-said) > :is(cre8-button, cre8-danger-button) {
+  display: block;
+  width: fit-content;
+}
+telos-line > cre8-grid-item {
+  display: block;
+  min-width: 0;
+}
+telos-line[by='picture'] > :is(:first-child, :has(> :is(cre8-button, cre8-danger-button, .button):only-child)) {
+  flex: none;
+}
+.surface cre8-grid:not([gap]) {
+  display: flow-root;
+}
+.surface cre8-grid:not([gap]) > cre8-grid-item {
+  padding: var(--telos-spacing-12);
+}
+.surface cre8-grid[variant='side-by-side']:has(> cre8-grid-item > :is(cre8-button, cre8-danger-button):only-child) > cre8-grid-item:not(:has(> :is(cre8-button, cre8-danger-button):only-child)) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.surface cre8-grid[variant='side-by-side'] > cre8-grid-item:has(> :is(cre8-button, cre8-danger-button):only-child) {
+  flex: none;
+  width: auto;
+}
+.surface cre8-grid[variant='side-by-side']:has(> cre8-grid-item > :is(cre8-field, cre8-select, cre8-date-picker)) > cre8-grid-item:nth-child(n) {
+  align-self: end;
+}

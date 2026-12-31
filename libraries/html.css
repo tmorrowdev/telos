@@ -1,0 +1,136 @@
+/* The HTML library. */
+[data-library='html'] {
+  font-family: var(--telos-font-family-base, inherit);
+  line-height: 1.5;
+}
+[data-library='html'] :is(h1, h2, h3, h4, h5, h6, p, ul, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+[data-library='html'] .stack {
+  display: grid;
+  gap: var(--telos-spacing-16);
+  align-content: start;
+}
+[data-library='html'] .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--telos-spacing-8);
+}
+[data-library='html'] .grid {
+  display: grid;
+  gap: var(--telos-spacing-16);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+[data-library='html'] .grid:has(> .stack > .field) {
+  align-items: end;
+}
+[data-library='html'] .grid > .stack > .card:only-child {
+  height: 100%;
+}
+[data-library='html'] [place='lead'] .row {
+  justify-content: center;
+}
+[data-library='html'] .card {
+  background: var(--telos-color-bg-default);
+  padding: var(--telos-spacing-24);
+  border: 1px solid var(--telos-color-border-default);
+}
+[data-library='html'] .small {
+  font-size: 0.8125rem;
+  color: var(--telos-color-content-subtle);
+}
+[data-library='html'] :is(.button, input, select) {
+  min-height: 2.5rem;
+  padding: var(--telos-spacing-8) var(--telos-spacing-12);
+  font: inherit;
+  color: inherit;
+  background: var(--telos-color-bg-default);
+  border: 1px solid var(--telos-color-border-strong);
+}
+[data-library='html'] .button.primary {
+  color: var(--telos-color-content-knockout);
+  background: var(--telos-color-bg-brand-strong);
+}
+[data-library='html'] .button.danger {
+  color: var(--telos-color-content-knockout);
+  background: var(--telos-color-bg-error-strong);
+}
+[data-library='html'] :is(.display-small, .display-default) {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+[data-library='html'] .button.tertiary {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+}
+[data-library='html'] .button.danger.tertiary {
+  color: var(--telos-color-content-error, var(--telos-color-bg-error-strong));
+}
+[data-library='html'] .field {
+  display: grid;
+  gap: var(--telos-spacing-4);
+}
+[data-library='html'] .tick {
+  display: flex;
+  align-items: center;
+  gap: var(--telos-spacing-8);
+}
+[data-library='html'] .tick input {
+  min-height: 0;
+}
+[data-library='html'] :is(.note, .badge) {
+  width: fit-content;
+  padding: var(--telos-spacing-4) var(--telos-spacing-8);
+  border: 1px solid var(--telos-color-border-strong);
+}
+[data-library='html'] :is(.note, .badge).error {
+  background: var(--telos-color-bg-error);
+}
+[data-library='html'] :is(.note, .badge).success {
+  background: var(--telos-color-bg-success);
+}
+[data-library='html'] :is(table, progress) {
+  width: 100%;
+  border-collapse: collapse;
+}
+[data-library='html'] :is(th, td) {
+  padding: var(--telos-spacing-8);
+  text-align: start;
+  border-bottom: 1px solid var(--telos-color-border-default);
+}
+telos-line[by='picture'] > :has(> .button:only-child) {
+  flex: none;
+}
+[data-library='html'] telos-section > :is(p, h1, h2, h3, h4, h5, h6) {
+  max-width: 65ch;
+}
+[data-library='html'] telos-section[place='lead'] > :is(h1, h2, h3, h4, h5, h6) {
+  max-width: none;
+  text-wrap: balance;
+}
+[data-library='html'] :is(.card, .button, .note, .badge, input, select) {
+  border-radius: var(--telos-border-radius-field);
+}
+telos-surface[tone='soft'] > .card {
+  background: var(--telos-color-bg-subtle);
+}
+telos-surface[tone='tint'] > .card {
+  background: var(--tint);
+}
+telos-surface[tone='bold'] > .card {
+  background: var(--deep);
+}
+[data-library='html'] hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--telos-color-border-default);
+}
+[data-library='html'] a.button:not(.tertiary) {
+  text-decoration: none;
+}

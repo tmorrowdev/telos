@@ -1,0 +1,3141 @@
+{
+ "$id": "telos-roles",
+ "x-native-events": [
+  "click",
+  "dblclick",
+  "contextmenu",
+  "mousedown",
+  "mouseup",
+  "mouseenter",
+  "mouseleave",
+  "mouseover",
+  "mouseout",
+  "mousemove",
+  "pointerdown",
+  "pointerup",
+  "pointerenter",
+  "pointerleave",
+  "touchstart",
+  "touchend",
+  "touchmove",
+  "touchcancel",
+  "keydown",
+  "keyup",
+  "keypress",
+  "focus",
+  "blur",
+  "focusin",
+  "focusout",
+  "input",
+  "change",
+  "submit",
+  "reset",
+  "invalid",
+  "select",
+  "scroll",
+  "wheel",
+  "resize",
+  "copy",
+  "cut",
+  "paste",
+  "drag",
+  "dragstart",
+  "dragend",
+  "dragenter",
+  "dragleave",
+  "dragover",
+  "drop",
+  "load",
+  "error"
+ ],
+ "$defs": {
+  "components": {
+   "ui-danger-button": {
+    "type": "object",
+    "x-category": "Actions",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-danger-button"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "variant": {
+        "type": "string",
+        "enum": [
+         "primary",
+         "secondary",
+         "tertiary"
+        ],
+        "x-kind": "attribute"
+       },
+       "href": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "target": {
+        "type": "string",
+        "enum": [
+         "_blank",
+         "_self",
+         "_parent",
+         "_top"
+        ],
+        "x-kind": "attribute"
+       },
+       "rel": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "svg": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "size": {
+        "type": "string",
+        "enum": [
+         "sm",
+         "lg"
+        ],
+        "x-kind": "attribute"
+       },
+       "loading": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "inverted": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "type": {
+        "type": "string",
+        "enum": [
+         "button",
+         "submit",
+         "reset"
+        ],
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "iconRotateDegree": {
+        "type": "number",
+        "x-kind": "property"
+       },
+       "iconFlipDirection": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "iconPosition": {
+        "type": "string",
+        "enum": [
+         "before",
+         "after"
+        ],
+        "x-kind": "property"
+       },
+       "hideText": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fullWidth": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "loadingComplete": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "ariaLive": {
+        "type": "string",
+        "enum": [
+         "polite",
+         "assertive"
+        ],
+        "x-kind": "property"
+       },
+       "buttonAriaExpanded": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-date-picker": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-date-picker"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "autocomplete": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "pattern": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "placeholder": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "max": {
+        "type": [
+         "string",
+         "number"
+        ],
+        "x-kind": "attribute"
+       },
+       "min": {
+        "type": [
+         "string",
+         "number"
+        ],
+        "x-kind": "attribute"
+       },
+       "maxlength": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "readonly": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "type": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "hasShortcuts": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaLive": {
+        "type": "string",
+        "enum": [
+         "polite",
+         "assertive"
+        ],
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "validationAriaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fieldNote": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-field-note"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": true
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "fieldNote": "Container for optional field note content"
+    }
+   },
+   "ui-layout-container": {
+    "type": "object",
+    "x-category": "Layout",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-layout-container"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fullHeight": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-accordion"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-alert"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-badge"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-breadcrumbs"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-button-group"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-card"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-chart"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-checkbox-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-container-grid"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-danger-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-date-picker"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-divider"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-dropdown"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-feature"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-field-note"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-form"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-grid"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-heading"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-hero"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-inline-alert"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-layout-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-layout-section"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-linelength-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-loading-spinner"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-logo"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-modal"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-multi-select"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-page-header"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-pagination"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-percent-bar"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-popover"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-progress-meter"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-progress-steps"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-radio-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-remove-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-section"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-select"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-select-tile-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-skeleton-loader"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-split-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-table"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-table-object"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tabs"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tertiary-nav"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-passage"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-badge",
+       "ui-button",
+       "ui-button-group",
+       "ui-card",
+       "ui-chart",
+       "ui-checkbox-field",
+       "ui-danger-button",
+       "ui-date-picker",
+       "ui-divider",
+       "ui-field",
+       "ui-grid",
+       "ui-heading",
+       "ui-inline-alert",
+       "ui-layout-container",
+       "ui-list",
+       "ui-progress-meter",
+       "ui-radio-field",
+       "ui-select",
+       "ui-table",
+       "ui-text-passage"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-grid": {
+    "type": "object",
+    "x-category": "Layout",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-grid"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "variant": {
+        "type": "string",
+        "enum": [
+         "side-by-side",
+         "2up",
+         "3up",
+         "1-3up",
+         "4up",
+         "1-4up",
+         "1-2-4up",
+         "2-4-6up"
+        ],
+        "x-kind": "attribute"
+       },
+       "gap": {
+        "type": "string",
+        "enum": [
+         "sm",
+         "lg",
+         "none"
+        ],
+        "x-kind": "attribute"
+       },
+       "break": {
+        "type": "string",
+        "enum": [
+         "faster",
+         "slower"
+        ],
+        "x-kind": "attribute"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-grid-item"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-grid-item"
+      ],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-grid-item": {
+    "type": "object",
+    "x-category": "Layout",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-grid-item"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fullHeight": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-accordion"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-alert"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-badge"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-breadcrumbs"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-button-group"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-card"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-chart"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-checkbox-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-container-grid"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-danger-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-date-picker"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-divider"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-dropdown"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-feature"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-field-note"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-form"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-grid"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-heading"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-hero"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-inline-alert"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-layout-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-layout-section"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-linelength-container"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-loading-spinner"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-logo"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-modal"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-multi-select"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-page-header"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-pagination"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-percent-bar"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-popover"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-progress-meter"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-progress-steps"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-radio-field"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-remove-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-section"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-select"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-select-tile-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-skeleton-loader"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-split-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-table"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-table-object"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tabs"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tertiary-nav"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-passage"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-badge",
+       "ui-button",
+       "ui-button-group",
+       "ui-card",
+       "ui-chart",
+       "ui-checkbox-field",
+       "ui-danger-button",
+       "ui-date-picker",
+       "ui-divider",
+       "ui-field",
+       "ui-grid",
+       "ui-heading",
+       "ui-inline-alert",
+       "ui-layout-container",
+       "ui-list",
+       "ui-progress-meter",
+       "ui-radio-field",
+       "ui-select",
+       "ui-table",
+       "ui-text-passage"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-card": {
+    "type": "object",
+    "x-category": "Layout",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-card"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "variant": {
+        "type": "string",
+        "enum": [
+         "bare",
+         "compact",
+         "horizontal",
+         "horizontal-bare"
+        ],
+        "x-kind": "attribute"
+       },
+       "align": {
+        "type": "string",
+        "enum": [
+         "center"
+        ],
+        "x-kind": "attribute"
+       },
+       "fullHeight": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "default": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-accordion"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-alert"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-badge"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button-group"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-chart"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-checkbox-field"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-container"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-danger-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-date-picker"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-divider"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-dropdown"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-feature"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-field"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-field-note"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-form"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-grid"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-heading"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-icon"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-inline-alert"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link-list"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-list"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-loading-spinner"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-multi-select"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-percent-bar"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-popover"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-progress-meter"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-radio-field"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-remove-tag"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-select"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-select-tile-list"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-skeleton-loader"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-split-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-table"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-table-object"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tabs"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tag"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tag-list"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-passage"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tooltip"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [
+         "ui-badge",
+         "ui-button",
+         "ui-button-group",
+         "ui-chart",
+         "ui-checkbox-field",
+         "ui-danger-button",
+         "ui-date-picker",
+         "ui-divider",
+         "ui-field",
+         "ui-grid",
+         "ui-heading",
+         "ui-inline-alert",
+         "ui-list",
+         "ui-progress-meter",
+         "ui-radio-field",
+         "ui-select",
+         "ui-table",
+         "ui-text-passage"
+        ],
+        "x-accepts-text": true
+       },
+       "header": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-badge"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button-group"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-chart"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-danger-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-feature"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-heading"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-icon"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-logo"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-split-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tag"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-passage"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [
+         "ui-badge",
+         "ui-button",
+         "ui-button-group",
+         "ui-chart",
+         "ui-danger-button",
+         "ui-heading",
+         "ui-text-passage"
+        ],
+        "x-accepts-text": true
+       },
+       "footer": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-badge"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-button-group"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-danger-button"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-divider"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tag"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-tag-list"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-passage"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [
+         "ui-badge",
+         "ui-button",
+         "ui-button-group",
+         "ui-danger-button",
+         "ui-divider",
+         "ui-text-passage"
+        ],
+        "x-accepts-text": true
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "header": "(Optional) Content in the card's header",
+     "footer": "(Optional) Content in the card's footer"
+    }
+   },
+   "ui-heading": {
+    "type": "object",
+    "x-category": "Typography",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-heading"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "display-default",
+         "display-small",
+         "headline-large",
+         "headline-default",
+         "headline-small",
+         "title-xlarge",
+         "title-large",
+         "title-default",
+         "title-small",
+         "label-large",
+         "label-default",
+         "label-small",
+         "meta-large",
+         "meta-default",
+         "meta-small"
+        ],
+        "x-kind": "attribute"
+       },
+       "inverted": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "tagVariant": {
+        "type": "string",
+        "enum": [
+         "h1",
+         "h2",
+         "h3",
+         "h4",
+         "h5",
+         "h6"
+        ],
+        "x-kind": "property"
+       },
+       "brandColor": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-badge"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-badge"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-text-passage": {
+    "type": "object",
+    "x-category": "Typography",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-text-passage"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "inverted": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "size": {
+        "type": "string",
+        "enum": [
+         "large",
+         "small",
+         "default"
+        ],
+        "x-kind": "attribute"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-badge"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-divider"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-heading"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-inline-alert"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-badge",
+       "ui-divider",
+       "ui-heading",
+       "ui-inline-alert",
+       "ui-list"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-badge": {
+    "type": "object",
+    "x-category": "Feedback",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-badge"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "error",
+         "info",
+         "warning",
+         "success",
+         "attention"
+        ],
+        "x-kind": "attribute"
+       },
+       "variant": {
+        "type": "string",
+        "enum": [
+         "light",
+         "white"
+        ],
+        "x-kind": "attribute"
+       },
+       "svg": {
+        "type": "string",
+        "x-kind": "attribute"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-inline-alert": {
+    "type": "object",
+    "x-category": "Feedback",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-inline-alert"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "variant": {
+        "type": "string",
+        "enum": [
+         "subtle",
+         "transparent"
+        ],
+        "x-kind": "attribute"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "error",
+         "info",
+         "neutral",
+         "warning",
+         "success",
+         "attention",
+         "help"
+        ],
+        "x-kind": "attribute"
+       },
+       "iconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fullWidth": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "iconTitle": {
+        "type": "string",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-heading"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-passage"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-heading",
+       "ui-text-passage"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-divider": {
+    "type": "object",
+    "x-category": "Layout",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-divider"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "variant": {
+        "type": "string",
+        "enum": [
+         "horizontal",
+         "vertical"
+        ],
+        "x-kind": "attribute"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "brand",
+         "knockout"
+        ],
+        "x-kind": "attribute"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-button": {
+    "type": "object",
+    "x-category": "Actions",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-button"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "variant": {
+        "type": "string",
+        "enum": [
+         "primary",
+         "secondary",
+         "tertiary"
+        ],
+        "x-kind": "attribute"
+       },
+       "neutral": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "inverse": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "href": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "target": {
+        "type": "string",
+        "enum": [
+         "_blank",
+         "_self",
+         "_parent",
+         "_top"
+        ],
+        "x-kind": "attribute"
+       },
+       "rel": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "svg": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "size": {
+        "type": "string",
+        "enum": [
+         "sm",
+         "lg",
+         "md"
+        ],
+        "x-kind": "attribute"
+       },
+       "loading": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "type": {
+        "type": "string",
+        "enum": [
+         "button",
+         "submit",
+         "reset"
+        ],
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "iconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "iconRotateDegree": {
+        "type": "number",
+        "x-kind": "property"
+       },
+       "iconFlipDirection": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "iconPosition": {
+        "type": "string",
+        "enum": [
+         "before",
+         "after"
+        ],
+        "x-kind": "property"
+       },
+       "hideText": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fullWidth": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "loadingComplete": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "ariaLive": {
+        "type": "string",
+        "enum": [
+         "polite",
+         "assertive"
+        ],
+        "x-kind": "property"
+       },
+       "splitButtonType": {
+        "type": "string",
+        "enum": [
+         "text",
+         "caret"
+        ],
+        "x-kind": "property"
+       },
+       "buttonAriaExpanded": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "before": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-icon"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-loading-spinner"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": false
+       },
+       "after": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-icon"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-loading-spinner"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": false
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "before": "Content rendered before the button text, such as an icon",
+     "after": "Content rendered after the button text, such as an icon"
+    }
+   },
+   "ui-button-group": {
+    "type": "object",
+    "x-category": "Actions",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-button-group"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "orientation": {
+        "type": "string",
+        "enum": [
+         "responsive-full-width"
+        ],
+        "x-kind": "attribute"
+       },
+       "gap": {
+        "type": "string",
+        "enum": [
+         "sm"
+        ],
+        "x-kind": "attribute"
+       },
+       "fullWidth": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-danger-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-dropdown"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-popover"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-split-button"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-button",
+       "ui-danger-button"
+      ],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-field": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-field"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "autocomplete": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "pattern": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "placeholder": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "max": {
+        "type": [
+         "string",
+         "number"
+        ],
+        "x-kind": "attribute"
+       },
+       "min": {
+        "type": [
+         "string",
+         "number"
+        ],
+        "x-kind": "attribute"
+       },
+       "maxlength": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "readonly": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "type": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaLive": {
+        "type": "string",
+        "enum": [
+         "polite",
+         "assertive"
+        ],
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "validationAriaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fieldNote": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-field-note"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": true
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "fieldNote": "Container for optional field note content"
+    }
+   },
+   "ui-select": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-select"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "items": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "required": [
+            "label",
+            "value"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "type": "string"
+            },
+            "value": {
+             "type": [
+              "string",
+              "number"
+             ]
+            }
+           }
+          },
+          {
+           "type": "object",
+           "required": [
+            "optGroupLabel",
+            "options"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "optGroupLabel": {
+             "type": "string"
+            },
+            "options": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "required": [
+               "label",
+               "value"
+              ],
+              "additionalProperties": false,
+              "properties": {
+               "label": {
+                "type": "string"
+               },
+               "value": {
+                "type": [
+                 "string",
+                 "number"
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         ]
+        },
+        "x-kind": "attribute"
+       },
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "validationAriaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "type": {
+        "type": "string",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fieldNote": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-field-note"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": true
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/NativeEventName"
+        },
+        {
+         "enum": [
+          "change"
+         ]
+        }
+       ]
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "fieldNote": "Container for optional field note content"
+    },
+    "x-events": {
+     "change": {
+      "detail": {}
+     }
+    }
+   },
+   "ui-checkbox-field": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-checkbox-field"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "value": {
+           "type": "string"
+          },
+          "checked": {
+           "type": "boolean"
+          },
+          "disabled": {
+           "type": "boolean"
+          },
+          "required": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "label"
+         ],
+         "additionalProperties": false
+        },
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteIconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteKnockout": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fieldNoteIsSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fieldNoteIsError": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-checkbox-field-item"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-checkbox-field-item"
+      ],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-checkbox-field-item": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-checkbox-field-item"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "checked": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "errorText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "errorNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successText": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "successNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "validationAriaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteIconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "type": {
+        "type": "string",
+        "x-kind": "property"
+       }
+      }
+     },
+     "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "fieldNote": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "$ref": "#/$defs/components/cre8-field-note"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-link"
+          },
+          {
+           "$ref": "#/$defs/components/cre8-text-link"
+          },
+          {
+           "type": "string"
+          }
+         ]
+        },
+        "x-accepts": [],
+        "x-accepts-text": true
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/NativeEventName"
+        },
+        {
+         "enum": [
+          "change"
+         ]
+        }
+       ]
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-slot-descriptions": {
+     "fieldNote": "Container for optional field note content"
+    },
+    "x-events": {
+     "change": {
+      "detail": {}
+     }
+    }
+   },
+   "ui-radio-field": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-radio-field"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "value": {
+           "type": "string"
+          },
+          "checked": {
+           "type": "boolean"
+          },
+          "disabled": {
+           "type": "boolean"
+          },
+          "required": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "label"
+         ],
+         "additionalProperties": false
+        },
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteIconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteKnockout": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-radio-field-item"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-radio-field-item"
+      ],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-radio-field-item": {
+    "type": "object",
+    "x-category": "Forms",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-radio-field-item"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "checked": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "disabled": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "required": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "ariaDescribedBy": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNote": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteIconName": {
+        "type": "string",
+        "x-kind": "property"
+       },
+       "fieldNoteKnockout": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "fieldNoteIsError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isError": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "isSuccess": {
+        "type": "boolean",
+        "x-kind": "property"
+       },
+       "type": {
+        "type": "string",
+        "x-kind": "property"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-progress-meter": {
+    "type": "object",
+    "x-category": "Feedback",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-progress-meter"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "status": {
+        "type": "string",
+        "enum": [
+         "error",
+         "warning",
+         "success"
+        ],
+        "x-kind": "attribute"
+       },
+       "knockout": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "max": {
+        "type": "number",
+        "x-kind": "attribute"
+       },
+       "value": {
+        "type": "number",
+        "x-kind": "attribute"
+       },
+       "name": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "fieldId": {
+        "type": "string",
+        "x-kind": "property"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-list": {
+    "type": "object",
+    "x-category": "Data",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-list"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "variant": {
+        "type": "string",
+        "enum": [
+         "bare"
+        ],
+        "x-kind": "attribute"
+       },
+       "spacing": {
+        "type": "string",
+        "enum": [
+         "condensed",
+         "padded"
+        ],
+        "x-kind": "attribute"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "text"
+         ],
+         "additionalProperties": false
+        },
+        "x-kind": "attribute"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-list-item"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-list-item"
+      ],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-list-item": {
+    "type": "object",
+    "x-category": "Data",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-list-item"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-badge"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-icon"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-list"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tag"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-link"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-text-passage"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-tooltip"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "x-accepts": [
+       "ui-badge",
+       "ui-list",
+       "ui-text-passage"
+      ],
+      "x-accepts-text": true
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-table": {
+    "type": "object",
+    "x-category": "Data",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-table"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "key": {
+           "type": "string"
+          },
+          "width": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "label"
+         ],
+         "additionalProperties": false
+        },
+        "x-kind": "attribute"
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "additionalProperties": {
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          }
+         ]
+        },
+        "x-kind": "attribute"
+       },
+       "caption": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "behavior": {
+        "type": "string",
+        "enum": [
+         "responsive"
+        ],
+        "x-kind": "attribute"
+       },
+       "variant": {
+        "type": "string",
+        "enum": [
+         "striped"
+        ],
+        "x-kind": "attribute"
+       },
+       "isHoverable": {
+        "type": "boolean",
+        "x-kind": "property"
+       }
+      }
+     },
+     "children": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/components/cre8-table-body"
+        },
+        {
+         "$ref": "#/$defs/components/cre8-table-header"
+        }
+       ]
+      },
+      "x-accepts": [],
+      "x-accepts-text": false
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "$ref": "#/$defs/NativeEventName"
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "ui-chart": {
+    "type": "object",
+    "x-category": "Data",
+    "required": [
+     "component"
+    ],
+    "properties": {
+     "component": {
+      "const": "ui-chart"
+     },
+     "props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "line",
+         "bar",
+         "pie",
+         "doughnut",
+         "radar",
+         "polarArea",
+         "bubble",
+         "scatter"
+        ],
+        "x-kind": "attribute"
+       },
+       "width": {
+        "type": "number",
+        "x-kind": "attribute"
+       },
+       "height": {
+        "type": "number",
+        "x-kind": "attribute"
+       },
+       "maintain-aspect-ratio": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "responsive": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "loading": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "aria-label": {
+        "type": "string",
+        "x-kind": "attribute"
+       },
+       "show-legend": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "legend-position": {
+        "type": "string",
+        "enum": [
+         "top",
+         "bottom",
+         "left",
+         "right"
+        ],
+        "x-kind": "attribute"
+       },
+       "enable-animation": {
+        "type": "boolean",
+        "x-kind": "attribute"
+       },
+       "animation-duration": {
+        "type": "number",
+        "x-kind": "attribute"
+       },
+       "data": {
+        "type": "object",
+        "x-kind": "property"
+       },
+       "options": {
+        "type": "object",
+        "x-kind": "property"
+       },
+       "colors": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "x-kind": "property"
+       }
+      }
+     },
+     "events": {
+      "type": "object",
+      "propertyNames": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/NativeEventName"
+        },
+        {
+         "enum": [
+          "chart-click",
+          "chart-hover",
+          "chart-ready"
+         ]
+        }
+       ]
+      },
+      "additionalProperties": {
+       "$ref": "#/$defs/EventBinding"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "x-events": {
+     "chart-click": {
+      "detail": {}
+     },
+     "chart-hover": {
+      "detail": {}
+     },
+     "chart-ready": {
+      "detail": {}
+     }
+    }
+   }
+  }
+ }
+}

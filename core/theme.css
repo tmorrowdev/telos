@@ -1,0 +1,68 @@
+/* What the page pieces and the HTML library take their looks from. Set these to
+   restyle both; a library with tokens of its own maps them (libraries/cre8.css). */
+:root {
+  --telos-font-family-base: system-ui, sans-serif;
+  --telos-font-family-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --telos-spacing-4: 4px;
+  --telos-spacing-8: 8px;
+  --telos-spacing-12: 12px;
+  --telos-spacing-14: 14px;
+  --telos-spacing-16: 16px;
+  --telos-spacing-24: 24px;
+  --telos-spacing-32: 32px;
+  --telos-spacing-40: 40px;
+  --telos-spacing-64: 64px;
+  --telos-spacing-120: 120px;
+  --telos-border-radius-small: 4px;
+  --telos-border-radius-field: 6px;
+  --telos-border-radius-container: 10px;
+  --telos-border-radius-pill: 999px;
+  --telos-chart-1: #2f6f4f;
+  --telos-chart-2: #c2571a;
+  --telos-chart-3: #3a63b8;
+  --telos-chart-4: #a03a78;
+  --telos-chart-5: #8a6d00;
+  --telos-chart-6: #5b5f66;
+}
+:root,
+[data-library] {
+  --telos-color-bg-default: #fff;
+  --telos-color-bg-subtle: #f4f5f3;
+  --telos-color-bg-moderate: #e4e7e2;
+  --telos-color-bg-strong: #1d2420;
+  --telos-color-bg-brand-strong: #1f6b48;
+  --telos-color-bg-brand-xstrong: #123f2b;
+  --telos-color-bg-success: #dff3e6;
+  --telos-color-bg-success-strong: #1f7a44;
+  --telos-color-bg-error: #fde6e3;
+  --telos-color-bg-error-strong: #b3261e;
+  --telos-color-content-default: #1a1f1c;
+  --telos-color-content-subtle: #59625c;
+  --telos-color-content-knockout: #fff;
+  --telos-color-content-brand: #1f6b48;
+  --telos-color-content-link: #1f6b48;
+  --telos-color-content-error: #a3211a;
+  --telos-color-border-default: #dde1db;
+  --telos-color-border-strong: #868f88;
+  --telos-color-border-brand: #1f6b48;
+  --telos-color-border-active-outline: #1f6b48;
+}
+[data-mode='inverse'] {
+  --telos-color-bg-default: #161c18;
+  --telos-color-bg-subtle: #212923;
+  --telos-color-bg-moderate: #2e3831;
+  --telos-color-bg-strong: #eef2ee;
+  --telos-color-bg-brand-strong: #7fd3a6;
+  --telos-color-bg-success: #17402a;
+  --telos-color-bg-error: #5a1a15;
+  --telos-color-content-default: #f2f5f2;
+  --telos-color-content-subtle: #b9c3bc;
+  --telos-color-content-knockout: #10251a;
+  --telos-color-content-brand: #7fd3a6;
+  --telos-color-content-link: #7fd3a6;
+  --telos-color-content-error: #ffb4ab;
+  --telos-color-border-default: #3a463e;
+  --telos-color-border-strong: #8b978f;
+  --telos-color-border-brand: #7fd3a6;
+  --telos-color-border-active-outline: #7fd3a6;
+}

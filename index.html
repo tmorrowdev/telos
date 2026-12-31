@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The page holds a person's key, so it runs only its own scripts. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Telos playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./core/theme.css" />
+    <link rel="stylesheet" href="./core/pieces.css" />
+    <link rel="stylesheet" href="./playground/app.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>Telos</h1>
+      <p>Say what you need. A model writes the app, and it draws itself as the lines arrive.</p>
+      <label>Drawn with <select id="library"></select></label>
+    </header>
+
+    <main>
+      <section class="ask" aria-label="Ask for an app">
+        <form id="ask">
+          <label for="request" id="request-label">What do you need?</label>
+          <textarea id="request" rows="3" placeholder="A packing list for a beach weekend, with a weather check"></textarea>
+          <div class="line">
+            <button id="build" class="main">Build it</button>
+            <button id="reset" type="button" hidden>Start over</button>
+          </div>
+        </form>
+        <p id="notice" role="alert" hidden></p>
+        <ol id="activity" aria-live="polite"></ol>
+
+        <details id="connection" open>
+          <summary>Model: <span id="connected"></span></summary>
+          <label>Service <select id="provider"></select></label>
+          <button id="sign-in" type="button">Sign in with OpenRouter</button>
+          <label id="url-field">Address <input id="url" type="url" spellcheck="false" /></label>
+          <label id="key-field">API key <input id="key" type="password" autocomplete="off" spellcheck="false" /></label>
+          <label>Model <input id="model" list="models" spellcheck="false" autocomplete="off" /></label>
+          <datalist id="models"></datalist>
+          <p class="fine">Your key stays in this tab and goes only to the service you chose. You pay that service for what you use.</p>
+        </details>
+
+        <h2>Or try one of these</h2>
+        <div id="ideas" class="line"></div>
+      </section>
+
+      <section class="stage" aria-label="Your app">
+        <div id="surface" class="surface"></div>
+        <details open>
+          <summary>Source</summary>
+          <textarea id="source" aria-label="Telos source" aria-describedby="errors" spellcheck="false" rows="16"></textarea>
+          <p id="errors" role="status"></p>
+          <button id="download" type="button" hidden>Download</button>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./playground/app.js"></script>
+  </body>
+</html>
