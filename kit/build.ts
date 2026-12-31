@@ -58,6 +58,7 @@ fs.cpSync(at('dist/play'), at('dist/site/play'), { recursive: true });
 // SITE_BASE=/telos/ when the host serves the page without a slash at the end of its address.
 write(at('dist/site/index.html'), page.replace('src="./page.js"', `src="${process.env.SITE_BASE ?? './'}page.js"`));
 fs.copyFileSync(at('site/page.js'), at('dist/site/page.js'));
+fs.copyFileSync(at('site/og.png'), at('dist/site/og.png'));
 fs.copyFileSync(at('play/pair.js'), at('dist/site/pair.js'));
 write(at('dist/site/examples.json'), JSON.stringify(apps));
 write(at('dist/site/language.md'), reference);
