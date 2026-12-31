@@ -1,0 +1,208 @@
+{
+ "title": "Team Lunch Poll",
+ "state": {
+  "places": [
+   {
+    "id": "1",
+    "name": "Taco Corner",
+    "votes": 3
+   },
+   {
+    "id": "2",
+    "name": "Green Bowl",
+    "votes": 2
+   },
+   {
+    "id": "3",
+    "name": "The Sandwich Shop",
+    "votes": 1
+   }
+  ],
+  "error": ""
+ },
+ "derived": {
+  "/total": {
+   "$fn": "sum",
+   "args": [
+    {
+     "$ref": "/places"
+    },
+    "votes"
+   ]
+  },
+  "/chart": {
+   "labels": {
+    "$fn": "pluck",
+    "args": [
+     {
+      "$ref": "/places"
+     },
+     "name"
+    ]
+   },
+   "datasets": [
+    {
+     "label": "Votes",
+     "data": {
+      "$fn": "pluck",
+      "args": [
+       {
+        "$ref": "/places"
+       },
+       "votes"
+      ]
+     },
+     "backgroundColor": [
+      "#5746b9",
+      "#007f78",
+      "#ab5419"
+     ]
+    }
+   ]
+  }
+ },
+ "init": [],
+ "tools": [
+  {
+   "name": "vote",
+   "kind": "state",
+   "description": "Add one vote for this lunch spot.",
+   "steps": [
+    {
+     "op": "increment",
+     "path": "$item/votes"
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Where should we eat lunch?"
+    },
+    "slots": {
+     "default": [
+      "Pass this screen around so everyone can vote once. The tally starts with sample votes and is only available in this session."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Pick a lunch spot"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-button-group",
+       "children": [
+        {
+         "$each": "/places",
+         "node": {
+          "component": "cre8-button",
+          "props": {
+           "text": "Vote for {{$item/name}}",
+           "variant": "secondary"
+          },
+          "events": {
+           "click": "vote"
+          }
+         },
+         "empty": [
+          {
+           "component": "cre8-button",
+           "props": {
+            "text": "No lunch spots available",
+            "disabled": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Results · {{/total}} votes"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-chart",
+       "props": {
+        "type": "bar",
+        "data": {
+         "$bind": "/chart"
+        },
+        "aria-label": "Votes by lunch spot",
+        "show-legend": false,
+        "options": {
+         "scales": {
+          "y": {
+           "beginAtZero": true,
+           "ticks": {
+            "precision": 0
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "component": "cre8-list",
+       "children": [
+        {
+         "$each": "/places",
+         "node": {
+          "component": "cre8-list-item",
+          "children": [
+           "{{$item/name}}: {{$item/votes}}"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

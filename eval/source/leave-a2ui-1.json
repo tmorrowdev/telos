@@ -1,0 +1,211 @@
+{
+ "title": "Time off request",
+ "state": {
+  "name": "",
+  "first": "",
+  "last": "",
+  "reason": "",
+  "sent": null,
+  "error": ""
+ },
+ "derived": {
+  "/complete": {
+   "$fn": "and",
+   "args": [
+    {
+     "$fn": "trim",
+     "args": [
+      "{{/name}}"
+     ]
+    },
+    "{{/first}}",
+    "{{/last}}",
+    {
+     "$fn": "trim",
+     "args": [
+      "{{/reason}}"
+     ]
+    }
+   ]
+  }
+ },
+ "init": [],
+ "tools": [
+  {
+   "name": "send",
+   "kind": "state",
+   "description": "Record the completed request in this session.",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": "{{/complete}}",
+     "message": "Complete all four fields."
+    },
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "gte",
+      "args": [
+       "{{/last}}",
+       "{{/first}}"
+      ]
+     },
+     "message": "Last day must be on or after first day."
+    },
+    {
+     "op": "set",
+     "path": "/sent",
+     "value": {
+      "name": "{{/name}}",
+      "first": "{{/first}}",
+      "last": "{{/last}}"
+     }
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Time off request"
+    },
+    "slots": {
+     "default": [
+      "All fields are required. Requests are recorded in this session only, not delivered to an approver."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/sent"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "success"
+     },
+     "children": [
+      "Request recorded for {{/sent/name}}: {{/sent/first}} through {{/sent/last}}."
+     ]
+    },
+    "else": {
+     "component": "cre8-card",
+     "slots": {
+      "default": [
+       {
+        "component": "cre8-field",
+        "props": {
+         "label": "Name",
+         "required": true,
+         "value": {
+          "$bind": "/name"
+         }
+        },
+        "events": {
+         "input": "set:/name"
+        }
+       },
+       {
+        "component": "cre8-grid",
+        "props": {
+         "variant": "2up",
+         "gap": "sm"
+        },
+        "children": [
+         {
+          "component": "cre8-grid-item",
+          "children": [
+           {
+            "component": "cre8-field",
+            "props": {
+             "type": "date",
+             "label": "First day",
+             "required": true,
+             "value": {
+              "$bind": "/first"
+             }
+            },
+            "events": {
+             "input": "set:/first"
+            }
+           }
+          ]
+         },
+         {
+          "component": "cre8-grid-item",
+          "children": [
+           {
+            "component": "cre8-field",
+            "props": {
+             "type": "date",
+             "label": "Last day",
+             "required": true,
+             "value": {
+              "$bind": "/last"
+             }
+            },
+            "events": {
+             "input": "set:/last"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "component": "cre8-field",
+        "props": {
+         "label": "Reason",
+         "required": true,
+         "value": {
+          "$bind": "/reason"
+         }
+        },
+        "events": {
+         "input": "set:/reason"
+        }
+       }
+      ],
+      "footer": [
+       {
+        "component": "cre8-button",
+        "props": {
+         "text": "Submit request",
+         "variant": "primary",
+         "disabled": {
+          "$expr": {
+           "$fn": "not",
+           "args": [
+            "{{/complete}}"
+           ]
+          }
+         }
+        },
+        "events": {
+         "click": "send"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

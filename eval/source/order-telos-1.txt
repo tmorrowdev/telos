@@ -1,0 +1,29 @@
+menu = [
+  { name: "Espresso", price: 3, qty: 0 }
+  { name: "Cappuccino", price: 4.5, qty: 0 }
+  { name: "Iced latte", price: 5, qty: 0 }
+  { name: "Butter croissant", price: 3.75, qty: 0 }
+  { name: "Blueberry muffin", price: 4, qty: 0 }
+]
+subtotal = sum(menu, price * qty)
+tax = round(subtotal * 8) / 100
+total = subtotal + tax
+
+### "Café order"
+[
+  ### "Menu"
+  * menu
+    ( 
+      ## name
+      # currency(price)
+    )
+    ! "−" { qty > 0 -> item.qty -= 1 }   ## qty   !! "+" { item.qty += 1 }
+]
+[tint
+  ### "Order summary"
+  ## "Subtotal"   ## currency(subtotal)
+  ## "Tax (8%)"   ## currency(tax)
+  ---
+  # "Total"
+  #### currency(total)
+]

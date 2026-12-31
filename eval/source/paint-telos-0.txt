@@ -1,0 +1,19 @@
+roomLength = 4
+roomWidth = 3
+roomHeight = 2.5
+coats = 2
+area = 2 * (roomLength + roomWidth) * roomHeight
+litres = area * coats / 10
+valid = roomLength > 0 and roomWidth > 0 and roomHeight > 0 and coats >= 1 and coats == floor(coats)
+[
+  ### "Wall paint calculator"
+  ? roomLength "Length (m)"   ? roomWidth "Width (m)"   ? roomHeight "Height (m)"
+  ? coats "Number of coats"
+  ---
+  valid ->
+    # "Estimated paint needed"
+    #### "{fixed(litres, 2)} L"
+    ## "Buy at least {ceil(litres)} L if buying whole litres."
+    # "{fixed(area, 2)} m² of walls × {coats} coats at 10 m² per litre. Ceiling excluded; doors and windows are not deducted."
+  else ##! "Enter positive room dimensions and a whole number of coats (at least 1)."
+]

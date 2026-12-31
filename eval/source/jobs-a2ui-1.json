@@ -1,0 +1,413 @@
+{
+ "title": "Job Application Tracker",
+ "state": {
+  "error": "",
+  "company": "",
+  "role": "",
+  "date": "",
+  "stage": "Applied",
+  "view": "Applied",
+  "jobs": [
+   {
+    "id": "1",
+    "company": "Northstar Design",
+    "role": "Product Designer",
+    "stage": "Applied",
+    "date": "2026-07-14"
+   },
+   {
+    "id": "2",
+    "company": "Juniper Labs",
+    "role": "UX Designer",
+    "stage": "Interviewing",
+    "date": "2026-07-09"
+   }
+  ],
+  "stages": [
+   {
+    "id": "Applied",
+    "label": "Applied"
+   },
+   {
+    "id": "Interviewing",
+    "label": "Interviewing"
+   },
+   {
+    "id": "Offer",
+    "label": "Offer"
+   },
+   {
+    "id": "Rejected",
+    "label": "Rejected"
+   },
+   {
+    "id": "Withdrawn",
+    "label": "Withdrawn"
+   }
+  ]
+ },
+ "derived": {
+  "/options": {
+   "$fn": "options",
+   "args": [
+    "{{/stages}}",
+    "label",
+    "id"
+   ]
+  },
+  "/visible": {
+   "$fn": "filter",
+   "args": [
+    "{{/jobs}}",
+    "stage",
+    "{{/view}}"
+   ]
+  },
+  "/count": {
+   "$fn": "len",
+   "args": [
+    "{{/visible}}"
+   ]
+  }
+ },
+ "init": [],
+ "tools": [
+  {
+   "name": "add_job",
+   "kind": "state",
+   "description": "Record an application and show its stage.",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "and",
+      "args": [
+       {
+        "$fn": "trim",
+        "args": [
+         "{{/company}}"
+        ]
+       },
+       {
+        "$fn": "trim",
+        "args": [
+         "{{/role}}"
+        ]
+       },
+       "{{/date}}"
+      ]
+     },
+     "message": "Enter a company, role, and date applied."
+    },
+    {
+     "op": "prepend",
+     "path": "/jobs",
+     "value": {
+      "id": {
+       "$fn": "uuid",
+       "args": []
+      },
+      "company": {
+       "$fn": "trim",
+       "args": [
+        "{{/company}}"
+       ]
+      },
+      "role": {
+       "$fn": "trim",
+       "args": [
+        "{{/role}}"
+       ]
+      },
+      "date": "{{/date}}",
+      "stage": "{{/stage}}"
+     }
+    },
+    {
+     "op": "set",
+     "path": "/view",
+     "value": "{{/stage}}"
+    },
+    {
+     "op": "set",
+     "path": "/company",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/role",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/date",
+     "value": ""
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Job Application Tracker"
+    },
+    "slots": {
+     "default": [
+      "Log applications and review one stage at a time. Changes last for this browser session."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "type": "title-large",
+        "tagVariant": "h2"
+       },
+       "children": [
+        "Add an application"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-grid",
+       "props": {
+        "variant": "2up",
+        "gap": "sm"
+       },
+       "children": [
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Company",
+            "value": {
+             "$bind": "/company"
+            }
+           },
+           "events": {
+            "input": "set:/company"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Role",
+            "value": {
+             "$bind": "/role"
+            }
+           },
+           "events": {
+            "input": "set:/role"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Date applied",
+            "type": "date",
+            "value": {
+             "$bind": "/date"
+            }
+           },
+           "events": {
+            "input": "set:/date"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-select",
+           "props": {
+            "label": "Stage",
+            "items": {
+             "$bind": "/options"
+            },
+            "value": {
+             "$bind": "/stage"
+            }
+           },
+           "events": {
+            "change": "set:/stage"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-button",
+       "props": {
+        "text": "Add application",
+        "variant": "primary"
+       },
+       "events": {
+        "click": "add_job"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "type": "title-large",
+        "tagVariant": "h2"
+       },
+       "children": [
+        "Applications"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-select",
+       "props": {
+        "label": "View stage",
+        "items": {
+         "$bind": "/options"
+        },
+        "value": {
+         "$bind": "/view"
+        }
+       },
+       "events": {
+        "change": "set:/view"
+       }
+      },
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "{{/view}} · {{/count}}"
+       ]
+      },
+      {
+       "component": "cre8-grid",
+       "props": {
+        "variant": "2up",
+        "gap": "sm"
+       },
+       "children": [
+        {
+         "$each": "/jobs",
+         "where": {
+          "$fn": "eq",
+          "args": [
+           {
+            "$ref": "$item/stage"
+           },
+           "{{/view}}"
+          ]
+         },
+         "node": {
+          "component": "cre8-grid-item",
+          "children": [
+           {
+            "component": "cre8-card",
+            "props": {
+             "variant": "compact"
+            },
+            "slots": {
+             "header": [
+              {
+               "component": "cre8-heading",
+               "props": {
+                "tagVariant": "h3",
+                "type": "title-default"
+               },
+               "children": [
+                "{{$item/role}} · {{$item/company}}"
+               ]
+              }
+             ],
+             "default": [
+              {
+               "component": "cre8-text-passage",
+               "children": [
+                "Applied {{$item/date}}"
+               ]
+              },
+              {
+               "component": "cre8-select",
+               "props": {
+                "label": "Move to stage",
+                "items": {
+                 "$bind": "/options"
+                },
+                "value": {
+                 "$bind": "$item/stage"
+                }
+               },
+               "events": {
+                "change": "set:$item/stage"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         },
+         "empty": [
+          {
+           "component": "cre8-grid-item",
+           "children": [
+            {
+             "component": "cre8-text-passage",
+             "children": [
+              "No applications in this stage yet."
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

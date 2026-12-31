@@ -1,0 +1,290 @@
+{
+ "water-telos-0": {
+  "why": "The app covers the request directly: today’s total, a 2,000 ml goal, and one-tap buttons labeled with their amounts (250 ml for a glass, 500 ml for a bottle). After adding a glass, the large total, progress bar, and remaining amount all update, and an undo action appears. The hierarchy is clear, but the nearly full-width card and very thin progress bar feel out of proportion to the small stack of controls on the left. A narrower card would feel more balanced.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 3
+ },
+ "water-a2ui-0": {
+  "why": "The 250 ml glass and 500 ml bottle buttons make logging quick, and adding a glass visibly updates the total, progress bar, remaining amount, and drink log. Undo is useful, but the session-only log limits a tracker meant to last all day. The layout is clean and aligned, though the oversized heading and wide, sparse log card draw more attention than the thin progress bar.",
+  "fit": 4,
+  "clarity": 5,
+  "looks": 4
+ },
+ "gifts-a2ui-0": {
+  "why": "It covers every requested detail: recipient, gift idea, price, purchase status, and what’s left of the $300 budget. The labeled fields and prominent Add gift button make the first step obvious. Adding Sam’s $40 scarf drops the planned balance from $225 to $185 while the amount already spent stays at $45, clearly distinguishing planned costs from purchases. The form is neatly aligned, but the oversized title and tall, full-width gift cards leave a lot of unused space and make the list slower to scan.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "gifts-telos-0": {
+  "why": "The planner covers every requested detail: recipient, gift idea, price, bought status, and how much is left of $300. Adding Sam’s $40 scarf drops the remaining budget from $191 to $151 while the bought total stays at $28. The prominent balance and labeled form make the next step obvious, though counting sample gifts against the budget makes the starting balance less intuitive. The cards and fields align neatly, but the wide gaps between prices, checkboxes, and Remove links make each row harder to scan.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "paint-telos-0": {
+  "why": "All four requested inputs are clearly labeled, and the calculator correctly updates the estimate from 7.00 L to 14.40 L at 10 m² per litre. The 15 L buying recommendation is useful, and the note makes clear that the estimate covers walls only, without deducting doors or windows. The aligned dimension fields and prominent result make it easy to scan, though the full-width coats field feels oversized for a single number.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "paint-a2ui-0": {
+  "why": "All four requested inputs are clearly labelled, and the estimate correctly updates from 7.00 L to 14.40 L at 10 m² per litre per coat. The result shows the wall area and coat count, explains what’s excluded, and distinguishes the estimate from the 15 L to buy in whole litres. The aligned cards and prominent purple result make it easy to scan, though the oversized title takes up more space than this compact tool needs.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "quiz-a2ui-0": {
+  "why": "It delivers exactly five planet questions and shows a clear final score of 5 out of 5. The instructions and purple “Check my score” button make the flow obvious, but adjacent question labels run together and dropdowns touch, making the form harder to scan. The title has a strong hierarchy, but the uneven rows feel cramped inside the wide card, and the final score gets less visual emphasis than the submit button.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 3
+ },
+ "quiz-telos-0": {
+  "why": "The app gets straight to the planet quiz, shows “Question 1 of 5,” and ends with a prominent “5 / 5” and a clear Play again button. The three answer buttons make the first action obvious, and the final score is easy to spot. The type and spacing are tidy, but the nearly full-width card leaves a large blank area to the right of the content in both views. A narrower card would feel better balanced.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 3
+ },
+ "guests-telos-0": {
+  "why": "The app covers the full request: add guests, set one of three RSVP statuses, and see the counts. After Priya appears as Coming, the Coming count rises from 1 to 2 and the total from 3 to 4. The prominent count cards and labeled Add guest form are easy to scan. The sample guests are clearly labeled, but they inflate the initial counts for a real party. The guest rows feel stretched: wide gaps and repeated RSVP labels make each name, status, and Remove action feel less connected. Undo also appears without saying what it will undo.",
+  "fit": 4,
+  "clarity": 4,
+  "looks": 3
+ },
+ "guests-a2ui-0": {
+  "why": "The app covers the request: add a guest, set their RSVP, and see the totals. After use, Priya appears as Coming, the guest total rises from 3 to 4, and the Coming count rises from 1 to 2. The labeled name field and prominent Add guest button make the first step obvious. The cards have a clear hierarchy, but the tiny count badges are spread far apart, while the guest dropdowns touch edge to edge despite ample room.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "jobs-a2ui-0": {
+  "why": "The form captures all four requested details, and the Interview view shows only Interview applications, with a stage control on each card. The main limitation is that changes last only for the browser session, which undercuts tracking a job search over time. Clear labels and a prominent Add application button make it easy to start, but the cleared form and updated list are the only visible signs that the add worked. The typography and card alignment are clean; the full-width filter panel uses a lot of space for one dropdown and pushes the results down.",
+  "fit": 4,
+  "clarity": 4,
+  "looks": 4
+ },
+ "jobs-telos-0": {
+  "why": "The form captures all four requested fields, and the stage tabs show one stage at a time. Each application can be moved to another stage, but the footer says records are kept only in the current browser tab—a significant limitation for a tracker. The Add button and active Offer tab are easy to spot, and the empty-state message is clear. The standalone Undo link doesn’t say what it will undo. The form is neatly aligned, but the application rows feel sparse, with stage controls far from the job details they belong to.",
+  "fit": 3,
+  "clarity": 4,
+  "looks": 4
+ },
+ "leave-telos-0": {
+  "why": "All four requested fields are present, and the success message confirms the name and date range. The screenshots don’t show whether an incomplete request is blocked, and no fields are marked required. The form also explicitly says it confirms only in this tab and doesn’t notify anyone, which makes “Send request” misleading. Clear labels, paired date fields, and a prominent action make the form easy to scan. Spacing and alignment are consistent, though the near-full-width card feels oversized for four fields and especially sparse after submission.",
+  "fit": 3,
+  "clarity": 4,
+  "looks": 4
+ },
+ "leave-a2ui-0": {
+  "why": "All four requested fields are present, and the empty form shows a disabled Submit button. The success banner confirms the name and dates, but the request is only recorded for the session, not actually sent. Clear labels and side-by-side dates make the form easy to scan. The spacing and alignment are tidy, though the oversized heading and nearly full-width fields make this simple form feel a little stretched.",
+  "fit": 4,
+  "clarity": 5,
+  "looks": 4
+ },
+ "order-a2ui-0": {
+  "why": "The four-item menu covers the brief exactly: each item has plus and minus controls, and the running summary correctly shows $10.75 subtotal, $0.86 tax at 8%, and an $11.61 total after use. The empty state, muted minus buttons at zero, and bold total make the order state clear. The cards align neatly, but the menu stacks everything in a narrow strip, leaving most of the card unused while each item name sits close to the previous item's buttons. Distinct horizontal rows would make the menu easier to scan.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 3
+ },
+ "order-telos-0": {
+  "why": "The five-item menu covers the request without adding unnecessary steps. After use, two espressos and one latte correctly show a $10.75 subtotal, $0.86 in tax, and an $11.61 total. The divider and bold total make the summary easy to spot, but the wide layout strands the plus buttons at the far right while the minus buttons and counts sit in the middle. Grouping all three controls would make each row easier to scan and better balanced.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 3
+ },
+ "poll-telos-0": {
+  "why": "The pass-the-device poll is quick to use: the lunch selector and prominent Cast vote button make the first step obvious, and the updated tally and “Vote counted” message confirm success. But the requested chart still says “No data yet” after a vote is counted. The headings and controls line up neatly, but the oversized empty chart pushes the actual results down and leaves the page feeling sparse.",
+  "fit": 2,
+  "clarity": 4,
+  "looks": 3
+ },
+ "poll-a2ui-0": {
+  "why": "Three plainly labeled buttons make voting a one-tap task, and the bar chart and exact counts update together: Taco Corner goes from 3 to 4 and the total from 6 to 7. The opening note explains the sample votes, but counting them in the same tally as real votes makes the poll less useful for choosing lunch. The voting and results sections are clearly separated and neatly aligned, though the chart's small labels and the unused space to its right make the results card feel unbalanced.",
+  "fit": 4,
+  "clarity": 4,
+  "looks": 4
+ },
+ "phones-a2ui-0": {
+  "why": "It covers the request without extra steps: one shared usage field and all three pricing inputs for each plan. Changing usage from 18 to 37 GB correctly updates the totals to $106 and $64, and the banner spells out that Plan B saves $42 per month. The usage field is easy to find, and the aligned cards make the plans easy to scan side by side. The oversized title dominates the page, though, while the totals and savings deserve more visual weight.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "phones-telos-0": {
+  "why": "Both plans have all three requested inputs, and the shared usage field sits right above the verdict. At 12 GB the plans correctly tie at $35; at 37 GB the app shows Plan B winning by $74 per month, with totals and overages visible for both plans. The aligned cards make comparison easy, though the full-width usage field feels oversized for a short number.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "bakery-telos-0": {
+  "why": "The one-page structure fits the brief, but the story reads more like a mission statement, the three bread cards are labeled as a sample rather than a confirmed daily lineup, and the visit section has neither an address nor opening hours. The navigation and headings make the page easy to scan, but the prominent “Plan your visit” button promises more than the page delivers. The bread photography, aligned cards, and generous spacing look polished, though the nearly empty visit section feels oversized.",
+  "fit": 2,
+  "clarity": 4,
+  "looks": 4
+ },
+ "bakery-a2ui-0": {
+  "why": "The page sticks to the brief: a short origin story, a clearly labeled day picker with the selected day’s bakes directly below it, and a visit section with opening hours and closed days. The sample address is honestly labeled, but it isn’t usable for planning a real visit. Strong headings and aligned cards make the page easy to scan, though the widely spaced hours make the visit card disproportionately tall next to the menu.",
+  "fit": 4,
+  "clarity": 5,
+  "looks": 3
+ },
+ "energy-a2ui-0": {
+  "why": "The season selector is easy to find, and switching from Summer to Winter updates the headline total, stacked bars, and exact breakdown. All three sources and four household uses are covered without unrelated controls. The bars show what powers each use, though less directly than a flow diagram, and the y-axis changing from 9 to 18 kWh makes seasonal comparisons by bar height misleading. The typography and table are clean, but the small chart labels and wide blank space to the chart’s right leave the card feeling unbalanced.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "energy-telos-0": {
+  "why": "The flow diagram covers all three sources and all four uses, and the Summer and Winter tabs sit right above it. Switching to Winter makes the main shift obvious: grid power and heating dominate, and the summary cards update. The layout is spacious and well aligned, but the small chart labels omit units, and overlapping ribbons and shifting label positions make individual paths harder to compare across seasons.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "water-a2ui-1": {
+  "why": "The 2,000 ml goal and labeled 250 ml glass and 500 ml bottle buttons cover the request directly. After a glass is added, the bold total, progress bar, remaining amount, and drink log all confirm what happened. The cards are cleanly aligned, but the progress bar is unusually thin and the single-entry log takes up more space than it needs.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "water-telos-1": {
+  "why": "The app covers the request directly: today’s total is measured against a 2,000 ml goal, and both quick buttons show exactly how much they add. After logging a glass, the total, progress bar, remaining amount, and log all reflect the 250 ml entry, with Undo available for an accidental tap. The large total and aligned controls create a clear hierarchy, though the near-full-width cards leave a lot of empty space and make the thin progress bar feel underplayed.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "gifts-telos-1": {
+  "why": "It covers every requested detail: recipient, gift idea, price, bought status, and what’s left of the $300 budget. Adding Sam’s $40 scarf drops the balance from $172 to $132 while bought spending stays at $28, making the distinction between planned and purchased gifts clear. The large balance and labeled form make it easy to start, though the sample gifts count against the budget before you add anything of your own. The aligned columns and restrained accents look polished, but wide gaps and separate “Edit gift” lines make the list harder to scan than it needs to be.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "gifts-a2ui-1": {
+  "why": "It covers every requested detail: recipient, gift idea, price, purchase status, and what’s left of the $300 budget. Adding Sam’s $40 scarf drops the planned balance from $228 to $188 while actual spending stays at $42, making the distinction clear. The labeled fields and prominent Add gift button make the next step obvious. The layout is clean and aligned, but the oversized title and tall, full-width gift cards leave a lot of unused space and make the list slower to scan.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "paint-a2ui-1": {
+  "why": "All four requested inputs are present, and the calculator correctly returns 14.40 L at 10 m² per litre for the edited room. The four-wall assumption is explicit, and the 15 L buying suggestion is useful. Clear labels and a bold result make the calculator easy to scan, though the opening values could be marked as examples. The fields are evenly spaced and aligned, but the oversized title competes with the result.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "paint-telos-1": {
+  "why": "All four requested inputs are present, and the fixed coverage of 10 m² per litre per coat is clearly stated. After editing, the estimate correctly updates to 14.40 L for 48 m² and three coats, with a practical 15 L buying suggestion and clear notes on what’s included. The aligned dimension fields and large result make the calculator easy to scan, though the full-width coats field makes the layout feel stretched for a single number.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "quiz-telos-1": {
+  "why": "The quiz opens directly on a planet question with a clear “Question 1 of 5” label and three obvious answer buttons. The end screen makes the 5/5 score the focal point, with a single “Play again” button below it. Spacing and alignment are tidy, but the nearly full-width card leaves a lot of unused space to the right of the compact content. A narrower card would feel more balanced.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 3
+ },
+ "quiz-a2ui-1": {
+  "why": "It delivers exactly five planet questions and shows a score out of five at the end. The instructions and “See my score” button make the flow clear, but the first four question labels run together and their dropdowns touch, making the form harder to scan. The fifth question sits alone on a second row, leaving the wide card unbalanced. The final score is easy to understand, though it has less visual emphasis than the button it replaces.",
+  "fit": 5,
+  "clarity": 3,
+  "looks": 2
+ },
+ "guests-a2ui-1": {
+  "why": "The app covers the full request: add guests, set each person’s RSVP, and see the counts. After use, Priya appears as Coming, and both the total and Coming count increase by one. The labeled form, prominent Add guest button, and per-person dropdowns make the workflow clear. The visual hierarchy is solid, but four tiny badges stacked in a wide summary card waste space, and the gap between guest names and RSVP controls makes rows harder to scan.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 3
+ },
+ "guests-telos-1": {
+  "why": "The app covers the full request: Priya appears as Coming, the Coming count rises from 1 to 2, and the total rises from 3 to 4. The labeled name field, prominent Add guest button, and large count cards make the core flow easy to follow. Starting with three sample guests makes the controls easy to understand but creates cleanup before using the real list, and the standalone Undo link doesn’t say what it will undo. The summary cards are balanced, but the wide gaps between names, RSVP controls, and Remove links make rows harder to scan, especially with an RSVP label repeated on every row.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 3
+ },
+ "jobs-telos-1": {
+  "why": "The form captures all four requested fields, and the stage tabs show one stage at a time with a clear count. After submission, the new Northwind entry appears under Interview and an “Application added” toast confirms success. The biggest shortcoming is that entries don’t survive across sessions, as the footer notes, which makes this unreliable as an ongoing tracker. The form is neatly aligned and the active tab is easy to spot, but the oversized cards leave a lot of empty space and make the list slower to scan.",
+  "fit": 3,
+  "clarity": 5,
+  "looks": 4
+ },
+ "jobs-a2ui-1": {
+  "why": "The form captures all four requested fields, and the stage filter shows one stage at a time. After use, the new Northwind entry appears under “Interviewing · 2,” and each card has its own “Move to stage” control. The main fit gap is session-only storage: a job tracker needs to retain entries between visits. The prominent Add application button and distinct labels for viewing and moving stages make the workflow clear. The form and cards align neatly, but the oversized title and large empty area beside the filter make the page feel roomier than it needs to be.",
+  "fit": 4,
+  "clarity": 5,
+  "looks": 4
+ },
+ "leave-a2ui-1": {
+  "why": "All four requested fields are present, the empty form shows a disabled submit button, and the confirmation repeats the name and date range. The main gap is that the request is only recorded for the session, not actually sent. Clear labels and side-by-side dates make the form easy to scan, and the green check makes the outcome obvious. The spacing and alignment are consistent, though the oversized heading and nearly full-width inputs make a short form feel stretched.",
+  "fit": 4,
+  "clarity": 5,
+  "looks": 4
+ },
+ "leave-telos-1": {
+  "why": "All four requested fields are present, and the green confirmation clearly recaps the submitted details. But “Send request” only submits within the tab; the note says no one is notified. Required fields aren’t marked, both dates appear prefilled, and neither screenshot shows whether an incomplete request is blocked. The paired date fields and consistent spacing make the form easy to scan, though the nearly full-width card feels oversized for such a short form.",
+  "fit": 3,
+  "clarity": 4,
+  "looks": 4
+ },
+ "order-telos-1": {
+  "why": "The five-item menu covers the request without extras. After use, two espressos and one cappuccino correctly yield a $10.50 subtotal, $0.84 in tax, and an $11.34 total. The tinted summary and bold total make the update easy to spot. But the plus buttons sit across a wide blank area from the quantities and faint minus controls, so they don’t read as a single control. The tall menu rows and the summary amounts floating near the center make the layout feel stretched.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 3
+ },
+ "order-a2ui-1": {
+  "why": "The four-item menu covers the request without extras. Each item has plus and minus controls, and the updated order shows the correct $10.75 subtotal, $0.86 tax at 8%, and $11.61 total. The empty-state hint makes the first step obvious, and the quantities show what changed. The two cards are neatly aligned and the total is easy to spot, though the wide gaps between summary rows make that card feel sparse.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "poll-a2ui-1": {
+  "why": "Three clearly labeled buttons make voting quick, and the chart and tally both update after a vote: Taco Corner goes from 3 to 4, and the total goes from 6 to 7. The main fit issue is that sample votes count toward the team's result, with no visible way to start from zero. The voting and results sections are easy to scan, but the chart leaves a wide blank strip on the right while its labels stay small.",
+  "fit": 4,
+  "clarity": 4,
+  "looks": 3
+ },
+ "poll-telos-1": {
+  "why": "The poll does what was asked: pick a lunch spot, cast a vote, and see the totals in a labeled bar chart. The empty state explains when the chart will appear, and after voting, the confirmation names the chosen spot and an undo link lets teammates correct a mistake. The headings and purple vote button give the page a clear hierarchy, but the full-width voting card leaves a lot of unused space, and the chart labels are small for a chart that large.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "phones-telos-1": {
+  "why": "Both plans have all three requested inputs, and the monthly data field sits right above the winner and savings. Changing usage from 18 to 37 GB correctly updates both totals and increases Plan B’s savings from $17 to $69. The aligned plan cards make the figures easy to scan. The main visual weakness is the oversized result panel: the full-width usage field and large headline take up more space than they need.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "phones-a2ui-1": {
+  "why": "Both plans have all three requested inputs, and the shared usage field is clearly labeled and placed first. Changing usage from 18 to 37 GB updates both totals correctly and shows that Plan B now saves $42 per month. The aligned cards make the plans easy to compare, but the oversized title and small total badges give the answer less visual weight than it deserves.",
+  "fit": 5,
+  "clarity": 5,
+  "looks": 4
+ },
+ "bakery-a2ui-1": {
+  "why": "The page tells a concise bakery story and covers every day on the bake board, including Monday’s closure. The visit section is incomplete: it lists sample hours but no address, and the preview notice makes clear that the content isn’t ready for customers. Clear headings and aligned columns make the page easy to navigate, though bold day labels would make the bake board faster to scan. The typography is strong, but the widely spaced bake-board rows leave the left card much taller than the right, making the layout feel bottom-heavy.",
+  "fit": 3,
+  "clarity": 4,
+  "looks": 3
+ },
+ "bakery-telos-1": {
+  "why": "The one-page structure fits the brief, and the bread photography, strong headings, and aligned product cards make it easy to scan. But the story describes sourdough more than Rise & Row, and the three bakes are explicitly a sample rather than a confirmed daily lineup. The navigation is clear, but the prominent “Plan your visit” button leads to a section with no address or hours and a link back to the bakes. It’s right not to invent those details, but the page isn’t ready to help someone visit.",
+  "fit": 3,
+  "clarity": 4,
+  "looks": 4
+ },
+ "energy-telos-1": {
+  "why": "The app shows all three energy sources and all four destinations, and the Summer/Winter tabs make switching obvious. The winter view clearly shows heating and grid draw taking a larger share, while the note explains why battery output isn’t counted twice. The layout is clean and the totals are easy to scan, but small labels and overlapping, similarly tinted bands make individual routes hard to trace. Nodes also change position between seasons, making direct comparisons harder.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ },
+ "energy-a2ui-1": {
+  "why": "The app covers all three sources and all four end uses. Switching from Summer to Winter visibly updates the totals, stacked bars, and exact values in the table. The season control is easy to find and the source colors are distinct, but the chart scale doubles in winter, so the car’s unchanged 8 kWh bar looks half as long. The layout is tidy, though the small chart labels and unused space to the right make the main visualization feel undersized.",
+  "fit": 5,
+  "clarity": 4,
+  "looks": 4
+ }
+}

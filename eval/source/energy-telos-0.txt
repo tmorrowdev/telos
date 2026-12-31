@@ -1,0 +1,29 @@
+season = "Summer"
+flows = [
+  { from: "Solar", to: "Heating", summer: 1, winter: 2 }
+  { from: "Solar", to: "Car", summer: 8, winter: 2 }
+  { from: "Solar", to: "Appliances", summer: 5, winter: 2 }
+  { from: "Solar", to: "Lighting", summer: 1, winter: 0.5 }
+  { from: "Battery", to: "Heating", summer: 0.5, winter: 2 }
+  { from: "Battery", to: "Car", summer: 1, winter: 0 }
+  { from: "Battery", to: "Appliances", summer: 2, winter: 1 }
+  { from: "Battery", to: "Lighting", summer: 1, winter: 1 }
+  { from: "Grid", to: "Heating", summer: 0.5, winter: 16 }
+  { from: "Grid", to: "Car", summer: 1, winter: 8 }
+  { from: "Grid", to: "Appliances", summer: 1, winter: 5 }
+  { from: "Grid", to: "Lighting", summer: 0.5, winter: 2.5 }
+]
+total = sum(flows, if(season == "Summer", summer, winter))
+grid = sum(flows, if(from == "Grid", if(season == "Summer", summer, winter), 0))
+### "Home energy flow"
+## "See what powers your home on a typical summer or winter day."
+?tabs season in ["Summer", "Winter"]
+&&&flow flows by if(season == "Summer", summer, winter) where if(season == "Summer", summer, winter) > 0 "Daily energy delivered (kWh)"
+[
+  # "Total daily use"
+  #### "{total} kWh"
+]   [
+  # "Drawn directly from the grid"
+  #### "{grid} kWh"
+]
+# "Illustrative sample data. Battery flows show discharge only; charging and exports are not shown."

@@ -1,0 +1,25 @@
+places = ["Taco spot", "Sandwich shop", "Noodle bar", "Pizza place"]
+choice = "Taco spot"
+votes = []
+tally = map(places, count(votes, item == outer))
+
+[
+  ### "Where should we eat lunch?"
+  ## "Pick a spot and pass the device to the next teammate."
+  ?? choice in places "Lunch spot"
+  !!! "Cast vote" {
+    votes += { spot: choice }
+    say "Vote counted"
+  }
+]
+[
+  ### "Results"
+  # "{count(votes)} {plural(count(votes), "vote", "votes")} cast"
+  count(votes) == 0 -> ## "No votes yet. Cast the first one!"
+  count(votes) > 0 ->
+    ### count(votes, spot == "Taco spot"), count(votes, spot == "Sandwich shop") by places
+  * places
+    ## item
+    # "{count(votes, spot == outer)} votes"
+  undoable -> ! "Undo last vote" undo
+]

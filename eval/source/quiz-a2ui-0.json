@@ -1,0 +1,260 @@
+{
+ "title": "Planet Quiz",
+ "state": {
+  "done": false,
+  "error": "",
+  "questions": [
+   {
+    "id": "1",
+    "text": "Which planet is closest to the Sun?",
+    "a": "Mercury",
+    "b": "Venus",
+    "c": "Earth",
+    "answer": ""
+   },
+   {
+    "id": "2",
+    "text": "Which planet is known as the Red Planet?",
+    "a": "Neptune",
+    "b": "Mars",
+    "c": "Jupiter",
+    "answer": ""
+   },
+   {
+    "id": "3",
+    "text": "Which planet is the largest in our solar system?",
+    "a": "Saturn",
+    "b": "Uranus",
+    "c": "Jupiter",
+    "answer": ""
+   },
+   {
+    "id": "4",
+    "text": "Which planet is best known for its bright, wide rings?",
+    "a": "Saturn",
+    "b": "Earth",
+    "c": "Venus",
+    "answer": ""
+   },
+   {
+    "id": "5",
+    "text": "Which planet is farthest from the Sun?",
+    "a": "Uranus",
+    "b": "Neptune",
+    "c": "Saturn",
+    "answer": ""
+   }
+  ]
+ },
+ "derived": {
+  "/score": {
+   "$fn": "add",
+   "args": [
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "eq",
+       "args": [
+        "{{/questions/0/answer}}",
+        "a"
+       ]
+      },
+      1,
+      0
+     ]
+    },
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "eq",
+       "args": [
+        "{{/questions/1/answer}}",
+        "b"
+       ]
+      },
+      1,
+      0
+     ]
+    },
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "eq",
+       "args": [
+        "{{/questions/2/answer}}",
+        "c"
+       ]
+      },
+      1,
+      0
+     ]
+    },
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "eq",
+       "args": [
+        "{{/questions/3/answer}}",
+        "a"
+       ]
+      },
+      1,
+      0
+     ]
+    },
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "eq",
+       "args": [
+        "{{/questions/4/answer}}",
+        "b"
+       ]
+      },
+      1,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "finish",
+   "kind": "state",
+   "description": "Score the quiz",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "eq",
+      "args": [
+       {
+        "$fn": "count",
+        "args": [
+         "{{/questions}}",
+         "answer"
+        ]
+       },
+       5
+      ]
+     },
+     "message": "Answer all five questions before checking your score."
+    },
+    {
+     "op": "set",
+     "path": "/error",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/done",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Planet Quiz"
+    },
+    "slots": {
+     "default": [
+      "Choose one answer for each of the five questions, then check your score."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "default": [
+      {
+       "$each": "/questions",
+       "node": {
+        "component": "cre8-select",
+        "props": {
+         "label": "{{$item/id}}. {{$item/text}}",
+         "value": {
+          "$bind": "$item/answer"
+         },
+         "disabled": {
+          "$bind": "/done"
+         },
+         "items": [
+          {
+           "label": "Choose an answer",
+           "value": ""
+          },
+          {
+           "label": "{{$item/a}}",
+           "value": "a"
+          },
+          {
+           "label": "{{$item/b}}",
+           "value": "b"
+          },
+          {
+           "label": "{{$item/c}}",
+           "value": "c"
+          }
+         ]
+        },
+        "events": {
+         "change": "set:$item/answer"
+        }
+       }
+      }
+     ],
+     "footer": [
+      {
+       "$if": {
+        "$ref": "/done"
+       },
+       "then": {
+        "component": "cre8-badge",
+        "props": {
+         "status": "info",
+         "text": "Your score: {{/score}} out of 5"
+        }
+       },
+       "else": {
+        "component": "cre8-button",
+        "props": {
+         "text": "Check my score",
+         "variant": "primary"
+        },
+        "events": {
+         "click": "finish"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

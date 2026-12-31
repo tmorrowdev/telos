@@ -1,0 +1,33 @@
+usage = 12
+feeA = 25
+dataA = 10
+rateA = 5
+feeB = 35
+dataB = 20
+rateB = 3
+extraA = max(0, usage - max(0, dataA))
+extraB = max(0, usage - max(0, dataB))
+costA = round((max(0, feeA) + extraA * max(0, rateA)) * 100) / 100
+costB = round((max(0, feeB) + extraB * max(0, rateB)) * 100) / 100
+### "Phone plan comparison"
+# "Start with these sample plans, then enter your own rates. Extra data is billed proportionally."
+[
+  ? usage "Monthly data use (GB)"
+  #### if(costA == costB, "Same monthly cost", if(costA < costB, "Plan A is cheaper", "Plan B is cheaper"))
+  costA != costB -> ## "Save {currency(abs(costA - costB))} per month."
+]
+[
+  ### "Plan A"
+  ? feeA "Monthly fee ($)"
+  ? dataA "Included data (GB)"
+  ? rateA "Price per extra GB ($)"
+  ### "{currency(costA)} per month"
+  # "{fixed(extraA, 2)} GB over the allowance"
+]   [
+  ### "Plan B"
+  ? feeB "Monthly fee ($)"
+  ? dataB "Included data (GB)"
+  ? rateB "Price per extra GB ($)"
+  ### "{currency(costB)} per month"
+  # "{fixed(extraB, 2)} GB over the allowance"
+]

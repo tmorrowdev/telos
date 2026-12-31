@@ -1,0 +1,41 @@
+stages = ["Applied", "Interview", "Offer", "Rejected", "Withdrawn"]
+view = "Applied"
+companyDraft = ""
+roleDraft = ""
+newStage = "Applied"
+appliedDraft = "2026-07-20"
+applications = [
+  { company: "Northline Studio", role: "Product Designer", stage: "Applied", applied: "2026-07-16", sample: yes }
+  { company: "Cedar Works", role: "UX Designer", stage: "Interview", applied: "2026-07-10", sample: yes }
+  { company: "Fieldnote", role: "Design Researcher", stage: "Applied", applied: "2026-07-18", sample: yes }
+]
+
+### "Job applications"
+# "Track your applications and focus on one stage at a time."
+[
+  ### "Add an application"
+  ? companyDraft "Company"   ? roleDraft "Role"
+  ? newStage in stages "Stage"   ? appliedDraft "Date applied"
+  !!! "Add application" {
+    trim(companyDraft) or stop "Enter a company."
+    trim(roleDraft) or stop "Enter a role."
+    appliedDraft or stop "Choose the date you applied."
+    applications += { company: trim(companyDraft), role: trim(roleDraft), stage: newStage, applied: appliedDraft, sample: no }
+    view = newStage
+    companyDraft = ""
+    roleDraft = ""
+    say "Application added."
+  }
+]
+?tabs view in stages
+### "{view} · {count(applications, stage == view)}"
+* applications where stage == view
+  [
+    ### role
+    ## company   # "Applied {date(applied, "long")}"
+    sample -> #? "Sample"
+    ? stage in stages "Stage"   !-? "Remove" "Remove this application?" { applications -= item }
+  ]
+else "No applications in this stage."
+undoable -> ! "Undo" undo
+# "This tracker lives in this browser tab and does not save across sessions."

@@ -1,0 +1,227 @@
+{
+ "title": "Rise & Row",
+ "state": {
+  "error": "",
+  "day": "Saturday",
+  "menu": {
+   "Wednesday": "Country sourdough · Seeded rye",
+   "Thursday": "Country sourdough · Olive and rosemary",
+   "Friday": "Country sourdough · Focaccia with sea salt",
+   "Saturday": "Country sourdough · Seeded rye · Cinnamon buns",
+   "Sunday": "Country sourdough · Focaccia with sea salt · Cinnamon buns"
+  }
+ },
+ "derived": {
+  "/bakes": {
+   "$fn": "get",
+   "args": [
+    {
+     "$ref": "/menu"
+    },
+    {
+     "$ref": "/day"
+    }
+   ]
+  }
+ },
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Rise & Row"
+    },
+    "slots": {
+     "default": [
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "Neighbourhood sourdough, baked in small batches."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "From one starter to a neighbourhood bakery"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "Rise & Row began with a jar of starter and a few extra loaves for neighbours. We still give our dough an overnight rise and bake in small batches each morning. The country loaf is our staple; the rest of the counter changes through the week."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-grid",
+    "props": {
+     "variant": "2up",
+     "gap": "lg"
+    },
+    "children": [
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "What’s in the oven"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-select",
+           "props": {
+            "label": "Choose a bakery day",
+            "value": {
+             "$bind": "/day"
+            },
+            "items": [
+             {
+              "label": "Wednesday",
+              "value": "Wednesday"
+             },
+             {
+              "label": "Thursday",
+              "value": "Thursday"
+             },
+             {
+              "label": "Friday",
+              "value": "Friday"
+             },
+             {
+              "label": "Saturday",
+              "value": "Saturday"
+             },
+             {
+              "label": "Sunday",
+              "value": "Sunday"
+             }
+            ]
+           },
+           "events": {
+            "change": "set:/day"
+           }
+          },
+          {
+           "component": "cre8-text-passage",
+           "children": [
+            "{{/bakes}}"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Come by"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-list",
+           "props": {
+            "variant": "bare"
+           },
+           "children": [
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "24 Willow Lane · sample address"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Wednesday–Friday · 8 am–2 pm"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Saturday–Sunday · 9 am–2 pm"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Closed Monday and Tuesday"
+             ]
+            }
+           ]
+          },
+          {
+           "component": "cre8-text-passage",
+           "props": {
+            "size": "small"
+           },
+           "children": [
+            "Come early for the widest choice. Address, hours and menu are sample details."
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

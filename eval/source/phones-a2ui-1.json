@@ -1,0 +1,406 @@
+{
+ "title": "Phone Plan Compare",
+ "state": {
+  "gb": "18",
+  "a": "25",
+  "ai": "10",
+  "ar": "3",
+  "b": "40",
+  "bi": "25",
+  "br": "2",
+  "error": ""
+ },
+ "derived": {
+  "/ax": {
+   "$fn": "max",
+   "args": [
+    0,
+    {
+     "$fn": "sub",
+     "args": [
+      "{{/gb}}",
+      "{{/ai}}"
+     ]
+    }
+   ]
+  },
+  "/bx": {
+   "$fn": "max",
+   "args": [
+    0,
+    {
+     "$fn": "sub",
+     "args": [
+      "{{/gb}}",
+      "{{/bi}}"
+     ]
+    }
+   ]
+  },
+  "/at": {
+   "$fn": "round",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      100,
+      {
+       "$fn": "add",
+       "args": [
+        {
+         "$fn": "number",
+         "args": [
+          "{{/a}}"
+         ]
+        },
+        {
+         "$fn": "mul",
+         "args": [
+          "{{/ax}}",
+          "{{/ar}}"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "/bt": {
+   "$fn": "round",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      100,
+      {
+       "$fn": "add",
+       "args": [
+        {
+         "$fn": "number",
+         "args": [
+          "{{/b}}"
+         ]
+        },
+        {
+         "$fn": "mul",
+         "args": [
+          "{{/bx}}",
+          "{{/br}}"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "/ac": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      "{{/at}}",
+      100
+     ]
+    },
+    "USD"
+   ]
+  },
+  "/bc": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      "{{/bt}}",
+      100
+     ]
+    },
+    "USD"
+   ]
+  },
+  "/savings": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      {
+       "$fn": "abs",
+       "args": [
+        {
+         "$fn": "sub",
+         "args": [
+          "{{/at}}",
+          "{{/bt}}"
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "USD"
+   ]
+  },
+  "/winner": {
+   "$fn": "if",
+   "args": [
+    {
+     "$fn": "eq",
+     "args": [
+      "{{/at}}",
+      "{{/bt}}"
+     ]
+    },
+    "Both plans cost the same.",
+    {
+     "$fn": "if",
+     "args": [
+      {
+       "$fn": "lt",
+       "args": [
+        "{{/at}}",
+        "{{/bt}}"
+       ]
+      },
+      "Plan A saves {{/savings}} per month.",
+      "Plan B saves {{/savings}} per month."
+     ]
+    }
+   ]
+  }
+ },
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Phone Plan Compare"
+    },
+    "slots": {
+     "default": [
+      "Enter your monthly data usage and compare the cost of two plans."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "default": [
+      {
+       "component": "cre8-field",
+       "props": {
+        "label": "Monthly data usage (GB)",
+        "type": "number",
+        "min": 0,
+        "value": {
+         "$bind": "/gb"
+        }
+       },
+       "events": {
+        "input": "set:/gb"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-grid",
+    "props": {
+     "variant": "2up",
+     "gap": "lg"
+    },
+    "children": [
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Plan A"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Monthly fee ($)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/a"
+            }
+           },
+           "events": {
+            "input": "set:/a"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Included data (GB)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/ai"
+            }
+           },
+           "events": {
+            "input": "set:/ai"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Price per extra GB ($)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/ar"
+            }
+           },
+           "events": {
+            "input": "set:/ar"
+           }
+          }
+         ],
+         "footer": [
+          {
+           "component": "cre8-badge",
+           "props": {
+            "text": "{{/ac}} per month",
+            "status": "info"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Plan B"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Monthly fee ($)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/b"
+            }
+           },
+           "events": {
+            "input": "set:/b"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Included data (GB)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/bi"
+            }
+           },
+           "events": {
+            "input": "set:/bi"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Price per extra GB ($)",
+            "type": "number",
+            "min": 0,
+            "value": {
+             "$bind": "/br"
+            }
+           },
+           "events": {
+            "input": "set:/br"
+           }
+          }
+         ],
+         "footer": [
+          {
+           "component": "cre8-badge",
+           "props": {
+            "text": "{{/bc}} per month",
+            "status": "info"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "component": "cre8-inline-alert",
+    "props": {
+     "status": "info"
+    },
+    "children": [
+     "{{/winner}}"
+    ]
+   },
+   {
+    "component": "cre8-text-passage",
+    "props": {
+     "size": "small"
+    },
+    "children": [
+     "Estimates are in USD, before taxes and fees. Extra data is prorated for partial GB."
+    ]
+   }
+  ]
+ }
+}

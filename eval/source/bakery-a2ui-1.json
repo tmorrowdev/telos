@@ -1,0 +1,216 @@
+{
+ "title": "Rise & Row",
+ "state": {
+  "error": "",
+  "menu": [
+   {
+    "id": "1",
+    "day": "Tuesday–Thursday",
+    "bakes": "Country sourdough, seeded rye and rosemary focaccia"
+   },
+   {
+    "id": "2",
+    "day": "Friday",
+    "bakes": "Country sourdough, olive sourdough and rosemary focaccia"
+   },
+   {
+    "id": "3",
+    "day": "Saturday–Sunday",
+    "bakes": "Country sourdough, cinnamon buns and seasonal fruit galettes"
+   },
+   {
+    "id": "4",
+    "day": "Monday",
+    "bakes": "Closed — the starter gets fed, and the ovens get a rest."
+   }
+  ]
+ },
+ "derived": {},
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Rise & Row"
+    },
+    "slots": {
+     "default": [
+      "Slow-fermented sourdough from your neighbourhood bakery."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "headline-small"
+       },
+       "children": [
+        "From one starter to a shopfront"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "Rise & Row began with a jar of starter on the kitchen counter and more bread than we could eat. We started leaving loaves with neighbours, and soon they were asking what was coming out of the oven next. Today we still mix in small batches, let the dough rise overnight and bake it fresh in the morning."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-grid",
+    "props": {
+     "variant": "2up",
+     "gap": "lg"
+    },
+    "children": [
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "headline-small"
+           },
+           "children": [
+            "On the bake board"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-text-passage",
+           "children": [
+            "Our weekly rotation. Come early for the widest choice."
+           ]
+          },
+          {
+           "component": "cre8-list",
+           "props": {
+            "spacing": "padded"
+           },
+           "children": [
+            {
+             "$each": "/menu",
+             "node": {
+              "component": "cre8-list-item",
+              "children": [
+               "{{$item/day}} · {{$item/bakes}}"
+              ]
+             },
+             "empty": [
+              {
+               "component": "cre8-list-item",
+               "children": [
+                "The next bake schedule is coming soon."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "headline-small"
+           },
+           "children": [
+            "Come by for a loaf"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h3",
+            "type": "title-small"
+           },
+           "children": [
+            "Opening hours"
+           ]
+          },
+          {
+           "component": "cre8-list",
+           "children": [
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Tuesday–Friday · 8 am–2 pm"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Saturday–Sunday · 9 am–1 pm"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Monday · Closed"
+             ]
+            }
+           ]
+          },
+          {
+           "component": "cre8-inline-alert",
+           "props": {
+            "status": "info"
+           },
+           "children": [
+            "Preview: the story, bake schedule and hours are sample content. The street address is still to be confirmed."
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

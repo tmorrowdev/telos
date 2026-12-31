@@ -1,0 +1,42 @@
+companyDraft = ""
+roleDraft = ""
+initialStage = "Applied"
+appliedDate = "2026-07-01"
+stageView = "Applied"
+stages = ["Applied", "Interview", "Offer", "Rejected", "Withdrawn"]
+applications = [
+  { company: "Alder Studio", role: "Product Designer", stage: "Applied", applied: "2026-06-24", sample: yes }
+  { company: "Northline Tools", role: "UX Designer", stage: "Applied", applied: "2026-06-26", sample: yes }
+  { company: "Moss & Field", role: "Design Researcher", stage: "Interview", applied: "2026-06-15", sample: yes }
+]
+
+### "Job applications"
+[
+  ### "Add an application"
+  ? companyDraft "Company"   ? roleDraft "Role"
+  ? initialStage in stages "Stage"   ? appliedDate "Date applied"
+  !!! "Add application" {
+    trim(companyDraft) or stop "Enter a company."
+    trim(roleDraft) or stop "Enter a role."
+    appliedDate or stop "Choose the date you applied."
+    applications += { company: trim(companyDraft), role: trim(roleDraft), stage: initialStage, applied: appliedDate, sample: no }
+    stageView = initialStage
+    companyDraft = ""
+    roleDraft = ""
+  }
+]
+[
+  ### "Applications by stage"
+  ?tabs stageView in stages
+  * applications where stage == stageView
+    (
+      ## role
+      # "{company} · Applied {date(applied, "long")}"
+      sample -> #? "Sample"
+    )   ? stage in stages "Move to stage"
+    !-? "Remove" "Remove this application?" { applications -= item }
+  else # "No applications in this stage."
+  any(applications, sample) -> ! "Clear samples" { applications -= sample }
+  undoable -> ! "Undo" undo
+]
+# "Applications are kept in this browser tab only."

@@ -1,0 +1,273 @@
+{
+ "title": "Paint Calculator",
+ "state": {
+  "length": "5",
+  "width": "4",
+  "height": "2.5",
+  "coats": "2",
+  "error": ""
+ },
+ "derived": {
+  "/valid": {
+   "$fn": "and",
+   "args": [
+    {
+     "$fn": "gt",
+     "args": [
+      "{{/length}}",
+      0
+     ]
+    },
+    {
+     "$fn": "gt",
+     "args": [
+      "{{/width}}",
+      0
+     ]
+    },
+    {
+     "$fn": "gt",
+     "args": [
+      "{{/height}}",
+      0
+     ]
+    },
+    {
+     "$fn": "gte",
+     "args": [
+      "{{/coats}}",
+      1
+     ]
+    },
+    {
+     "$fn": "eq",
+     "args": [
+      {
+       "$fn": "mod",
+       "args": [
+        "{{/coats}}",
+        1
+       ]
+      },
+      0
+     ]
+    }
+   ]
+  },
+  "/area": {
+   "$fn": "mul",
+   "args": [
+    2,
+    {
+     "$fn": "add",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/length}}"
+       ]
+      },
+      {
+       "$fn": "number",
+       "args": [
+        "{{/width}}"
+       ]
+      }
+     ]
+    },
+    "{{/height}}"
+   ]
+  },
+  "/litres": {
+   "$fn": "div",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      "{{/area}}",
+      "{{/coats}}"
+     ]
+    },
+    10
+   ]
+  },
+  "/estimate": {
+   "$fn": "fixed",
+   "args": [
+    "{{/litres}}",
+    2
+   ]
+  },
+  "/buy": {
+   "$fn": "ceil",
+   "args": [
+    "{{/litres}}"
+   ]
+  }
+ },
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "How much paint do I need?"
+    },
+    "slots": {
+     "default": [
+      "Estimate paint for four walls at 10 m² per litre per coat. The ceiling is excluded, and doors and windows are not subtracted."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Room measurements"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-grid",
+       "props": {
+        "variant": "1-2-4up",
+        "gap": "lg"
+       },
+       "children": [
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Length (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/length"
+            }
+           },
+           "events": {
+            "input": "set:/length"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Width (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/width"
+            }
+           },
+           "events": {
+            "input": "set:/width"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Height (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/height"
+            }
+           },
+           "events": {
+            "input": "set:/height"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Number of coats",
+            "type": "number",
+            "min": 1,
+            "value": {
+             "$bind": "/coats"
+            }
+           },
+           "events": {
+            "input": "set:/coats"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "$if": {
+        "$ref": "/valid"
+       },
+       "then": [
+        {
+         "component": "cre8-heading",
+         "props": {
+          "tagVariant": "h2",
+          "type": "headline-default"
+         },
+         "children": [
+          "{{/estimate}} L of paint"
+         ]
+        },
+        {
+         "component": "cre8-text-passage",
+         "children": [
+          "If buying by the whole litre, round up to {{/buy}} L."
+         ]
+        }
+       ],
+       "else": {
+        "component": "cre8-inline-alert",
+        "props": {
+         "status": "info"
+        },
+        "children": [
+         "Enter positive room dimensions and at least one whole coat."
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

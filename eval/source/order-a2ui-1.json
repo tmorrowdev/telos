@@ -1,0 +1,379 @@
+{
+ "title": "Café Order",
+ "state": {
+  "error": "",
+  "menu": [
+   {
+    "id": "espresso",
+    "name": "Espresso",
+    "price": 300,
+    "qty": 0
+   },
+   {
+    "id": "latte",
+    "name": "Caffè latte",
+    "price": 475,
+    "qty": 0
+   },
+   {
+    "id": "tea",
+    "name": "Chai tea",
+    "price": 400,
+    "qty": 0
+   },
+   {
+    "id": "croissant",
+    "name": "Butter croissant",
+    "price": 350,
+    "qty": 0
+   }
+  ],
+  "subtotal": 0
+ },
+ "derived": {
+  "/tax": {
+   "$fn": "round",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      "{{/subtotal}}",
+      0.08
+     ]
+    }
+   ]
+  },
+  "/subtotalText": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      "{{/subtotal}}",
+      100
+     ]
+    },
+    "USD"
+   ]
+  },
+  "/taxText": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      "{{/tax}}",
+      100
+     ]
+    },
+    "USD"
+   ]
+  },
+  "/totalText": {
+   "$fn": "currency",
+   "args": [
+    {
+     "$fn": "div",
+     "args": [
+      {
+       "$fn": "add",
+       "args": [
+        "{{/subtotal}}",
+        "{{/tax}}"
+       ]
+      },
+      100
+     ]
+    },
+    "USD"
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "plus",
+   "kind": "state",
+   "description": "Add a serving",
+   "steps": [
+    {
+     "op": "increment",
+     "path": "$item/qty"
+    },
+    {
+     "op": "increment",
+     "path": "/subtotal",
+     "by": {
+      "$ref": "$item/price"
+     }
+    }
+   ]
+  },
+  {
+   "name": "minus",
+   "kind": "state",
+   "description": "Remove a serving",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "gt",
+      "args": [
+       {
+        "$ref": "$item/qty"
+       },
+       0
+      ]
+     },
+     "message": "This item is not in the order."
+    },
+    {
+     "op": "increment",
+     "path": "$item/qty",
+     "by": -1
+    },
+    {
+     "op": "increment",
+     "path": "/subtotal",
+     "by": {
+      "$fn": "sub",
+      "args": [
+       0,
+       {
+        "$ref": "$item/price"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Café Order"
+    },
+    "slots": {
+     "default": [
+      "Choose items from the menu to build your order."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-grid",
+    "props": {
+     "variant": "2up",
+     "gap": "lg"
+    },
+    "children": [
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Menu"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-grid",
+           "props": {
+            "variant": "2up",
+            "gap": "lg"
+           },
+           "children": [
+            {
+             "$each": "/menu",
+             "node": {
+              "component": "cre8-grid-item",
+              "children": [
+               {
+                "component": "cre8-heading",
+                "props": {
+                 "tagVariant": "h3",
+                 "type": "title-default"
+                },
+                "children": [
+                 "{{$item/name}}"
+                ]
+               },
+               {
+                "component": "cre8-badge",
+                "props": {
+                 "status": "info",
+                 "text": {
+                  "$expr": {
+                   "$fn": "currency",
+                   "args": [
+                    {
+                     "$fn": "div",
+                     "args": [
+                      {
+                       "$ref": "$item/price"
+                      },
+                      100
+                     ]
+                    },
+                    "USD"
+                   ]
+                  }
+                 }
+                }
+               },
+               {
+                "component": "cre8-text-passage",
+                "children": [
+                 "Quantity: {{$item/qty}}"
+                ]
+               },
+               {
+                "component": "cre8-button-group",
+                "children": [
+                 {
+                  "component": "cre8-button",
+                  "props": {
+                   "text": "−",
+                   "size": "sm",
+                   "variant": "secondary",
+                   "disabled": {
+                    "$expr": {
+                     "$fn": "eq",
+                     "args": [
+                      {
+                       "$ref": "$item/qty"
+                      },
+                      0
+                     ]
+                    }
+                   }
+                  },
+                  "events": {
+                   "click": "minus"
+                  }
+                 },
+                 {
+                  "component": "cre8-button",
+                  "props": {
+                   "text": "+",
+                   "size": "sm"
+                  },
+                  "events": {
+                   "click": "plus"
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Order summary"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "$if": {
+            "$fn": "eq",
+            "args": [
+             "{{/subtotal}}",
+             0
+            ]
+           },
+           "then": {
+            "component": "cre8-text-passage",
+            "children": [
+             "No items yet. Use + to add one."
+            ]
+           }
+          },
+          {
+           "component": "cre8-list",
+           "props": {
+            "variant": "bare"
+           },
+           "children": [
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Subtotal: {{/subtotalText}}"
+             ]
+            },
+            {
+             "component": "cre8-list-item",
+             "children": [
+              "Tax (8%): {{/taxText}}"
+             ]
+            }
+           ]
+          },
+          {
+           "component": "cre8-divider"
+          },
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h3",
+            "type": "title-large"
+           },
+           "children": [
+            "Total: {{/totalText}}"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,698 @@
+[
+ {
+  "id": "water",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) B fits the brief more closely: it shows today’s total against the 2,000 ml goal, offers both quick-add buttons, and reveals Undo only after a drink is added. A wins on clarity: “250 / 2,000 ml” puts progress and goal on one line, the buttons sit side by side, and the log confirms exactly what was added. B looks better because the intake total, not the page title, gets the strongest visual emphasis, and one card keeps the layout focused. I’d ship B and put its two quick-add buttons on the same row.",
+   "(A is telos, B is a2ui) A fits the request more closely: it shows today’s total, progress toward 2,000 ml, and labeled glass and bottle buttons in one card. Undo appears only once there’s a drink to undo. B is clearer in use: “250 / 2,000 ml” puts the total and goal together, the quick buttons sit side by side, and “Glass · 250 ml” confirms exactly what was recorded. A looks better overall: the intake number gets top billing, while B’s oversized heading and roomy log card draw attention away from it. I’d ship A with B’s side-by-side buttons."
+  ]
+ },
+ {
+  "id": "gifts",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both cover the requested fields, but B makes the $300 budget easier to reconcile by showing planned, bought, and remaining amounts together. It also labels the starter gifts as samples. When the $40 scarf appears, the prominent balance drops from $191 to $151 while the bought total stays at $28. A’s explicit “Not bought” badges are useful, but B’s separate budget and entry panels establish a clearer hierarchy, and its aligned rows make prices and checkboxes easier to scan than A’s wide, mostly empty cards. I’d ship B.",
+   "(A is telos, B is a2ui) Both cover the requested fields and subtract planned gifts from the $300 budget. A fits better because it labels the starter entries as samples and separates planned costs from purchases. It’s also clearer: the dedicated budget card makes the remaining amount the first thing you see, and after adding Sam’s $40 scarf, the balance drops from $191 to $151 while the bought total stays at $28. B’s explicit “Not bought” labels are helpful, but A’s aligned prices and checkboxes make the whole list easier to scan. I’d ship A: its compact rows and distinct budget, form, and list sections feel more balanced than B’s oversized title and mostly empty full-width gift cards."
+  ]
+ },
+ {
+  "id": "paint",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "tie",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "tie",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "tie",
+   "looks": "telos",
+   "overall": "tie"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both apps cover the request: three dimensions in metres, a coat count, and a fixed coverage rate of 10 m²/L. Both correctly update from 7.00 L to 14.40 L. B is clearer because the fields lead straight into the estimate, and the 15 L buying recommendation gets its own line instead of sharing one with the calculation. A’s purple result is easy to spot, but its oversized title and uneven card heights make the layout less balanced. I’d ship B: the single card and aligned row of dimensions feel more cohesive, even if the coats field is wider than it needs to be.",
+   "(A is telos, B is a2ui) Both apps cover the request without unnecessary inputs: three dimensions in metres, coat count, and a fixed rate of 10 m² per litre. Both correctly show 14.40 L after the edits and recommend 15 L if buying whole litres. B is clearer because it states the four-wall scope and coverage rate up front, then puts the estimate in a dedicated card beside the inputs. A looks better: the three dimensions line up in one row, and the compact single card gives the litre total more prominence than the title. I’d ship B because its input-and-result layout is easier to scan."
+  ]
+ },
+ {
+  "id": "quiz",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "tie",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Fit is a tie: both deliver a five-question planet quiz and a score out of five. B is clearer: “Question 1 of 5” sets expectations, the answer buttons make the first action obvious, and the large final score is harder to miss than A’s small badge. B also looks better: the prompt, answers, and result share a consistent left edge and have room to breathe, while A’s question labels run together and its dropdowns touch. I’d ship B.",
+   "(A is telos, B is a2ui) Both deliver a five-question planet quiz and a final score, but A gets there more directly: the answer choices are visible without opening dropdowns, and “Play again” gives the result screen a useful next step. A’s progress counter, prominent question, and large final score make each screen easy to read at a glance. Its card is wider than the content needs, but the spacing is consistent. In B, adjacent question labels run together, the dropdowns touch, and the final score is tucked into a small badge. I’d ship A."
+  ]
+ },
+ {
+  "id": "guests",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) I’d ship B. It shows exactly the three requested RSVP counts and lets you remove the clearly labeled sample guests before building your own list. Both apps show Priya added and the Coming count rising from 1 to 2, but B makes that change easier to spot with large numerals and a dedicated row for Priya. B’s evenly aligned count cards and inline Add guest button give it a stronger hierarchy than A’s tiny badges, oversized form, and touching dropdowns. I’d tighten the gap between guest names and their RSVP controls in B.",
+   "(A is telos, B is a2ui) I’d ship A. Both apps show Priya added and the Coming count rising from 1 to 2, but A sticks to the three requested RSVP categories and gives users a visible way to remove the labeled sample guests. B adds an unrequested “Awaiting reply” category and shows no remove control. B’s dedicated “Add a guest” heading is helpful, but A puts the button beside the name field, makes the counts easier to scan, and gives each guest a distinct row. A’s evenly sized count cards and consistent row alignment look more balanced than B’s oversized title and dropdowns that touch edge to edge."
+  ]
+ },
+ {
+  "id": "jobs",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "a2ui",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "a2ui",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "a2ui",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both capture all four fields and show one stage at a time. B fits better because it labels its sample records and lets users clear them or remove individual entries. B is also clearer: the stage tabs expose every option, underline the active stage, and explain why the Offer view is empty. A looks better: its cards keep each role, company, date, and stage control together, while B’s stage controls sit far from the records they affect. I’d ship B for its clearer stage navigation, but I’d fix tab-only storage before relying on it as a long-term tracker.",
+   "(A is telos, B is a2ui) A is the better fit: both cover all four fields and let you update an application's stage, but A lets you remove entries and clear its clearly labeled samples. A is also clearer: the tabs expose every stage, underline the active one, and show an explicit empty state for Offer. B's dropdown hides the other stages. B looks better at the record level: the role and company form a strong heading, with the date and stage control grouped beneath it. A's controls feel scattered across wide rows. I'd ship A for its easier stage navigation, but make storage durable before relying on it for a job search; both apps disclose that records are limited to the current tab or session."
+  ]
+ },
+ {
+  "id": "leave",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "a2ui",
+   "clarity": "tie",
+   "looks": "telos",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A fits better: it explicitly says all four fields are required, starts both dates blank, and shows Submit disabled on the empty form. B pre-fills both dates and shows an active Send button; the screenshots don't establish whether it blocks incomplete submissions. B is clearer after submission: it replaces the form with a confirmation that uses readable dates and offers a clear next step. B also looks more balanced, with a proportionate heading and consistent alignment inside one card. I'd ship A for its clearer required-field behavior, but neither app actually sends the request to anyone.",
+   "(A is telos, B is a2ui) B fits better: both forms show all four fields and a confirmation, but B starts with blank dates and a visibly disabled submit button, making the required-field rule apparent. A preselects both dates and shows an active-looking Send button, though the screenshots don’t establish whether it validates on click. B is clearer upfront about what’s required and where the request goes. A has the cleaner finish: its compact heading and single card are better balanced, and its confirmation replaces the form with readable dates and an explicit next step. I’d ship B for the clearer submission guardrails, but neither app actually sends the request to anyone."
+  ]
+ },
+ {
+  "id": "order",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "tie",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "tie",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "a2ui",
+   "looks": "tie",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both fit the request: a short menu, per-item plus and minus controls, and a running subtotal, 8% tax, and total. Both correctly show $10.75 + $0.86 = $11.61 after use. A is clearer because the labeled quantity and both buttons sit together under each item, and the minus button is visibly muted at zero. In B, the plus button is far from the quantity and minus. I’d ship A: its separate menu and summary cards give the page a clearer hierarchy, though the menu items could use more space between them.",
+   "(A is telos, B is a2ui) Both cover the request: a short menu, quantity controls for each item, and a running subtotal, 8% tax, and total. Both correctly show $10.75 + $0.86 = $11.61 after use. B is clearer because it pairs the plus and minus buttons, labels each quantity, and visibly distinguishes the inactive minus buttons at zero. A has the cleaner layout: its single-line items are easier to scan, and the divider and bold total give the summary a clear hierarchy. B’s stacked items feel cramped on the left despite the unused space in the menu card. I’d ship B because its controls are easier to understand and use; A places the plus button across the card from the quantity it changes."
+  ]
+ },
+ {
+  "id": "poll",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "a2ui",
+   "clarity": "a2ui",
+   "looks": "a2ui",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A is the better fit: teammates can vote in one tap, and the bar chart and tally update together. B starts at zero and gives explicit ‘Vote counted’ feedback, but its chart says ‘No data yet’ even after recording a vote. A is clearer because all lunch options are visible up front, and its aligned buttons and distinct voting and results sections look more polished than B’s sparse layout and large empty chart panel. I’d ship A, but start the real poll at zero so sample votes don’t influence the result.",
+   "(A is telos, B is a2ui) B is the better fit: voting takes one tap, and the bar chart and tally both update. A starts at zero and confirms the vote, but its chart still says “No data yet” after counting one. B is clearer because every choice is visible up front and the updated total sits in the Results heading. Its evenly spaced buttons and labeled bars also give the page a stronger visual hierarchy than A’s tall empty chart box and scattered counts. I’d ship B, but start it at zero so sample votes don’t influence the team’s decision."
+  ]
+ },
+ {
+  "id": "phones",
+  "set": "shared",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both apps cover the requested inputs and show correct totals in the screenshots. B edges ahead on fit by showing how many GB each plan bills as extra and explicitly handling equal costs. It’s clearer because the verdict and savings sit directly below the usage field you just changed, rather than below both plan cards. B also has the stronger visual hierarchy: the verdict gets the largest type, and the bold monthly totals are easy to scan across the aligned cards. A’s rounding caveat is useful, but I’d ship B.",
+   "(A is telos, B is a2ui) Both apps cover all three plan inputs and recalculate monthly costs when usage changes. A has the edge on fit because it shows how many GB each plan goes over its allowance, making the totals easier to verify. It’s also clearer: the verdict sits directly below the usage field, showing a tie at first and then naming the cheaper plan and the $74 monthly savings at 37 GB. B’s blue savings strip is distinct, but it sits below both plan cards. I’d ship A: its restrained page title, aligned cards, and bold monthly totals give the comparison a stronger visual hierarchy than B’s oversized title and understated totals."
+  ]
+ },
+ {
+  "id": "bakery",
+  "set": "beyond",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "a2ui",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A fits the brief better: it tells a specific origin story, offers a day selector with Saturday’s bake shown, and gives clearly labeled sample visit details, including hours and closed days. It’s also clearer: the day selector and visit information sit side by side, while B’s prominent “Plan your visit” button promises information the visit section doesn’t have. B looks better: the bread photography, balanced image-and-text story section, and evenly aligned product cards give it a stronger visual hierarchy than A’s uneven lower panels. I’d ship A after confirming the address, hours, and menu.",
+   "(A is telos, B is a2ui) B fits better: it tells a concrete origin story, pairs a labeled day picker with that day’s bake, and shows where and when to visit, with the details marked as samples. It’s also clearer: Saturday’s lineup sits directly below the selector, and opening hours are visible alongside it. A’s prominent “Plan your visit” button promises more than its visit section delivers. A wins on looks: the bread photography, balanced photo-and-copy story section, and evenly aligned menu cards feel more polished than B’s uneven lower panels. I’d ship B once the sample menu, address, and hours are replaced with confirmed details."
+  ]
+ },
+ {
+  "id": "energy",
+  "set": "beyond",
+  "repeat": 0,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "tie"
+  },
+  "why": [
+   "(A is a2ui, B is telos) B wins on fit: its ribbons directly connect all three sources to the four household uses, and both season tabs are visible. A wins on clarity: the stacked bars and exact-value table make individual contributions easier to read than B’s thin, crossing ribbons, especially when B reorders the nodes in winter. B wins on looks: the flow diagram fills its card and the two aligned summary cards give the page a clear visual hierarchy, while A’s chart leaves a large blank area on the right. I’d ship B because it best answers the central question: where does the energy go?",
+   "(A is telos, B is a2ui) A fits the request better: its ribbons show energy moving from each source to each household use, and both seasons are one click away in visible tabs. B is clearer: its high-contrast legend, fixed category order, and labeled kWh/day table make it easy to see exactly what powers each use. In A, overlapping ribbons and rows that reorder between seasons make that comparison harder. A looks better: the full-width diagram and paired summary cards feel balanced, while B leaves a large blank area to the right of its chart. I’d ship B because the source-to-use breakdown is easier to read in both seasons."
+  ]
+ },
+ {
+  "id": "water",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both cover the 2,000 ml goal and offer one-tap glass and bottle buttons. B edges ahead on fit because Undo lets you correct an accidental tap. A is clearer: “250 of 2,000 ml” puts progress in one line, the plus signs signal what the buttons do, and “Glass · 250 ml” confirms exactly what was logged. B looks better: the intake total, not an oversized page title, gets the strongest emphasis, and the divider neatly separates progress from the buttons. I’d ship B for that cleaner hierarchy and the ability to undo a mistake.",
+   "(A is telos, B is a2ui) Both cover the 2,000 ml goal and offer one-tap glass and bottle entries. A wins on fit because Undo lets you correct an accidental tap. B wins on clarity: “250 of 2,000 ml” puts progress in one line, the plus signs make the buttons’ effect explicit, and the log confirms “Glass · 250 ml” rather than just “250 ml.” A looks better because the intake total is the focal point and the controls sit higher on the page; B’s oversized title and repeated goal copy compete with the tracker. I’d ship A for its tighter layout and easy correction."
+  ]
+ },
+ {
+  "id": "gifts",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both cover the requested gift details and correctly subtract the new $40 scarf from the planning budget without counting it as bought. B wins on fit because it also lets you edit a gift rather than remove and re-enter it. B makes the remaining balance the first thing you see, with the $300 budget, planned total, and bought total together; A’s explicit “Not bought” badges are clearer than B’s unchecked boxes, but its budget breakdown is less scannable. B’s tinted budget panel and aligned gift rows make better use of the space than A’s oversized title and tall, mostly empty gift cards. I’d ship B.",
+   "(A is telos, B is a2ui) Both cover the core request, but A is a better fit for a plan that changes: each gift has an Edit control, and the budget summary shows the $300 limit, planned total, and bought total together. A is also clearer about the effect of adding a gift: the $40 scarf takes the prominent balance from $172 to $132 while the bought total stays at $28. B’s explicit Bought and Not bought badges are easier to read than unchecked boxes, but its oversized title and full-width card for every gift give secondary elements too much space. I’d ship A for its stronger budget hierarchy and compact, aligned list."
+  ]
+ },
+ {
+  "id": "paint",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "a2ui",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "tie",
+   "looks": "a2ui",
+   "overall": "tie"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both apps cover the requested inputs, use 10 m² per litre per coat, and correctly show 14.40 L after use. B edges ahead on fit and clarity: its dedicated result section shows the 48 m² of wall area and 3 coats behind the estimate, so the total is easy to check. A looks better: its four evenly sized fields make a compact, balanced row, while B gives a single-digit coat count an entire row. I’d ship B because the clearer breakdown is worth the extra space.",
+   "(A is telos, B is a2ui) Both cover the requested inputs and correctly return 14.40 L for the tested room. A wins on fit because it also shows the 48 m² wall area and three coats behind that estimate, making it easy to check. B wins on clarity and looks: it states the wall-only assumptions up front, aligns all four fields in one row, and puts the answer and 15 L buying recommendation directly below. I’d ship B for that more compact, easier-to-scan layout."
+  ]
+ },
+ {
+  "id": "quiz",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "tie",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "tie",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both deliver a five-question planet quiz and report the score at the end. B makes the next step obvious: “Question 1 of 5” sets expectations, and the answer buttons are visible without opening a menu. On completion, the large 5 / 5 is the focal point, with “Play again” clearly secondary. B’s consistent spacing and alignment look more polished than A’s four labels running together above edge-to-edge dropdowns, with the fifth question stranded on its own row. I’d ship B.",
+   "(A is telos, B is a2ui) Both deliver a five-question planet quiz and show the final score, so fit is a tie. A is clearer: it shows one question at a time, keeps the answer choices visible, and gives the final score its own screen. B’s first four question labels run together above touching dropdowns, and the score is less prominent below the completed form. A’s card is wider than it needs to be, but its consistent alignment and spacing look more polished. I’d ship A."
+  ]
+ },
+ {
+  "id": "guests",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A fits the task better: both apps show Priya as Coming and update the counts, but A keeps guests who haven’t replied separate from those who actually said Maybe. B is clearer and better composed: the three RSVP counts are easy to compare side by side, the Add guest button sits next to the name field, and the shorter header and compact form leave more room for the list. A’s tiny badges stacked in a wide card waste space and push the controls down. I’d ship B for the layout, but change its default RSVP to Awaiting reply so the Maybe count stays meaningful.",
+   "(A is telos, B is a2ui) Both apps let you add guests, change their RSVPs, and see the counts update: Priya appears as Coming, and the Coming count rises from 1 to 2. A fits the request more closely by sticking to the three requested statuses instead of adding an Awaiting reply category. It’s clearer because it identifies the starter names as samples, explains that new guests start as Maybe, and places the Add guest button beside the name field. I’d ship A: its large, aligned counters make the totals easy to compare, while B stacks tiny badges in a wide card and repeats each guest’s name in the row controls."
+  ]
+ },
+ {
+  "id": "jobs",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "a2ui",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "a2ui",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "a2ui",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) B wins on fit and clarity. Both capture all four fields and show one stage at a time, but B lets users switch stages in one click, labels sample entries, and confirms the add with an “Application added” toast. A looks better: its two-column cards use the available width well, while B’s full-width cards leave large gaps between the details and the Remove action. I’d ship B for the clearer workflow, but add cross-session saving before release. Both apps explicitly say they don’t save across sessions, a real limitation for a job tracker.",
+   "(A is telos, B is a2ui) A fits better: both capture the four requested fields and show one stage at a time, but A also lets you remove entries and clearly marks sample data. A is clearer: the stage tabs expose every option without opening a dropdown, and the highlighted Interview tab, count, and “Application added” message confirm where the new entry landed. B looks better: its compact, aligned cards make better use of the width than A’s tall cards with Remove stranded at the far edge. I’d choose A for the easier tracking workflow, but add persistence before shipping: both apps say changes are session-only."
+  ]
+ },
+ {
+  "id": "leave",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "a2ui",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A fits the brief better: all four fields start blank, the form says they’re required, and Submit is visibly disabled on the empty form. B starts with both dates prefilled, making it easier to submit dates the user never chose. A is also clearer up front about what’s required and what submission does, though B’s confirmation is easier to scan and includes the reason. B looks better: the restrained heading, evenly spaced date fields, and multiline reason box make for a more balanced card. I’d ship A as the browser-only version because preventing incomplete or accidental requests matters more here. Neither app actually notifies an approver.",
+   "(A is telos, B is a2ui) B better fits the brief: all four fields start blank, Submit is visibly disabled on the empty form, and the success message confirms whose request was recorded and for which dates. B also makes the next step clearer with an upfront required-fields note and calendar icons. A’s prefilled dates can be accepted by accident, and its enabled-looking Send button doesn’t show whether incomplete submission is blocked. A looks better: the modest title, generous gap between the date fields, and multiline reason box make the form feel more balanced than B’s oversized heading and tight date row. I’d ship B as the better form, but add actual delivery before calling a request sent: both apps explicitly say they don’t notify an approver."
+  ]
+ },
+ {
+  "id": "order",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "tie",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "tie",
+    "clarity": "a2ui",
+    "looks": "a2ui",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "tie",
+   "clarity": "a2ui",
+   "looks": "a2ui",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both cover the brief: a short menu, plus and minus for each item, and a running subtotal, 8% tax, and total. The totals shown after use are correct in both. A is clearer because it groups each item’s controls with its labeled quantity, visually distinguishes unavailable minus buttons, and tells users to press + to start. Its side-by-side cards keep the running total visible while ordering. B makes the total prominent, but puts it below a tall menu and stretches the plus buttons far from their quantities. A’s compact grid and aligned cards make better use of the space. I’d ship A.",
+   "(A is telos, B is a2ui) Fit is a tie: both show a short menu with per-item plus and minus controls, and both correctly update the subtotal, 8% tax, and total. B is clearer: it groups each item’s controls beside each other, labels the quantity, and visibly disables minus at zero. Its empty summary tells users to start with +. B also looks better: the compact menu grid and top-aligned summary keep the controls and running total in one view. A gives the total stronger emphasis, but stretches each plus button far from its item and puts the summary below a tall menu. I’d ship B."
+  ]
+ },
+ {
+  "id": "poll",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) B is the better fit: it starts at zero and charts actual team votes, while A adds six sample votes to the same tally. A is clearer at the point of voting: every option is visible and takes one click, and exact counts sit below the chart. B hides the choices in a dropdown, though its confirmation and Undo make the outcome clearer. B also looks more balanced: the heading is proportionate and the chart fills its card, whereas A’s oversized title and left-aligned plot leave the results card visually lopsided. I’d ship B because the team can trust the tally from the first vote.",
+   "(A is telos, B is a2ui) I’d ship A. It starts at zero, charts the votes the team actually casts, and offers an undo. B discloses its six sample votes, but they still count toward the lunch decision. B wins on clarity: every option is visible as a one-click button, and the exact counts sit below the chart. A gives clearer confirmation after voting, but hides the choices in a dropdown. A also looks more balanced: its restrained headings and full-width chart work better together than B’s oversized title and chart that leaves a broad gap on the right."
+  ]
+ },
+ {
+  "id": "phones",
+  "set": "shared",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "telos",
+    "looks": "telos",
+    "overall": "telos"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "telos",
+   "looks": "telos",
+   "overall": "telos"
+  },
+  "why": [
+   "(A is a2ui, B is telos) Both apps cover the requested inputs and correctly recalculate monthly costs for their respective sample plans. B edges ahead on fit by showing how many GB each plan goes over its allowance, which helps explain the totals. It’s clearer because the cheaper plan and monthly savings sit directly below the usage field; at 37 GB, the $69 savings is hard to miss. B also looks better: the result gets more visual weight than the page title, and matching dividers make the two totals easy to scan. A is more compact, but its small total badges and bottom savings callout underplay the answer. I’d ship B.",
+   "(A is telos, B is a2ui) Both apps cover the requested inputs and correctly update the monthly totals. A edges out B on fit by showing how many GB each plan is over its allowance, which helps explain the totals without adding another control. A is clearer because the winner and savings sit directly below the usage field; at 37 GB, you immediately see that Plan B saves $69 per month. A also looks more balanced: the result gets the largest type, and the aligned monthly totals are easier to scan than B’s small price badges. I’d ship A."
+  ]
+ },
+ {
+  "id": "bakery",
+  "set": "beyond",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   },
+   {
+    "fit": "a2ui",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "a2ui",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "a2ui"
+  },
+  "why": [
+   "(A is a2ui, B is telos) A fits the brief better: it tells a specific origin story and shows what’s baked on different days, alongside sample opening hours. B gives three bread descriptions without a weekly schedule, and its prominent “Plan your visit” button leads to a section with neither an address nor hours. A is clearer because the bake board and hours sit side by side, with no navigation needed. B looks better: the bread photography, balanced story section, and aligned product cards give it a stronger visual hierarchy. I’d ship A once the address and hours are confirmed.",
+   "(A is telos, B is a2ui) B fits the brief better: it tells a specific origin story and shows what’s baked by day, while A offers three sample loaves with no day-by-day schedule. B is also clearer: the bake rotation and opening hours sit side by side, with a visible note that the details are samples. A’s navigation is clear, but its prominent “Plan your visit” button leads to a section with neither an address nor hours. A looks better: the bread photography, balanced photo-and-copy story section, and evenly aligned loaf cards give it more character than B’s uneven card layout. I’d ship B once the story, schedule, hours, and street address are confirmed."
+  ]
+ },
+ {
+  "id": "energy",
+  "set": "beyond",
+  "repeat": 1,
+  "votes": [
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "telos"
+   },
+   {
+    "fit": "telos",
+    "clarity": "a2ui",
+    "looks": "telos",
+    "overall": "a2ui"
+   }
+  ],
+  "winner": {
+   "fit": "telos",
+   "clarity": "a2ui",
+   "looks": "telos",
+   "overall": "tie"
+  },
+  "why": [
+   "(A is a2ui, B is telos) B fits the request better: its ribbons show where energy goes, including the path from solar through the battery to the home, and both season choices are visible as tabs. A is clearer for reading exact values: the fixed row order, color legend, and table make each source-to-use split easy to verify. B’s crossing ribbons and reordered endpoints make some routes harder to follow after switching seasons. B looks better overall: the diagram uses the full card width and the totals sit in a distinct summary row, while A’s plot leaves a large blank area to its right. I’d ship B because the flow itself is the centerpiece, not something the user has to reconstruct from bars.",
+   "(A is telos, B is a2ui) A wins on fit: its flow diagram traces energy from source to end use, shows solar charging the battery, and puts Summer and Winter one click away. B wins on clarity: distinct source colors, a fixed order for the four end uses, and an exact kWh table make it easier to see what powers what without tracing overlapping ribbons. A looks better: the full-width diagram anchors the page, while B’s oversized title and unused space to the right of the chart make it feel less balanced. I’d ship B because it answers the core question more reliably at a glance. I’d keep the bar scale fixed across seasons so an unchanged load, like the car’s 8 kWh, doesn’t appear to shrink."
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+draft = ""
+guests = [{name: "Maya", rsvp: "Coming"}, {name: "Jordan", rsvp: "Maybe"}, {name: "Sam", rsvp: "Not coming"}]
+### "Party guest list"
+[
+  # "Coming"
+  #### count(guests, rsvp == "Coming")
+]   [
+  # "Maybe"
+  #### count(guests, rsvp == "Maybe")
+]   [
+  # "Not coming"
+  #### count(guests, rsvp == "Not coming")
+]
+[
+  ### "Guests · {count(guests)} total"
+  # "Sample guests are included to get you started."
+  ? draft "Guest name"   !!! "Add guest" {
+    trim(draft) or stop "Enter a guest name first."
+    guests += {name: trim(draft), rsvp: "Maybe"}
+    draft = ""
+  }
+  * guests
+    ## name   ? rsvp in ["Coming", "Maybe", "Not coming"] "RSVP"   !- "Remove" { guests -= item }
+  else "No guests yet. Add someone to get started."
+  undoable -> ! "Undo" undo
+]

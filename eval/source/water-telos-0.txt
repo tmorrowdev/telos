@@ -1,0 +1,15 @@
+intake = 0
+goal = 2000
+remaining = max(0, goal - intake)
+
+[
+  ### "Today's water"
+  #### "{intake} ml"
+  ## min(intake, goal) of goal "2,000 ml daily goal"
+  remaining > 0 -> # "{remaining} ml to go"
+  else #+ "Daily goal reached"
+  ---
+  !!! "+ Glass · 250 ml" { intake += 250 }
+  !! "+ Bottle · 500 ml" { intake += 500 }
+  undoable -> ! "Undo last drink" undo
+]

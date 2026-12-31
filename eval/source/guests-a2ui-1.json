@@ -1,0 +1,343 @@
+{
+ "title": "Party Guest List",
+ "state": {
+  "draft": "",
+  "error": "",
+  "guests": [
+   {
+    "id": "1",
+    "name": "Maya Chen",
+    "status": "coming"
+   },
+   {
+    "id": "2",
+    "name": "Jordan Lee",
+    "status": "maybe"
+   },
+   {
+    "id": "3",
+    "name": "Sam Rivera",
+    "status": "not coming"
+   }
+  ]
+ },
+ "derived": {
+  "/total": {
+   "$fn": "len",
+   "args": [
+    "{{/guests}}"
+   ]
+  },
+  "/coming": {
+   "$fn": "count",
+   "args": [
+    "{{/guests}}",
+    "status",
+    "coming"
+   ]
+  },
+  "/maybe": {
+   "$fn": "count",
+   "args": [
+    "{{/guests}}",
+    "status",
+    "maybe"
+   ]
+  },
+  "/declined": {
+   "$fn": "count",
+   "args": [
+    "{{/guests}}",
+    "status",
+    "not coming"
+   ]
+  },
+  "/pending": {
+   "$fn": "count",
+   "args": [
+    "{{/guests}}",
+    "status",
+    "pending"
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "add_guest",
+   "kind": "state",
+   "description": "Add a guest.",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "not",
+      "args": [
+       {
+        "$fn": "empty",
+        "args": [
+         {
+          "$fn": "trim",
+          "args": [
+           "{{/draft}}"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "message": "Enter a guest name first."
+    },
+    {
+     "op": "append",
+     "path": "/guests",
+     "value": {
+      "id": {
+       "$fn": "uuid",
+       "args": []
+      },
+      "name": {
+       "$fn": "trim",
+       "args": [
+        "{{/draft}}"
+       ]
+      },
+      "status": "pending"
+     }
+    },
+    {
+     "op": "set",
+     "path": "/draft",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "remove_guest",
+   "kind": "state",
+   "description": "Remove the guest.",
+   "steps": [
+    {
+     "op": "remove",
+     "path": "$item"
+    }
+   ]
+  }
+ ],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Party Guest List"
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "RSVP summary · {{/total}} total"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-badge",
+       "props": {
+        "text": "{{/coming}} coming",
+        "status": "success"
+       }
+      },
+      {
+       "component": "cre8-badge",
+       "props": {
+        "text": "{{/maybe}} maybe",
+        "status": "warning"
+       }
+      },
+      {
+       "component": "cre8-badge",
+       "props": {
+        "text": "{{/declined}} not coming",
+        "status": "error"
+       }
+      },
+      {
+       "component": "cre8-badge",
+       "props": {
+        "text": "{{/pending}} awaiting reply",
+        "status": "info"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Add a guest"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-field",
+       "props": {
+        "label": "Guest name",
+        "value": {
+         "$bind": "/draft"
+        },
+        "placeholder": "e.g. Taylor Morgan"
+       },
+       "events": {
+        "input": "set:/draft"
+       }
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-button",
+       "props": {
+        "text": "Add guest",
+        "variant": "primary"
+       },
+       "events": {
+        "click": "add_guest"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Guests"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "$each": "/guests",
+       "node": {
+        "component": "cre8-grid",
+        "props": {
+         "variant": "side-by-side",
+         "gap": "sm"
+        },
+        "children": [
+         {
+          "component": "cre8-grid-item",
+          "children": [
+           {
+            "component": "cre8-heading",
+            "props": {
+             "tagVariant": "h3",
+             "type": "title-default"
+            },
+            "children": [
+             "{{$item/name}}"
+            ]
+           },
+           {
+            "component": "cre8-button",
+            "props": {
+             "text": "Remove {{$item/name}}",
+             "size": "sm",
+             "variant": "tertiary"
+            },
+            "events": {
+             "click": "remove_guest"
+            }
+           }
+          ]
+         },
+         {
+          "component": "cre8-grid-item",
+          "children": [
+           {
+            "component": "cre8-select",
+            "props": {
+             "label": "RSVP for {{$item/name}}",
+             "value": {
+              "$bind": "$item/status"
+             },
+             "items": [
+              {
+               "label": "Awaiting reply",
+               "value": "pending"
+              },
+              {
+               "label": "Coming",
+               "value": "coming"
+              },
+              {
+               "label": "Maybe",
+               "value": "maybe"
+              },
+              {
+               "label": "Not coming",
+               "value": "not coming"
+              }
+             ]
+            },
+            "events": {
+             "change": "set:$item/status"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "empty": [
+        {
+         "component": "cre8-text-passage",
+         "children": [
+          "No guests yet. Add someone to get started."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "title": "Wall Paint Calculator",
+ "state": {
+  "length": "4",
+  "width": "3",
+  "height": "2.5",
+  "coats": "2",
+  "error": ""
+ },
+ "derived": {
+  "/valid": {
+   "$fn": "and",
+   "args": [
+    {
+     "$fn": "gt",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/length}}"
+       ]
+      },
+      0
+     ]
+    },
+    {
+     "$fn": "gt",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/width}}"
+       ]
+      },
+      0
+     ]
+    },
+    {
+     "$fn": "gt",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/height}}"
+       ]
+      },
+      0
+     ]
+    },
+    {
+     "$fn": "gte",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/coats}}"
+       ]
+      },
+      1
+     ]
+    },
+    {
+     "$fn": "eq",
+     "args": [
+      {
+       "$fn": "number",
+       "args": [
+        "{{/coats}}"
+       ]
+      },
+      {
+       "$fn": "floor",
+       "args": [
+        {
+         "$fn": "number",
+         "args": [
+          "{{/coats}}"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "/area": {
+   "$fn": "mul",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      2,
+      {
+       "$fn": "add",
+       "args": [
+        {
+         "$fn": "number",
+         "args": [
+          "{{/length}}"
+         ]
+        },
+        {
+         "$fn": "number",
+         "args": [
+          "{{/width}}"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "$fn": "number",
+     "args": [
+      "{{/height}}"
+     ]
+    }
+   ]
+  },
+  "/litres": {
+   "$fn": "div",
+   "args": [
+    {
+     "$fn": "mul",
+     "args": [
+      "{{/area}}",
+      {
+       "$fn": "number",
+       "args": [
+        "{{/coats}}"
+       ]
+      }
+     ]
+    },
+    10
+   ]
+  },
+  "/estimate": {
+   "$fn": "fixed",
+   "args": [
+    "{{/litres}}",
+    2
+   ]
+  },
+  "/buy": {
+   "$fn": "ceil",
+   "args": [
+    "{{/litres}}"
+   ]
+  },
+  "/areaText": {
+   "$fn": "fixed",
+   "args": [
+    "{{/area}}",
+    2
+   ]
+  }
+ },
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Wall Paint Calculator"
+    },
+    "slots": {
+     "default": [
+      "Estimate paint for four walls at 10 m² per litre per coat."
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-grid",
+    "props": {
+     "variant": "2up",
+     "gap": "lg"
+    },
+    "children": [
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Room measurements"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Length (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/length"
+            }
+           },
+           "events": {
+            "input": "set:/length"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Width (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/width"
+            }
+           },
+           "events": {
+            "input": "set:/width"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Height (m)",
+            "type": "number",
+            "value": {
+             "$bind": "/height"
+            }
+           },
+           "events": {
+            "input": "set:/height"
+           }
+          },
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Number of coats",
+            "type": "number",
+            "min": 1,
+            "value": {
+             "$bind": "/coats"
+            }
+           },
+           "events": {
+            "input": "set:/coats"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "component": "cre8-grid-item",
+      "children": [
+       {
+        "component": "cre8-card",
+        "slots": {
+         "header": [
+          {
+           "component": "cre8-heading",
+           "props": {
+            "tagVariant": "h2",
+            "type": "title-large"
+           },
+           "children": [
+            "Paint needed"
+           ]
+          }
+         ],
+         "default": [
+          {
+           "$if": {
+            "$ref": "/valid"
+           },
+           "then": [
+            {
+             "component": "cre8-heading",
+             "props": {
+              "tagVariant": "h3",
+              "type": "display-small",
+              "brandColor": true
+             },
+             "children": [
+              "{{/estimate}} L"
+             ]
+            },
+            {
+             "component": "cre8-text-passage",
+             "children": [
+              "{{/areaText}} m² of wall × {{/coats}} coats. Round up to {{/buy}} L if buying in whole litres."
+             ]
+            }
+           ],
+           "else": {
+            "component": "cre8-inline-alert",
+            "props": {
+             "status": "info"
+            },
+            "children": [
+             "Enter positive dimensions and a whole number of coats (at least 1)."
+            ]
+           }
+          },
+          {
+           "component": "cre8-text-passage",
+           "props": {
+            "size": "small"
+           },
+           "children": [
+            "This estimate excludes the ceiling and does not subtract doors or windows."
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

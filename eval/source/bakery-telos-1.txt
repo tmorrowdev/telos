@@ -1,0 +1,35 @@
+@logo "Rise & Row"   ! "Our story" "#story"   ! "Daily bakes" "#bakes"   !! "Visit" "#visit"
+
+===== dark @ "rustic sourdough loaves cooling on racks inside a small neighbourhood bakery, warm morning light"
+#### "Sourdough for the neighbourhood"
+## "Rise & Row is a neighbourhood bakery built around the daily bake."
+!!! "Plan your visit" "#visit"
+
+==== soft "Story"
+@@@ "baker's flour-dusted hands shaping a round sourdough loaf on a wooden bench, soft window light"   (
+  ### "From starter to table"
+  ## "Sourdough starts with flour, water and time. At Rise & Row, that simple ritual is at the heart of a neighbourhood bakery: bread to bring home, slice thick and share."
+)
+
+==== "Bakes"
+### "On the bread shelf"
+#? "Sample daily lineup — check with the bakery for availability."
+[
+  ### "Country sourdough"
+  ## "A crackly crust and an airy crumb for everyday sandwiches and toast."
+]   [
+  ### "Seeded sourdough"
+  ## "A hearty loaf with a nutty crunch."
+]   [
+  ### "Sourdough focaccia"
+  ## "Soft inside, crisp at the edges, and made for tearing and sharing."
+]
+
+==== tint "Visit"
+### "Come by Rise & Row"
+## "Stop in for a loaf and see what’s on the shelf."
+# "Street address and opening hours haven’t been provided yet."
+!! "See the daily bakes" "#bakes"
+
+=== foot
+@logo "Rise & Row"   ! "Plan your visit" "#visit"

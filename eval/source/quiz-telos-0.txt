@@ -1,0 +1,28 @@
+pos = 0
+score = 0
+quiz = [
+  { q: "Which planet is closest to the Sun?", choices: ["Venus", "Mercury", "Earth"], answer: "Mercury" }
+  { q: "Which planet is known as the Red Planet?", choices: ["Mars", "Jupiter", "Neptune"], answer: "Mars" }
+  { q: "Which planet is the largest in our solar system?", choices: ["Saturn", "Earth", "Jupiter"], answer: "Jupiter" }
+  { q: "Which planet has the most prominent ring system?", choices: ["Mercury", "Saturn", "Mars"], answer: "Saturn" }
+  { q: "Which planet is farthest from the Sun?", choices: ["Uranus", "Neptune", "Jupiter"], answer: "Neptune" }
+]
+[
+  ### "Planet quiz"
+  pos < 5 ->
+    # "Question {pos + 1} of 5"
+    * quiz where index == pos
+      ### q
+      * choices
+        !! item {
+          item == outer.answer -> score += 1
+          pos += 1
+        }
+  pos == 5 ->
+    # "Your final score"
+    #### "{score} / 5"
+    !!! "Play again" {
+      pos = 0
+      score = 0
+    }
+]

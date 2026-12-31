@@ -1,0 +1,21 @@
+goal = 2000
+log = []
+day = today()
+entries = filter(log, onDay == day)
+total = sum(entries.ml)
+[
+  ### "Today's water"
+  #### "{total} ml"
+  ## min(total, goal) of goal "2,000 ml daily goal"
+  total >= goal -> #+ "Goal reached"
+  else # "{goal - total} ml to go"
+  ---
+  !!! "Glass · 250 ml" { log += { ml: 250, onDay: day } }   !! "Bottle · 500 ml" { log += { ml: 500, onDay: day } }
+  undoable -> ! "Undo" undo
+]
+[
+  ### "Today's log"
+  * entries
+    ## "{ml} ml"
+  else # "No water logged yet."
+]

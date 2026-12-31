@@ -1,0 +1,28 @@
+step = 0
+score = 0
+quiz = [
+ { q: "Which planet is closest to the Sun?", choices: ["Venus", "Mercury", "Earth"], answer: "Mercury" }
+ { q: "Which planet is known as the Red Planet?", choices: ["Mars", "Jupiter", "Neptune"], answer: "Mars" }
+ { q: "Which planet is the largest in our solar system?", choices: ["Saturn", "Neptune", "Jupiter"], answer: "Jupiter" }
+ { q: "Which planet has the hottest surface?", choices: ["Mercury", "Venus", "Mars"], answer: "Venus" }
+ { q: "Which planet is farthest from the Sun?", choices: ["Uranus", "Saturn", "Neptune"], answer: "Neptune" }
+]
+current = at(quiz, step)
+[
+  ### "Planet quiz"
+  step < count(quiz) ->
+    # "Question {step + 1} of {count(quiz)}"
+    ## current.q
+    * current.choices
+      !! item {
+        item == current.answer -> score += 1
+        step += 1
+      }
+  step >= count(quiz) ->
+    # "Your final score"
+    #### "{score} / {count(quiz)}"
+    !!! "Play again" {
+      score = 0
+      step = 0
+    }
+]

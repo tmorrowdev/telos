@@ -1,0 +1,262 @@
+{
+ "title": "Time off request",
+ "state": {
+  "name": "",
+  "first": "",
+  "last": "",
+  "reason": "",
+  "sent": null,
+  "error": ""
+ },
+ "derived": {
+  "/ready": {
+   "$fn": "and",
+   "args": [
+    {
+     "$fn": "not",
+     "args": [
+      {
+       "$fn": "empty",
+       "args": [
+        {
+         "$fn": "trim",
+         "args": [
+          "{{/name}}"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "{{/first}}",
+    "{{/last}}",
+    {
+     "$fn": "not",
+     "args": [
+      {
+       "$fn": "empty",
+       "args": [
+        {
+         "$fn": "trim",
+         "args": [
+          "{{/reason}}"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "send",
+   "kind": "state",
+   "description": "Record the completed request in this session.",
+   "steps": [
+    {
+     "op": "guard",
+     "cond": "{{/ready}}",
+     "message": "Complete all four fields first."
+    },
+    {
+     "op": "guard",
+     "cond": {
+      "$fn": "gte",
+      "args": [
+       "{{/last}}",
+       "{{/first}}"
+      ]
+     },
+     "message": "The last day must be on or after the first day."
+    },
+    {
+     "op": "set",
+     "path": "/sent",
+     "value": {
+      "name": "{{/name}}",
+      "first": "{{/first}}",
+      "last": "{{/last}}",
+      "reason": "{{/reason}}"
+     }
+    },
+    {
+     "op": "set",
+     "path": "/error",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/name",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/first",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/last",
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": "/reason",
+     "value": ""
+    }
+   ]
+  }
+ ],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Time off request"
+    },
+    "slots": {
+     "default": [
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "All fields are required. Requests are recorded in this session only and aren’t sent to a manager."
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/sent"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "success"
+     },
+     "children": [
+      "Request recorded for {{/sent/name}}: {{/sent/first}} through {{/sent/last}}."
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "default": [
+      {
+       "component": "cre8-field",
+       "props": {
+        "label": "Name",
+        "required": true,
+        "value": {
+         "$bind": "/name"
+        },
+        "placeholder": "e.g. Jordan Lee"
+       },
+       "events": {
+        "input": "set:/name"
+       }
+      },
+      {
+       "component": "cre8-grid",
+       "props": {
+        "variant": "2up"
+       },
+       "children": [
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "First day",
+            "type": "date",
+            "required": true,
+            "value": {
+             "$bind": "/first"
+            }
+           },
+           "events": {
+            "input": "set:/first"
+           }
+          }
+         ]
+        },
+        {
+         "component": "cre8-grid-item",
+         "children": [
+          {
+           "component": "cre8-field",
+           "props": {
+            "label": "Last day",
+            "type": "date",
+            "required": true,
+            "value": {
+             "$bind": "/last"
+            }
+           },
+           "events": {
+            "input": "set:/last"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "component": "cre8-field",
+       "props": {
+        "label": "Reason",
+        "required": true,
+        "value": {
+         "$bind": "/reason"
+        },
+        "placeholder": "e.g. Family vacation"
+       },
+       "events": {
+        "input": "set:/reason"
+       }
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-button",
+       "props": {
+        "text": "Submit request",
+        "disabled": {
+         "$expr": {
+          "$fn": "not",
+          "args": [
+           "{{/ready}}"
+          ]
+         }
+        }
+       },
+       "events": {
+        "click": "send"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

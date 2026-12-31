@@ -1,0 +1,21 @@
+places = [{ name: "Taco shop", votes: 0 }, { name: "Sandwich deli", votes: 0 }, { name: "Ramen bar", votes: 0 }, { name: "Food hall", votes: 0 }]
+choice = "Taco shop"
+total = sum(places.votes)
+
+[
+  ### "Where should we eat lunch?"
+  # "Pass this screen around and have each teammate vote once."
+  ?? choice in places.name "Pick a lunch spot"
+  !!! "Cast vote" {
+    choice == "Taco shop" -> places = map(places, { name: name, votes: votes + if(name == choice, 1, 0) })
+    else -> places = map(places, { name: name, votes: votes + if(name == choice, 1, 0) })
+    say "Vote counted for {choice}."
+  }
+  undoable -> ! "Undo last vote" undo
+]
+[
+  ### "Results"
+  # "{total} {plural(total, "vote", "votes") } cast"
+  total > 0 -> ### places.votes by places.name
+  else # "Cast the first vote to see the chart."
+]

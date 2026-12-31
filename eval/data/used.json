@@ -1,0 +1,583 @@
+{
+ "water-telos-0": {
+  "works": true,
+  "why": "Today's total is 250 ml against the 2,000 ml goal, with 13% progress and 1,750 ml to go. One 250 ml glass was added as requested.",
+  "steps": [
+   "Today's total is 0 ml against a 2,000 ml goal, with 0% progress and 2,000 ml to go. I'll add one 250 ml glass. → click e25  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "water-a2ui-0": {
+  "works": true,
+  "why": "Today’s total is 250 / 2,000 ml, with 13% progress and 1,750 ml to go. The drink log shows one Glass · 250 ml entry.",
+  "steps": [
+   "Today's total is 0 / 2,000 ml with 0% progress and 2,000 ml to go. The quick glass button adds 250 ml; I’ll press it once. → click e25  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "gifts-a2ui-0": {
+  "works": true,
+  "why": "Sam — Scarf is in the gift list for $40.00 and is marked Not bought. The planner shows $185.00 left after planned gifts, down from $225.00.",
+  "steps": [
+   "The planner has a $300 budget, with $225.00 left after planned gifts. The form is ready to add Sam’s $40 scarf. → fill e24 Sam (ok)",
+   "Sam is entered as the recipient. The gift idea and price are still blank; the planner shows $225.00 left after planned gifts. → fill e31 Scarf (ok)",
+   "Sam and Scarf are entered. The $40 price is still blank, and the planner shows $225.00 left after planned gifts. → fill e38 40 (ok)",
+   "Sam, Scarf, and $40 are entered. The planner still shows $225.00 left, so the gift has not been added yet. → click e41  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "gifts-telos-0": {
+  "works": true,
+  "why": "Sam · Scarf is in the gift list at $40.00. The planner shows $149.00 planned of $300 and $151.00 left; the $40 scarf is not marked bought, and the bought total remains $28.00. The task is complete.",
+  "steps": [
+   "The planner has $109.00 planned and $191.00 left after planned gifts. I’ll add Sam’s $40 scarf; expected planned total becomes $149.00 and remaining budget $151.00. → fill e31 Sam (ok)",
+   "Sam is entered as the recipient. The gift idea and price still need to be entered before adding the scarf. → fill e38 Scarf (ok)",
+   "Sam and Scarf are entered. The price is still $0; the planner currently shows $109 planned and $191 left. I’ll set the scarf price to $40, then add it. → fill e45 40 (ok)",
+   "Sam, Scarf, and $40 are entered, but the gift is not yet in the list. Click Add gift to save it; then the planned total should rise from $109 to $149 and the remaining budget fall from $191 to $151. → click e48  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "paint-telos-0": {
+  "works": true,
+  "why": "The page shows 48.00 m² of walls and 14.40 L needed for 3 coats at 10 m² per litre. It also says to buy at least 15 L if buying whole litres. The requested calculation is complete.",
+  "steps": [
+   "The calculator currently shows length 4 m, width 3 m, height 2.5 m, and 2 coats. I’ll set the requested length first. → fill e19 7 (ok)",
+   "Length is 7 m and width is 3 m. Height is still 2.5 m and coats are 2, so I’ll set the height to 2.4 m next. → fill e33 2.4 (ok)",
+   "Length is 7 m, width is 3 m, and height is 2.4 m. The page shows 48.00 m² of walls, with 2 coats and 9.60 L estimated. Set the coats to 3. → fill e38 3 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "paint-a2ui-0": {
+  "works": true,
+  "why": "The page shows length 7 m, width 3 m, height 2.4 m, and 3 coats. Wall area is 48.00 m² and paint needed is 14.40 L; it also says to round up to 15 L when buying whole litres. Done.",
+  "steps": [
+   "The calculator currently shows length 4 m, width 3 m, height 2.5 m, and 2 coats. I’ll set the requested room measurements and coats. → fill e22 7 (ok)",
+   "Length is 7 m and width is 3 m. Height is still 2.5 m and coats are still 2, so I’ll set the height next. → fill e32 2.4 (ok)",
+   "Length is 7 m, width 3 m, and height 2.4 m. The page shows 48.00 m² of wall and currently calculates 9.60 L for 2 coats. I’ll set the coats to 3. → fill e37 3 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "quiz-a2ui-0": {
+  "works": true,
+  "why": "The page shows “Your score: 5 out of 5.” All five answers are correct, and the quiz is complete.",
+  "steps": [
+   "Question 1 asks which planet is closest to the Sun. Mercury is the correct answer. → select e15 Mercury (ok)",
+   "Question 1 is set to Mercury. Question 2 asks which planet is known as the Red Planet; Mars is the correct answer. → select e20 Mars (ok)",
+   "Questions 1 and 2 are answered correctly. Question 3 asks for the largest planet; Jupiter is the correct choice. → select e25 Jupiter (ok)",
+   "Questions 1–3 are correctly answered. Question 4 asks which planet is best known for its bright, wide rings; Saturn is correct. → select e30 Saturn (ok)",
+   "Questions 1–4 are correctly answered. Question 5 asks which planet is farthest from the Sun; Neptune is the correct choice. → select e35 Neptune (ok)",
+   "All five questions are answered correctly: Mercury, Mars, Jupiter, Saturn, and Neptune. The score has not been checked yet. → click e38  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "quiz-telos-0": {
+  "works": true,
+  "why": "The quiz is complete and the page shows a final score of 5 / 5. Nothing remains to do.",
+  "steps": [
+   "Question 1 of 5 asks which planet is closest to the Sun. Mercury is the correct answer; four questions remain. → click e21  (ok)",
+   "Question 2 of 5 asks which planet is known as the Red Planet. Mars is the correct answer; three questions remain. → click e27  (ok)",
+   "Question 3 of 5 asks which planet is largest in the solar system. Jupiter is the correct answer. → click e33  (ok)",
+   "Question 4 of 5 asks which planet has the most prominent ring system. Saturn is correct; one question remains. → click e36  (ok)",
+   "Question 5 asks which planet is farthest from the Sun. Neptune is the correct answer; selecting it should complete the quiz and show the score. → click e40  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "guests-telos-0": {
+  "works": true,
+  "why": "Priya is in the guest list and marked Coming. The Coming count is 2, including Priya; 4 guests are listed. The task is complete.",
+  "steps": [
+   "The list has Maya marked Coming, Jordan Maybe, and Sam Not coming. The Coming count is 1. Priya still needs to be added and marked Coming. → fill e52 Priya (ok)",
+   "Priya is entered in the guest name field, but the list still shows 3 guests and Coming is 1. Add her to the list first. → click e56  (ok)",
+   "Priya is now in the guest list, but her RSVP is Maybe. The Coming count is 1. Change Priya’s RSVP to Coming. → select e126 Coming (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "guests-a2ui-0": {
+  "works": true,
+  "why": "Priya is in the guest list with Coming selected. The overview shows 4 guests and Coming: 2, so Priya is included in the coming count.",
+  "steps": [
+   "The list has 3 guests, with Coming: 1. I’ll add Priya, then set her RSVP to Coming. → fill e42 Priya (ok)",
+   "Priya is entered in the guest name field, but the list still shows 3 guests and Coming: 1. I’ll add her to the list. → click e45  (ok)",
+   "Priya is in the guest list with Awaiting reply selected. The overview shows 4 guests and Coming: 1. I’ll change Priya’s RSVP to Coming. → select e73 Coming (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "jobs-a2ui-0": {
+  "works": true,
+  "why": "The list is filtered to Interview and shows Northwind (Designer, applied 2026-12-31) along with Cedar Labs (UX Researcher). Both listed applications are in the Interview stage, so only interview-stage applications are shown and Northwind is one of them.",
+  "steps": [
+   "The form is ready to add an application. I’ll enter Northwind as the company. → fill e22 Northwind (ok)",
+   "Northwind is entered. The role, date applied, and stage still need to be set before adding the application. → fill e29 Designer (ok)",
+   "Northwind and Designer are entered. The date applied is blank and the stage is currently Applied; I’ll set today’s date and choose Interview before adding it. → fill e36 2026-12-31 (ok)",
+   "Northwind, Designer, and the date 2026-12-31 are entered. The application stage is still Applied, so I’ll choose Interview before adding it. → select e43 Interview (ok)",
+   "Northwind is entered as Designer, with date applied 2026-12-31 and stage Interview. I’ll add the application, then filter the list to Interview. → click e46  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "jobs-telos-0": {
+  "works": false,
+  "why": "Ran out of steps.",
+  "steps": [
+   "The form is ready. I’ll enter Northwind as the company first. → fill e21 Northwind (ok)",
+   "Northwind is entered as the company. The role is blank and the stage is currently Applied; I’ll complete the application details. → fill e28 Designer (ok)",
+   "Northwind and Designer are entered. The application stage is still Applied, so I’ll change it to Interview before adding it. → select e37 Interview (ok)",
+   "Northwind, Designer, Interview, and the date applied (July 1, 2026) are entered. The list is currently showing Applied applications, so I’ll add this application first. → click e50  (ok)",
+   "The Interview view is selected, but it still lists the Sample application as Applied, and Northwind’s card also says Applied. I’ll set Northwind’s stage to Interview using its Move to stage control. → select e109 Interview (ok)",
+   "The Interview view is selected, but the list still includes the Sample application labeled Applied, and Northwind is also labeled Applied. I’ll try changing Northwind to another stage and back to Interview to see whether the card updates. → select e109 Offer (ok)",
+   "The Interview view is selected, but it shows only the Sample application labeled Applied; Northwind is not listed. I’ll check the Offer view to find Northwind after the last stage change. → click e68  (ok)",
+   "Northwind is visible in the Offer view, but its card still says Applied. I’ll set its stage to Interview using the card’s Move to stage control. → select e89 Interview (ok)",
+   "Offer is selected and the page says there are no applications in this stage. I’ll select Interview to verify the resulting list. → click e66  (ok)",
+   "The Interview view is selected, but it still lists both the Sample application and Northwind as Applied. Northwind’s Move to stage control is set to Interview, so I’ll try switching it to Applied and back to Interview to update the application. → select e167 Applied (ok)",
+   "The Interview view currently lists only the Sample application, labeled Applied. Northwind is not visible here, so I’ll check the Applied view to locate it. → click e64  (ok)",
+   "The Applied view lists Northwind · Designer, dated July 1, 2026, and its Move to stage control is currently Applied. I’ll move Northwind to Interview, then verify the Interview view. → select e217 Interview (ok)",
+   "Applied is selected and shows two sample applications; Northwind is no longer in this stage after the move to Interview. I’ll verify the Interview view now. → click e66  (ok)",
+   "The Interview view is selected, but it still shows the Sample application as Applied and Northwind · Designer as Applied (July 1, 2026), even though Northwind’s Move to stage control is set to Interview. The page is not showing only interview-stage applications. → select e199 Offer (ok)",
+   "The Interview view is selected, but it shows only the Sample application; Northwind is missing. I’ll check the Offer view to locate Northwind. → click e68  (ok)",
+   "Northwind · Designer is visible, but its card says Applied while the Offer view is selected. I’ll set its Move to stage control to Interview, then check the Interview view. → select e149 Interview (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "leave-telos-0": {
+  "works": true,
+  "why": "The complete request was submitted and the page confirms: “Request submitted for Alex: Feb 1, 2027 through Feb 5, 2027.” The empty submission was refused with “Enter your name.” Nothing else remains to do.",
+  "steps": [
+   "The Name and Reason fields are empty, while the date fields show 2026-12-31. I’ll try sending the incomplete form first. → click e43  (ok)",
+   "Sending the empty form was refused with “Enter your name.” I’ll now complete all four fields. → fill e15 Alex (ok)",
+   "The empty submission was refused with “Enter your name.” Name is now Alex; both dates still show 2026-12-31 and Reason is empty. I’ll enter the first day. → fill e24 2027-02-01 (ok)",
+   "Name is Alex and First day is 2027-02-01. Last day is still 2026-12-31 and Reason is empty, so the request is not ready to send. → fill e34 2027-02-05 (ok)",
+   "Name is Alex, First day is 2027-02-01, and Last day is 2027-02-05. Reason is still empty, so I’ll fill it before sending. → fill e41 Family visit (ok)",
+   "The form is complete: Alex, 2027-02-01 through 2027-02-05, reason Family visit. The earlier empty submission was refused with “Enter your name.” I’ll send the completed request now. → click e43  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "leave-a2ui-0": {
+  "works": true,
+  "why": "The page confirms the request was recorded for Alex from 2027-02-01 through 2027-02-05. The empty form was blocked because Submit request was disabled. The task is complete.",
+  "steps": [
+   "The form is empty and the Submit request button is disabled, so an empty request is currently blocked. I’ll try the disabled button before filling in the fields. → click e42  (failed: TimeoutError: locator.click: Timeout 4000ms exceeded.)",
+   "The empty form is blocked: Submit request is disabled. I’ll fill in the name first, then complete the remaining required fields. → fill e18 Alex (ok)",
+   "The name is Alex. First day, last day, and reason are still blank, so the submit button remains disabled. I’ll enter the first day next. → fill e27 2027-02-01 (ok)",
+   "Name is Alex and First day is 2027-02-01. Last day and Reason are still blank, and Submit request is disabled. I’ll enter the last day next. → fill e34 2027-02-05 (ok)",
+   "Name is Alex, first day is 2027-02-01, and last day is 2027-02-05. Reason is still blank and Submit request is disabled; I’ll fill in Family visit. → fill e39 Family visit (ok)",
+   "All required fields are filled: Alex, 2027-02-01 to 2027-02-05, Family visit. Submit request is now enabled; I’ll send it and check for confirmation. → click e42  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "order-a2ui-0": {
+  "works": true,
+  "why": "The order shows 2 Espressos at $3.00 and 1 Latte at $4.75. Subtotal is $10.75, 8% tax is $0.86, and total is $11.61. The requested order is complete.",
+  "steps": [
+   "The menu shows Espresso at $3.00 and Latte at $4.75, both with quantity 0. I’ll add one Espresso first. → click e32  (ok)",
+   "Espresso is at quantity 1 and Latte at 0. I’ll add the second Espresso. → click e32  (ok)",
+   "Espresso is quantity 2. Add one Latte at $4.75 to make the subtotal $10.75, tax $0.86, and total $11.61. → click e48  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "order-telos-0": {
+  "works": true,
+  "why": "Espresso is 2 and Latte is 1. The subtotal is $10.75, 8% tax is $0.86, and the total is $11.61. The requested order is complete.",
+  "steps": [
+   "The menu shows Espresso at $3.00 and Latte at $4.75; both quantities are 0. Add one Espresso first. → click e31  (ok)",
+   "Espresso is 1 at $3.00; Latte is 0 at $4.75. The subtotal is $3.00, tax is $0.24, and total is $3.24. Add one more Espresso. → click e31  (ok)",
+   "Espresso is 2 at $3.00 and Latte is 0 at $4.75. The subtotal is $6.00, tax is $0.48, and total is $6.48. Add one Latte to reach the requested quantities. → click e51  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "poll-telos-0": {
+  "works": true,
+  "why": "The chart results show 1 vote cast, with Taco spot at 1 vote. The first-place vote was counted.",
+  "steps": [
+   "Taco spot is the first place and is selected. The results currently show 0 votes for Taco spot and 0 votes cast. I’ll cast the vote. → click e20  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "poll-a2ui-0": {
+  "works": true,
+  "why": "Taco Corner increased from 3 to 4 votes, and the total increased from 6 to 7. The chart and results show the expected vote.",
+  "steps": [
+   "Taco Corner is the first place with 3 votes, and the results show 6 total votes. I’ll vote for Taco Corner and check that its count increases to 4. → click e17  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "phones-a2ui-0": {
+  "works": true,
+  "why": "Usage is set to 37 GB. Plan A is $106.00/month and Plan B is $64.00/month; the page says Plan B saves $42.00/month. The comparison is complete.",
+  "steps": [
+   "The page currently shows 18 GB, with Plan A at $49.00/month and Plan B at $40.00/month. I’ll set usage to 37 GB so the costs and cheaper plan update. → fill e15 37 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "phones-telos-0": {
+  "works": true,
+  "why": "Data use is 37 GB. Plan A costs $160.00 per month ($25 fee + 27 GB × $5); Plan B costs $86.00 per month ($35 fee + 17 GB × $3). The page names Plan B as cheaper and shows savings of $74.00 per month.",
+  "steps": [
+   "The page currently has monthly data use set to 12 GB. I’ll change it to 37 GB so the plan costs and cheaper plan update. → fill e16 37 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "bakery-telos-0": {
+  "works": false,
+  "why": "The Visit link leads to the on-page Visit section, but that section says the shop address and opening hours haven’t been published. The requested visit information is still missing.",
+  "steps": [
+   "The page has a top “Visit” link to #s-visit. The Visit section currently says the address and opening hours haven’t been published yet, so I’ll use the link to check the destination. → click e15  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "bakery-a2ui-0": {
+  "works": false,
+  "why": "The page already shows the visit details: 24 Willow Lane, Wednesday–Friday 8 am–2 pm, and Saturday–Sunday 9 am–2 pm. But there is no link or button near the top in the accessibility tree, and keyboard navigation timed out, so I can’t verify that a link leads to the visit information.",
+  "steps": [
+   "The page shows the bakery story, a day selector and visit details: 24 Willow Lane, Wednesday–Friday 8 am–2 pm, and Saturday–Sunday 9 am–2 pm. No link or button is exposed in the current tree, so I’ll try keyboard navigation to find one near the top. → press  Tab (failed: TimeoutError: locator.press: Timeout 4000ms exceeded.)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "energy-a2ui-0": {
+  "works": true,
+  "why": "Winter is selected. The page shows 37 kWh delivered: 6 kWh direct solar, 4 kWh battery discharge, and 27 kWh grid imports. The source-to-use table shows heating (3 solar, 2 battery, 12 grid), car charging (1, 0, 8), appliances (2, 1, 5), and lighting (0, 1, 2) kWh per day. The seasonal switch and energy flows are shown.",
+  "steps": [
+   "The page is showing Summer: 18 kWh delivered, with 12 kWh direct solar, 4 kWh battery discharge, and 2 kWh grid imports. I’ll switch the season to Winter. → select e13 Winter (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "energy-telos-0": {
+  "works": true,
+  "why": "Winter is selected. The page shows 42 kWh total daily use and 31.5 kWh drawn from the grid. The flows are clear: Heating gets 16 from Grid, 2 from Solar, and 2 from Battery; the Car gets 8 from Grid and 2 from Solar; Appliances get 5 from Grid, 2 from Solar, and 1 from Battery; Lighting gets 2.5 from Grid, 0.5 from Solar, and 1 from Battery. Solar supplies 6.5 kWh and Battery supplies 4 kWh.",
+  "steps": [
+   "The page is currently set to Summer. I’ll switch the season to Winter. → click e17  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "water-a2ui-1": {
+  "works": true,
+  "why": "Today's total is 250 of 2,000 ml. Progress is 13%, with 1,750 ml to go. One Glass · 250 ml entry appears in the drink log; the requested glass was added.",
+  "steps": [
+   "Today's total is 0 of 2,000 ml, with 0% progress and 2,000 ml to go. The glass button adds 250 ml; I’ll press it once. → click e25  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "water-telos-1": {
+  "works": true,
+  "why": "Today's total is 250 ml toward the 2,000 ml goal. Progress is 13%, with 1,750 ml to go. The glass button added 250 ml as expected.",
+  "steps": [
+   "Today's total is 0 ml toward a 2,000 ml goal. I’ll add one 250 ml glass. → click e27  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "gifts-telos-1": {
+  "works": true,
+  "why": "Sam · Scarf is in the gift list for $40.00 and is not marked bought. The page shows $132.00 left, down $40.00 from $172.00; planned gifts total $168.00 and bought gifts total $28.00. Nothing else to do.",
+  "steps": [
+   "The page shows $172.00 left, with $128.00 planned and $28.00 bought. I’ll add Sam’s $40 scarf; as an unbought planned gift, it should reduce the budget left to $132.00. → fill e31 Sam (ok)",
+   "Sam is entered as the recipient. The gift idea and price still need to be filled before adding it. → fill e38 Scarf (ok)",
+   "Sam and Scarf are entered. The price is still $0, so I’ll set it to $40 before adding the gift. → fill e45 40 (ok)",
+   "Sam, Scarf, and $40 are entered. The page currently shows $172.00 left, $128.00 planned, and $28.00 bought. I’ll add the gift and verify the list and budget update. → click e48  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "gifts-a2ui-1": {
+  "works": true,
+  "why": "Sam — Scarf is in the gift list for $40.00 and is marked Not bought. The planning budget is now $188.00 left; $42.00 has been spent on bought gifts.",
+  "steps": [
+   "The planner shows $228.00 left after planned gifts and $42.00 spent on bought gifts. I’ll add Sam’s scarf for $40; the planning balance should then be $188.00. → fill e30 Sam (ok)",
+   "Sam is entered as the recipient. The gift idea and price still need to be added before submitting. → fill e37 Scarf (ok)",
+   "Sam is entered as the recipient and Scarf as the gift idea. The planner currently shows $228.00 left and $42.00 spent; I’ll enter the $40 price and add the gift. → fill e44 40 (ok)",
+   "Sam’s scarf is entered at $40, but it is not yet in the gift list. The planner shows $228.00 left and $42.00 spent; adding it should reduce the planning balance to $188.00. → click e47  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "paint-a2ui-1": {
+  "works": true,
+  "why": "The page shows length 7 m, width 3 m, height 2.4 m, and 3 coats. It calculates 14.40 L of paint and says to round up to 15 L when buying whole litres. The ceiling is excluded and doors and windows are not subtracted, matching the expected result.",
+  "steps": [
+   "The calculator shows length 5 m, width 4 m, height 2.5 m, and 2 coats. I’ll update the length first. → fill e22 7 (ok)",
+   "Length is 7 m. Width is still 4 m, height 2.5 m, and coats 2; update the remaining inputs. → fill e29 3 (ok)",
+   "Length is 7 m and width is 3 m. Height is still 2.5 m and coats are still 2, so I’ll set the height next. → fill e36 2.4 (ok)",
+   "The page shows length 7 m, width 3 m, and height 2.4 m. The coats are still 2, so I’ll set them to 3. → fill e43 3 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "paint-telos-1": {
+  "works": true,
+  "why": "The page shows 7 m × 3 m × 2.4 m, 3 coats, 48.00 m² of wall area, and 14.40 L of paint needed. It also says to round up to 15 L when buying whole litres. Nothing else needs to be done.",
+  "steps": [
+   "The calculator currently shows length 4 m, width 3 m, height 2.5 m, and 2 coats. I’ll update the requested values. → fill e21 7 (ok)",
+   "Length is 7 m and width is 3 m. Height is still 2.5 m and coats are still 2, so the page currently shows 50.00 m² and 10.00 L. I’ll set the height to 2.4 m next. → fill e35 2.4 (ok)",
+   "The page shows 7 m × 3 m × 2.4 m, giving 48.00 m² of wall area. It still has 2 coats and shows 9.60 L, so I’ll set coats to 3. → fill e40 3 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "quiz-telos-1": {
+  "works": true,
+  "why": "The quiz shows a final score of 5 / 5. Nothing remains to do.",
+  "steps": [
+   "Question 1 of 5 asks which planet is closest to the Sun. Mercury is correct. → click e21  (ok)",
+   "Question 2 of 5 asks which planet is known as the Red Planet. Mars is correct. → click e26  (ok)",
+   "Question 3 of 5 asks which planet is largest in our solar system. Jupiter is correct. → click e31  (ok)",
+   "Question 4 asks which planet has the hottest surface. Venus is correct; one question will remain afterward. → click e33  (ok)",
+   "Question 5 asks which planet is farthest from the Sun. Neptune is the correct answer; the quiz should show the final score after selecting it. → click e37  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "quiz-a2ui-1": {
+  "works": true,
+  "why": "The page shows “Your score: 5 out of 5.” All five answers are correct, and the requested result is shown.",
+  "steps": [
+   "The quiz has five unanswered questions. Mercury is closest to the Sun; selecting it for question 1. → select e16 Mercury (ok)",
+   "Question 1 is answered correctly with Mercury. Question 2 asks for the largest planet; Jupiter is the correct answer. → select e21 Jupiter (ok)",
+   "Questions 1 and 2 are answered correctly. Question 3 asks for the Red Planet; Mars is the correct answer. → select e26 Mars (ok)",
+   "Questions 1–3 are answered correctly. Question 4 asks which planet has the most prominent rings; select Saturn. → select e31 Saturn (ok)",
+   "Questions 1–4 are answered correctly. Question 5 asks which planet is farthest from the Sun; Neptune is correct. → select e36 Neptune (ok)",
+   "All five questions are answered with the correct planets. The score has not been shown yet. → click e39  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "guests-a2ui-1": {
+  "works": true,
+  "why": "Priya is listed as Coming. The summary shows 4 total: 2 coming, 1 maybe, 1 not coming, and 0 awaiting reply. The task is complete.",
+  "steps": [
+   "The list has 3 guests: 1 coming, 1 maybe, and 1 not coming. I’ll add Priya, then mark her as coming. → fill e32 Priya (ok)",
+   "Priya is entered in the guest name field, but has not been added yet. The list still shows 3 guests and 1 coming. → click e35  (ok)",
+   "Priya is in the guest list, currently marked Awaiting reply. The summary shows 4 total and 1 coming. I’ll set Priya to Coming. → select e107 Coming (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "guests-telos-1": {
+  "works": true,
+  "why": "Priya is in the guest list and marked Coming. The list has 4 guests, and the Coming count is 2, including Priya.",
+  "steps": [
+   "The list has 3 guests and 1 coming. New guests start as Maybe, so I’ll add Priya and then change her RSVP to Coming. → fill e52 Priya (ok)",
+   "Priya is entered in the guest-name field, but the list still has 3 guests and the Coming count is 1. Add Priya to the list first. → click e56  (ok)",
+   "Priya is on the list as Maybe. The list has 4 guests, with 1 Coming; changing Priya to Coming should make the Coming count 2. → select e128 Coming (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "jobs-telos-1": {
+  "works": true,
+  "why": "The Interview filter is selected, and the list shows Interview · 2: Cedar Works and Northwind. Northwind is listed as Designer, applied July 20, 2026, at Interview stage. Nothing else needs to be done.",
+  "steps": [
+   "The form is ready to add an application. I’ll enter Northwind and Designer, set the stage to Interview, then filter to Interview. → fill e23 Northwind (ok)",
+   "Northwind is entered. The role is blank; I’ll enter Designer next. → fill e30 Designer (ok)",
+   "Northwind and Designer are entered. The application stage is still Applied, so I need to set it to Interview before adding it. → select e39 Interview (ok)",
+   "Northwind / Designer is entered with Interview selected and the date applied is 2026-07-20. The application has not been added yet; I’ll add it first. → click e52  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "jobs-a2ui-1": {
+  "works": true,
+  "why": "The list is filtered to Interviewing and shows 2 applications. Northwind is listed as Designer, applied 2026-12-31, alongside Juniper Labs. Nothing else needs to be done.",
+  "steps": [
+   "The form is ready. I’ll enter Northwind as the company first. → fill e22 Northwind (ok)",
+   "Northwind is entered. The role, date applied, and interview stage still need to be set before adding it. → fill e29 Designer (ok)",
+   "Northwind and Designer are entered. I’ll set the application date to 2026-12-31 and choose Interviewing, the app’s interview-stage option. → fill e36 2026-12-31 (ok)",
+   "Northwind, Designer, and the date 2026-12-31 are entered. The Stage field is still Applied; choose Interviewing before adding the application. → select e43 Interviewing (ok)",
+   "Northwind, Designer, date 2026-12-31, and Interviewing are set in the form. The current list is still showing Applied and Northwind has not been added yet. → click e46  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "leave-a2ui-1": {
+  "works": true,
+  "why": "The empty request was refused because Submit request was disabled. The completed request was sent, and the page confirms: Alex, 2027-02-01 through 2027-02-05. The task is complete.",
+  "steps": [
+   "The form says all fields are required, and “Submit request” is disabled while empty, so an empty request is refused. I’ll fill the name first. → fill e15 Alex (ok)",
+   "The name is Alex. First day, last day, and reason are still missing, and Submit request remains disabled. I’ll enter the first day next. → fill e24 2027-02-01 (ok)",
+   "Alex and the first day (2027-02-01) are entered. The last day and reason are still missing, and Submit request is disabled. → fill e31 2027-02-05 (ok)",
+   "Alex, first day 2027-02-01, and last day 2027-02-05 are filled. Reason is still missing, so Submit request is disabled. I’ll enter “Family visit.” → fill e36 Family visit (ok)",
+   "The form is complete with Alex, 2027-02-01 through 2027-02-05, and reason “Family visit.” The Submit request button is enabled; I’ll send it now. → click e39  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "leave-telos-1": {
+  "works": true,
+  "why": "The empty submission was refused with “Enter your name.” The completed request was submitted and the page confirms Alex · Feb 1, 2027 to Feb 5, 2027, with reason “Family visit.” Nothing remains to do.",
+  "steps": [
+   "The name and reason are empty, but both date fields currently contain 2026-01-01. I’ll clear the first date so the form is empty before trying to send it. → fill e24  (ok)",
+   "Name and reason are empty, and the first day is blank; the last day still shows 2026-01-01. I’ll try sending now to check whether the incomplete form is refused. → click e43  (ok)",
+   "The empty submission was refused with “Enter your name.” The first day is blank, the last day is 2026-01-01, and the name and reason are empty. I’ll fill in the name first. → fill e15 Alex (ok)",
+   "The empty submission was refused with “Enter your name.” Alex is entered; the first day is blank, the last day is 2026-01-01, and the reason is blank. I’ll enter the requested first day. → fill e24 2027-02-01 (ok)",
+   "The form shows Alex and first day 2027-02-01. Last day is still 2026-01-01 and reason is blank; the earlier empty submission was refused with “Enter your name.” I’ll fill in the last day. → fill e34 2027-02-05 (ok)",
+   "The form shows Alex, first day 2027-02-01, and last day 2027-02-05. The earlier empty submission was refused with “Enter your name.” The reason is still blank; I’ll enter Family visit. → fill e41 Family visit (ok)",
+   "The form is complete: Alex, 2027-02-01 through 2027-02-05, reason Family visit. The earlier empty submission was refused with “Enter your name.” I’ll send the completed request now. → click e43  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "order-telos-1": {
+  "works": true,
+  "why": "The order shows 2 Espressos at $3.00 and 1 Cappuccino at $4.50. Subtotal is $10.50, tax at 8% is $0.84, and total is $11.34. The requested order is complete.",
+  "steps": [
+   "The menu shows Espresso at $3.00 and Cappuccino at $4.50; both quantities are 0. Add the first Espresso. → click e31  (ok)",
+   "Espresso is $3.00 and currently has quantity 1; Cappuccino is $4.50 and has quantity 0. Add one more Espresso. → click e31  (ok)",
+   "Espresso quantity is 2, giving $6.00 so far. Add one Cappuccino at $4.50 to reach the requested quantities. → click e51  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "order-a2ui-1": {
+  "works": true,
+  "why": "The order shows 2 Espresso at $3.00 and 1 Caffè latte at $4.75. Subtotal is $10.75, 8% tax is $0.86, and total is $11.61. The requested order is complete.",
+  "steps": [
+   "The menu shows Espresso at $3.00 and Caffè latte at $4.75; both quantities are 0. Add two Espresso and one Caffè latte. → click e34  (ok)",
+   "Espresso is currently quantity 1; Caffè latte is 0. Click the Espresso plus once more, then add one Caffè latte. → click e34  (ok)",
+   "Espresso is quantity 2. Caffè latte is still 0, so add one latte next. → click e50  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "poll-a2ui-1": {
+  "works": true,
+  "why": "The chart now shows Taco Corner with 4 votes, up from 3. The requested vote is complete.",
+  "steps": [
+   "The chart currently shows Taco Corner at 3 votes. I’ll vote for the first place, Taco Corner. → click e17  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "poll-telos-1": {
+  "works": true,
+  "why": "Taco shop now has 1 vote cast, and the chart is displayed. The requested vote was counted.",
+  "steps": [
+   "Taco shop is the first place and is selected. The page shows 0 votes cast, so I’ll cast that vote. → click e19  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "phones-telos-1": {
+  "works": true,
+  "why": "Data use is set to 37 GB. Plan A costs $133.00/month ($25 fee + 27 GB × $4); Plan B costs $64.00/month ($40 fee + 12 GB × $2). The page names Plan B as cheaper, saving $69.00 per month. Nothing else needs to be done.",
+  "steps": [
+   "The data-use field is currently 18 GB. I’ll set it to 37 GB and check the updated costs and cheaper plan. → fill e16 37 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "phones-a2ui-1": {
+  "works": true,
+  "why": "The page now shows 37 GB usage. Plan A costs $106.00/month ($25 fee plus 27 extra GB at $3/GB). Plan B costs $64.00/month ($40 fee plus 12 extra GB at $2/GB). Plan B saves $42.00 per month; the comparison is complete.",
+  "steps": [
+   "Monthly data usage is currently 18 GB. Plan A is $49.00/month and Plan B is $40.00/month, so Plan B saves $9.00 at the current usage. I’ll set usage to 37 GB. → fill e15 37 (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "bakery-a2ui-1": {
+  "works": false,
+  "why": "The page shows opening hours (Tuesday–Friday 8 am–2 pm, Saturday–Sunday 9 am–1 pm, Monday closed), but no link or button near the top to reach the visit information. The street address is also not confirmed.",
+  "steps": [
+   "The page shows opening hours—Tuesday–Friday 8 am–2 pm, Saturday–Sunday 9 am–1 pm, and Monday closed—but I don’t see a link or button near the top in the current page tree. I’ll check for a focusable control. → press  Tab (failed: TimeoutError: locator.press: Timeout 4000ms exceeded.)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "bakery-telos-1": {
+  "works": false,
+  "why": "The top “Visit” link leads to the on-page “Come by Rise & Row” section, so the link works. The section says the street address and opening hours haven’t been provided; no address or hours are available to verify.",
+  "steps": [
+   "The page has a top “Visit” link to #s-visit. The visit section says the street address and opening hours haven’t been provided, so I’ll open the section and check what’s there. → click e15  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "energy-telos-1": {
+  "works": true,
+  "why": "Winter is selected. The page shows 39.5 kWh used: 9.5 kWh from solar and 30 kWh from the grid. The flows are shown by use: heating gets 15 from grid, 3 from solar and 1 from battery; the car gets 8 from grid and 2 from solar; appliances get 4 from grid, 2 from solar and 0.5 from battery; lighting gets 3 from grid, 0.5 from solar and 0.5 from battery.",
+  "steps": [
+   "The page is showing Summer: 25 kWh total used, 21 kWh from solar, and 4 kWh from the grid. Switch to Winter to show the winter flows and amounts. → click e17  (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ },
+ "energy-a2ui-1": {
+  "works": true,
+  "why": "Winter is selected. The page now shows 33 kWh delivered: solar 5, battery 5, and grid 23. The table maps each source to heating (3/2/10 kWh), the electric car (1/1/6), appliances (1/1/5), and lighting (0/1/2), so the seasonal change and source-to-use flows are clear.",
+  "steps": [
+   "The page is showing Summer: 18 kWh delivered (solar 11, battery 4, grid 3). The table maps each source to heating, the electric car, appliances, and lighting. I’ll switch the season to Winter. → select e21 Winter (ok)"
+  ],
+  "pageErrors": [],
+  "overflow": 0,
+  "blank": false
+ }
+}

@@ -1,0 +1,40 @@
+recipient = ""
+idea = ""
+price = 0
+budget = 300
+gifts = [{ who: "Mom", gift: "Pottery class", cost: 65, bought: no }, { who: "Sam", gift: "Cookbook", cost: 28, bought: yes }, { who: "Dad", gift: "Bird feeder", cost: 35, bought: no }]
+planned = sum(gifts.cost)
+spent = sum(gifts, if(bought, cost, 0))
+left = budget - planned
+
+### "Holiday gift planner"
+[tint
+  # "Budget left after all planned gifts"
+  #### currency(left)
+  # "{currency(budget)} budget · {currency(planned)} planned · {currency(spent)} bought"
+  left < 0 -> #! "Over budget by {currency(abs(left))}"
+]
+[
+  ### "Add a gift"
+  ? recipient "For"   ? idea "Gift idea"   ? price "Price ($)"
+  !!! "Add gift" {
+    trim(recipient) or stop "Enter a recipient."
+    trim(idea) or stop "Enter a gift idea."
+    price >= 0 or stop "Enter a price of zero or more."
+    gifts += { who: trim(recipient), gift: trim(idea), cost: round(price * 100) / 100, bought: no }
+    recipient = ""
+    idea = ""
+    price = 0
+  }
+]
+[
+  ### "Gift list"
+  # "Includes sample gifts you can edit or remove."
+  * gifts
+    ## "{who} · {gift}"   # currency(cost)   ? bought "Bought"
+    + "Edit gift"
+      ? who "For"   ? gift "Gift idea"   ? cost "Price ($)"
+      !- "Remove" { gifts -= item }
+  else "No gifts yet. Add your first idea above."
+  undoable -> ! "Undo" undo
+]

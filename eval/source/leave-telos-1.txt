@@ -1,0 +1,26 @@
+employee = ""
+firstDay = "2026-01-01"
+lastDay = "2026-01-01"
+reason = ""
+sent = no
+
+[
+  ### "Time off request"
+  sent ->
+    ##+ "Request submitted in this tab."
+    ## "{employee} · {date(firstDay)} to {date(lastDay)}"
+    # reason
+  not sent ->
+    ? employee "Name"
+    ? firstDay "First day"   ? lastDay "Last day"
+    ?? reason "Reason"
+    !!! "Send request" {
+      trim(employee) or stop "Enter your name."
+      firstDay or stop "Choose the first day."
+      lastDay or stop "Choose the last day."
+      lastDay >= firstDay or stop "The last day cannot be before the first day."
+      trim(reason) or stop "Enter a reason."
+      sent = yes
+    }
+  # "This form runs in your browser and does not notify anyone."
+]

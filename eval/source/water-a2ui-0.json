@@ -1,0 +1,259 @@
+{
+ "title": "Today’s water",
+ "state": {
+  "entries": [],
+  "error": ""
+ },
+ "derived": {
+  "/total": {
+   "$fn": "sum",
+   "args": [
+    {
+     "$ref": "/entries"
+    },
+    "ml"
+   ]
+  },
+  "/remaining": {
+   "$fn": "max",
+   "args": [
+    0,
+    {
+     "$fn": "sub",
+     "args": [
+      2000,
+      {
+       "$ref": "/total"
+      }
+     ]
+    }
+   ]
+  },
+  "/progress": {
+   "$fn": "min",
+   "args": [
+    2000,
+    {
+     "$ref": "/total"
+    }
+   ]
+  }
+ },
+ "init": [],
+ "tools": [
+  {
+   "name": "glass",
+   "description": "Log a 250 ml glass",
+   "kind": "state",
+   "steps": [
+    {
+     "op": "prepend",
+     "path": "/entries",
+     "value": {
+      "id": {
+       "$fn": "uuid",
+       "args": []
+      },
+      "label": "Glass",
+      "ml": 250
+     }
+    }
+   ]
+  },
+  {
+   "name": "bottle",
+   "description": "Log a 500 ml bottle",
+   "kind": "state",
+   "steps": [
+    {
+     "op": "prepend",
+     "path": "/entries",
+     "value": {
+      "id": {
+       "$fn": "uuid",
+       "args": []
+      },
+      "label": "Bottle",
+      "ml": 500
+     }
+    }
+   ]
+  },
+  {
+   "name": "undo",
+   "description": "Remove the most recent drink",
+   "kind": "state",
+   "steps": [
+    {
+     "op": "remove",
+     "path": "/entries/0"
+    }
+   ]
+  }
+ ],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-page-header",
+    "props": {
+     "heading": "Today’s water"
+    }
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "headline-small"
+       },
+       "children": [
+        "{{/total}} / 2,000 ml"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-progress-meter",
+       "props": {
+        "label": "Daily water goal",
+        "max": 2000,
+        "value": {
+         "$bind": "/progress"
+        }
+       }
+      },
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        {
+         "$if": {
+          "$ref": "/remaining"
+         },
+         "then": "{{/remaining}} ml to go",
+         "else": "Daily goal reached!"
+        }
+       ]
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-button-group",
+       "children": [
+        {
+         "component": "cre8-button",
+         "props": {
+          "text": "+ Glass · 250 ml",
+          "variant": "primary"
+         },
+         "events": {
+          "click": "glass"
+         }
+        },
+        {
+         "component": "cre8-button",
+         "props": {
+          "text": "+ Bottle · 500 ml",
+          "variant": "secondary"
+         },
+         "events": {
+          "click": "bottle"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "Drink log"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-list",
+       "children": [
+        {
+         "$each": "/entries",
+         "node": {
+          "component": "cre8-list-item",
+          "children": [
+           "{{$item/label}} · {{$item/ml}} ml"
+          ]
+         },
+         "empty": [
+          {
+           "component": "cre8-list-item",
+           "children": [
+            "No drinks logged yet."
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "component": "cre8-text-passage",
+       "props": {
+        "size": "small"
+       },
+       "children": [
+        "Your log is kept only for this browser session."
+       ]
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-button",
+       "props": {
+        "text": "Undo last drink",
+        "variant": "tertiary",
+        "disabled": {
+         "$expr": {
+          "$fn": "empty",
+          "args": [
+           {
+            "$ref": "/entries"
+           }
+          ]
+         }
+        }
+       },
+       "events": {
+        "click": "undo"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

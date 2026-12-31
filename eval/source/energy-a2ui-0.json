@@ -1,0 +1,309 @@
+{
+ "title": "Home Energy Flow",
+ "state": {
+  "season": "summer",
+  "error": "",
+  "summer": [
+   {
+    "id": "heat",
+    "use": "Heating",
+    "solar": 1,
+    "battery": 0,
+    "grid": 0
+   },
+   {
+    "id": "car",
+    "use": "Car charging",
+    "solar": 7,
+    "battery": 1,
+    "grid": 1
+   },
+   {
+    "id": "apps",
+    "use": "Appliances",
+    "solar": 4,
+    "battery": 2,
+    "grid": 1
+   },
+   {
+    "id": "lights",
+    "use": "Lighting",
+    "solar": 0,
+    "battery": 1,
+    "grid": 0
+   }
+  ],
+  "winter": [
+   {
+    "id": "heat",
+    "use": "Heating",
+    "solar": 3,
+    "battery": 2,
+    "grid": 12
+   },
+   {
+    "id": "car",
+    "use": "Car charging",
+    "solar": 1,
+    "battery": 0,
+    "grid": 8
+   },
+   {
+    "id": "apps",
+    "use": "Appliances",
+    "solar": 2,
+    "battery": 1,
+    "grid": 5
+   },
+   {
+    "id": "lights",
+    "use": "Lighting",
+    "solar": 0,
+    "battery": 1,
+    "grid": 2
+   }
+  ]
+ },
+ "derived": {
+  "/flows": {
+   "$fn": "if",
+   "args": [
+    {
+     "$fn": "eq",
+     "args": [
+      "{{/season}}",
+      "summer"
+     ]
+    },
+    "{{/summer}}",
+    "{{/winter}}"
+   ]
+  },
+  "/solar": {
+   "$fn": "sum",
+   "args": [
+    "{{/flows}}",
+    "solar"
+   ]
+  },
+  "/battery": {
+   "$fn": "sum",
+   "args": [
+    "{{/flows}}",
+    "battery"
+   ]
+  },
+  "/grid": {
+   "$fn": "sum",
+   "args": [
+    "{{/flows}}",
+    "grid"
+   ]
+  },
+  "/total": {
+   "$fn": "add",
+   "args": [
+    {
+     "$fn": "add",
+     "args": [
+      "{{/solar}}",
+      "{{/battery}}"
+     ]
+    },
+    "{{/grid}}"
+   ]
+  }
+ },
+ "tools": [],
+ "init": [],
+ "ui": {
+  "component": "cre8-layout-container",
+  "children": [
+   {
+    "component": "cre8-heading",
+    "props": {
+     "tagVariant": "h1",
+     "type": "headline-large"
+    },
+    "children": [
+     "Home energy flow"
+    ]
+   },
+   {
+    "component": "cre8-text-passage",
+    "children": [
+     "Compare two illustrative days to see what powers your home. All values are in kWh per day."
+    ]
+   },
+   {
+    "$if": {
+     "$ref": "/error"
+    },
+    "then": {
+     "component": "cre8-inline-alert",
+     "props": {
+      "status": "error"
+     },
+     "children": [
+      "{{/error}}"
+     ]
+    }
+   },
+   {
+    "component": "cre8-select",
+    "props": {
+     "label": "Season",
+     "value": {
+      "$bind": "/season"
+     },
+     "items": [
+      {
+       "label": "Summer",
+       "value": "summer"
+      },
+      {
+       "label": "Winter",
+       "value": "winter"
+      }
+     ]
+    },
+    "events": {
+     "change": "set:/season"
+    }
+   },
+   {
+    "component": "cre8-card",
+    "slots": {
+     "header": [
+      {
+       "component": "cre8-heading",
+       "props": {
+        "tagVariant": "h2",
+        "type": "title-large"
+       },
+       "children": [
+        "{{/total}} kWh delivered to the home"
+       ]
+      }
+     ],
+     "default": [
+      {
+       "component": "cre8-text-passage",
+       "children": [
+        "Direct solar: {{/solar}} kWh · Battery discharge: {{/battery}} kWh · Grid imports: {{/grid}} kWh"
+       ]
+      },
+      {
+       "component": "cre8-chart",
+       "props": {
+        "type": "bar",
+        "responsive": true,
+        "show-legend": true,
+        "aria-label": "Energy delivered by source and household use; exact values follow in the table",
+        "options": {
+         "scales": {
+          "x": {
+           "stacked": true
+          },
+          "y": {
+           "stacked": true,
+           "title": {
+            "display": true,
+            "text": "kWh per day"
+           }
+          }
+         }
+        },
+        "data": {
+         "$expr": {
+          "labels": {
+           "$fn": "pluck",
+           "args": [
+            "{{/flows}}",
+            "use"
+           ]
+          },
+          "datasets": [
+           {
+            "label": "Direct solar",
+            "backgroundColor": "#d89518",
+            "data": {
+             "$fn": "pluck",
+             "args": [
+              "{{/flows}}",
+              "solar"
+             ]
+            }
+           },
+           {
+            "label": "Battery",
+            "backgroundColor": "#248576",
+            "data": {
+             "$fn": "pluck",
+             "args": [
+              "{{/flows}}",
+              "battery"
+             ]
+            }
+           },
+           {
+            "label": "Grid",
+            "backgroundColor": "#4564ac",
+            "data": {
+             "$fn": "pluck",
+             "args": [
+              "{{/flows}}",
+              "grid"
+             ]
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "component": "cre8-table",
+       "props": {
+        "caption": "Source-to-use breakdown (kWh per day)",
+        "behavior": "responsive",
+        "columns": [
+         {
+          "key": "use",
+          "label": "Household use"
+         },
+         {
+          "key": "solar",
+          "label": "Direct solar"
+         },
+         {
+          "key": "battery",
+          "label": "Battery"
+         },
+         {
+          "key": "grid",
+          "label": "Grid"
+         }
+        ],
+        "rows": {
+         "$bind": "/flows"
+        }
+       }
+      }
+     ],
+     "footer": [
+      {
+       "component": "cre8-text-passage",
+       "props": {
+        "size": "small"
+       },
+       "children": [
+        "Battery values show energy discharged to household uses. Charging, storage losses and exports aren’t included."
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
