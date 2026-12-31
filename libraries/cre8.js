@@ -4,13 +4,16 @@
 
 import cre8 from '@tmorrow/cre8-wc/a2ui/catalog.json' with { type: 'json' };
 import { registerCatalog } from '../core/render/registry.js';
-import { withPieces } from '../core/roles.js';
+import { chartPiece, withPieces } from '../core/roles.js';
 
 /** @param {any} node @returns {any} */
 const draw = (node) =>
   typeof node === 'string'
     ? node
-    : {
+    : // cre8-chart's tooltip reads the wrong axis when bars lie on their side.
+      node.component === 'ui-chart' && node.props?.options?.indexAxis === 'y'
+      ? chartPiece(node)
+      : {
         ...node,
         component: node.component.replace(/^ui-/, 'cre8-'),
         ...(node.children ? { children: node.children.map(draw) } : {}),

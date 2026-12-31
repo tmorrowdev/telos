@@ -20,12 +20,12 @@ Text has holes: "Hi {name}, {count(todos)} left". A hole takes any expression.
 Operators: + - * / % == != < > <= >= and or not. \`name or "none"\` falls back.
 A field of a list: todos.price is every price (sum(todos.price)); todos.done, when done is yes/no, is the todos that are done.
 Per item, with the item's fields in reach: count(todos, not done), filter(list, price > 5), reject(list, done), sum(list, price * qty), map, any, all, find, avg, min, max. Inside * people, the person is in reach too: sum(expenses, if(paidBy == name, cost, 0)); write outer.name when both have the field. Also sort(list, field, desc), search(list, field, query); field and direction may be names the person picks: ? key in ["price", "title"], then sort(list, key).
-Other functions: ${FUNCTION_NAMES.join(', ')}. currency(n, "EUR"), fixed(n, 2), pow(1.05, years), percent(0.25), date(iso, "long"), plural(n, "item", "items") for the word alone ("{n} {plural(n, "item", "items")}"), if(cond, a, b).
+Other functions: ${FUNCTION_NAMES.filter((name) => !name.startsWith('_')).join(', ')}. currency(n, "EUR"), fixed(n, 2), pow(1.05, years), percent(0.25), date(iso, "long"), plural(n, "item", "items") for the word alone ("{n} {plural(n, "item", "items")}"), if(cond, a, b).
 
 ## Marks
 
 # show. Scale: # fine print, ## body, ### title, #### one huge number or word. The value decides the form: a list of words is a list, a list of objects is a table.
-  ## high, low by day      a line chart (# a small one, ### bars). Each side is a list. It says so itself while there is nothing to draw.
+  ## high, low by day      a quick line chart (# small, ### and #### larger). Each side is a list. Any other chart is named: see Charts.
   ## done of total "Label" a progress bar
   Tone joins the mark: #+ good  #! warning  #- bad  #? note. One # is a small badge, ## a full message.
 & connect: a list whose rows join one thing to another, drawn with D3. The form is a joined word:
@@ -66,6 +66,30 @@ Words that join a mark set its manner:
 + "Details" folds away the lines indented under it. ++ "Settings" opens them in a window over the page.
 !? asks before it acts: !? "Send" "This emails 12 people." { steps }. With danger: !-? "Delete all" "This cannot be undone." { steps }.
 cond -> show the rest of the line, or the lines indented under it, only when cond holds. \`else …\` on the next line at the same indent.
+
+## Charts
+
+A chart is named by its first word and spelled as in Mermaid, with its parts indented under it. The word alone decides what is drawn. Unlike Mermaid, words go in quotes, and a part takes any expression, usually a field of a list, so the chart follows what the person changes. "Title" is optional everywhere.
+  xychart "Revenue"                     bars and lines on one scale. xychart horizontal lays bars on their side, for long names
+    x-axis sales.month                  one label for each value; x-axis "Month" sales.month names the axis
+    y-axis "USD" 0 --> 12000            optional: a name, a range, or both
+    bar "Actual" sales.revenue          as many bar and line lines as there are series
+    line "Target" sales.target
+  pie showData "Spending"               parts of one whole, six at most. showData writes the amounts in the key
+    costs.name : costs.amount           or a line for each slice: "Rent" : rent
+  radar "Skills"                        a few things compared on the same scores
+    axis skills.name
+    curve "Ann" skills.ann
+    max 5
+  quadrantChart "What to do first"      things placed by two judgements, each from 0 to 1: map(ideas, value / 10) scales them
+    x-axis "Low effort" --> "High effort"
+    y-axis "Low value" --> "High value"
+    quadrant-2 "Do now"                 1 is top right, 2 top left, 3 bottom left, 4 bottom right
+    ideas.name : [ideas.effort, ideas.value]
+  sankey "Where visitors go"            amounts that flow from one thing to the next; &flow does the same with filters and colours
+    visits.from, visits.to, visits.people
+  table sales "Every sale"              the rows themselves, on one line
+Choose by the question: exact values to look up, table; change over time, line; comparing amounts, bar; shares of a whole, pie. Two measures with different units are two charts.
 
 ## Place
 

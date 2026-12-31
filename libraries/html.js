@@ -3,7 +3,7 @@
 
 import { defineLibrary } from '../core/library.js';
 import { registerCatalog } from '../core/render/registry.js';
-import { catalog as roles } from '../core/roles.js';
+import { catalog as roles, chartPiece } from '../core/roles.js';
 
 /** @typedef {import('../core/library.js').Node} Node */
 /** @typedef {import('../core/library.js').Draw} Draw */
@@ -73,11 +73,7 @@ const HTML = {
   'ui-list-item': (_, inside) => el('li', {}, inside),
   'telos-dialog': (node, inside) => ({ component: 'telos-fold', props: node.props, children: inside }),
   'ui-table': ({ props = {} }) => table(props.columns.map((/** @type {any} */ c) => c.label), (props.rows ?? []).map((/** @type {any} */ r) => props.columns.map((/** @type {any} */ c) => r[c.key]))),
-  // The browser has no chart element, so the same numbers are a table.
-  'ui-chart': ({ props = {} }) => {
-    const { labels = [], datasets = [] } = props.data ?? {};
-    return table(['', ...datasets.map((/** @type {any} */ d) => d.label)], labels.map((/** @type {any} */ l, /** @type {number} */ i) => [l, ...datasets.map((/** @type {any} */ d) => d.data?.[i])]));
-  },
+  'ui-chart': chartPiece,
 };
 
 const element = { type: 'object', properties: { props: { type: 'object', properties: PROPS }, children: { type: 'array' } } };

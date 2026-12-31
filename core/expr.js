@@ -202,6 +202,15 @@ export const FUNCTIONS = /** @type {Record<string, (...a: any[]) => unknown>} */
   },
   /** Whether a chart has anything to draw. */
   _drawn: (...lists) => lists.some((l) => Array.isArray(l) && l.some((n) => Number(n))),
+  /** Lists and single values, end to end. */
+  _flat: (...values) => values.flatMap((v) => (Array.isArray(v) ? v : [v])),
+  /** Lists side by side to rows: the keys, then a list for each. */
+  _rows: (keys, first, ...rest) => arr(first).map((v, i) => Object.fromEntries([v, ...rest.map((l) => arr(l)[i])].map((cell, k) => [arr(keys)[k], cell ?? '']))),
+  /** A pie's data. A slice has to be more than nothing. */
+  _slices: (labels, amounts, show) => {
+    const slices = arr(amounts).map((n, i) => ({ n: Number(n), label: str(arr(labels)[i]) })).filter((s) => s.n > 0 && Number.isFinite(s.n));
+    return { labels: slices.map((s) => (show ? `${s.label}: ${s.n.toLocaleString()}` : s.label)), datasets: [{ label: 'Amount', data: slices.map((s) => s.n) }] };
+  },
   /** Decimals a chart's axis needs: none when it counts things. */
   _decimals: (...lists) => (lists.every((l) => !Array.isArray(l) || l.every((n) => Number.isInteger(Number(n)))) ? 0 : null),
   _sure: (n, part) => {

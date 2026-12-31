@@ -643,7 +643,7 @@ class Compiler {
     }
     for (const s of ui.slice(first)) {
       if (!s.lines.length && !this.partial) this.fail('this section is empty: what it holds goes on the lines below', s);
-      const lead = s.size > 4 && s.tone !== 'foot' && !holds(s.lines, ['picture', 'group', 'ask', 'many', 'chart', 'links', 'meter', 'stack']);
+      const lead = s.size > 4 && s.tone !== 'foot' && !holds(s.lines, ['picture', 'group', 'ask', 'many', 'chart', 'figure', 'table', 'links', 'meter', 'stack']);
       const place = s.tone === 'foot' ? 'foot' : lead ? 'lead' : undefined;
       const props = {
         size: Math.min(s.size, 5),
@@ -740,6 +740,10 @@ class Compiler {
       }
       case 'chart':
         return this.chart(m, env);
+      case 'table':
+        return [...this.heads(m.title && this.string(m.title, env), depth), ...this.table(m, env)];
+      case 'figure':
+        return this.figure(m, env, depth);
       case 'links':
         return [this.links(m, env)];
       case 'ask':
@@ -807,11 +811,7 @@ class Compiler {
   show(m, env, depth) {
     const type = this.typeOf(m.value, env);
     if (type.t === 'list') {
-      const fields = Object.entries(type.of?.f ?? {}).filter(([, t]) => ['text', 'number', 'date', 'any'].includes(t.t));
-      if (fields.length) {
-        const row = Object.fromEntries(fields.map(([k]) => [k, { $fn: 'string', args: [{ $ref: `$item/${k}` }] }]));
-        return [{ component: 'ui-table', props: { behavior: 'responsive', columns: fields.map(([key]) => ({ label: humanize(key), key })), rows: { $expr: { $map: this.expr(m.value, env), to: row } } } }];
-      }
+      if (columnsOf(type).length) return this.table(m, env);
       return this.many({ ...m, k: 'many', size: 1, list: m.value, lines: [{ ...m, k: 'row', marks: [{ ...m, k: 'show', size: 2, tone: '', value: { ...m, k: 'name', name: 'item' } }] }] }, env, depth);
     }
     const text = this.string(m.value, env);
@@ -881,20 +881,118 @@ class Compiler {
     return { $if: asked, then: [{ component: 'ui-text-passage', children: [warning] }, { component: 'ui-button-group', children: [yes, no] }], else: [first] };
   }
 
+  /** A list of objects, a column to each field that can be read. @param {Ast} m @param {Env} env @returns {any[]} */
+  table(m, env) {
+    const fields = columnsOf(this.typeOf(m.value, env));
+    if (!fields.length) this.fail('a table needs a list whose items have fields: table sales, where sales = [{ month: "Jan", total: 3 }]', m);
+    const row = Object.fromEntries(fields.map((k) => [k, { $fn: 'string', args: [{ $ref: `$item/${k}` }] }]));
+    return [{ component: 'ui-table', props: { behavior: 'responsive', columns: fields.map((key) => ({ label: humanize(key), key })), rows: { $expr: { $map: this.expr(m.value, env), to: row } } } }];
+  }
+
+  /** A drawing the source names: its word is its form, whatever the data looks like. @param {Ast} m @param {Env} env @param {number} depth @returns {any[]} */
+  figure(m, env, depth) {
+    const title = m.title && this.string(m.title, env);
+    const heads = this.heads(title, depth);
+    const height = m.form === 'quadrantChart' ? 420 : 300;
+    const of = (/** @type {string[]} */ ...kinds) => m.parts.filter((/** @type {Ast} */ p) => kinds.includes(p.k));
+    const one = (/** @type {string} */ kind) => {
+      const found = of(kind);
+      if (found.length > 1) this.fail(`${m.form} takes one ${['x', 'y'].includes(kind) ? `${kind}-axis` : kind}`, found[1]);
+      return found[0];
+    };
+    /** @type {Record<string, [string[], string]>} */
+    const needs = {
+      xychart: [['x', 'bar line'], 'an x-axis line, and a bar or line line'],
+      pie: [['pair'], 'a line for its slices: costs.name : costs.amount'],
+      radar: [['axis', 'curve'], 'an axis line and a curve line'],
+      quadrantChart: [['pair'], 'a line for its points: ideas.name : [ideas.effort, ideas.value]'],
+      sankey: [['tie'], 'a line for its flows: visits.from, visits.to, visits.people'],
+    };
+    const [kinds, missing] = needs[m.form];
+    if (kinds.some((k) => !of(...k.split(' ')).length)) {
+      if (!this.partial) this.fail(`${m.form} needs ${missing}`, m);
+      return [...heads, { component: 'telos-empty', props: { height, text: 'Drawing…' } }];
+    }
+    /** All the values of one part of every line, in order. */
+    const flat = (/** @type {Ast[]} */ values) => ({ $fn: '_flat', args: values.map((v) => this.expr(v, env)) });
+    const label = title ?? humanize(m.form);
+
+    if (m.form === 'sankey') {
+      for (const t of of('tie')) this.alike([t.from, t.to, t.amount], env, t);
+      const rows = { $fn: '_rows', args: [['from', 'to', 'amount'], ...['from', 'to', 'amount'].map((end) => flat(of('tie').map((/** @type {Ast} */ t) => t[end])))] };
+      return [...heads, { component: 'telos-links', props: { form: 'flow', size: 2, label, links: { $expr: rows } } }];
+    }
+
+    if (m.form === 'quadrantChart') {
+      for (const p of of('pair')) {
+        if (p.value.k !== 'list' || p.value.items.length !== 2) {
+          this.fail('a point is a label and two positions from 0 to 1: ideas.name : [ideas.effort, ideas.value]', p);
+          return [];
+        }
+        this.alike([p.label, ...p.value.items], env, p);
+      }
+      const pairs = of('pair');
+      const points = { $fn: '_rows', args: [['label', 'x', 'y'], flat(pairs.map((/** @type {Ast} */ p) => p.label)), ...[0, 1].map((i) => flat(pairs.map((/** @type {Ast} */ p) => p.value.items[i])))] };
+      const words = (/** @type {Ast | undefined} */ n) => (n ? { $fn: 'string', args: [this.expr(n, env)] } : '');
+      const corners = [1, 2, 3, 4].map((n) => words(of('corner').find((/** @type {Ast} */ c) => c.number === n)?.title));
+      const [x, y] = [one('x'), one('y')].map((a) => [words(a?.low), words(a?.high)]);
+      return [...heads, { component: 'telos-chart', props: { form: 'quadrant', height, label, data: { $expr: { points, corners, x, y } } } }];
+    }
+
+    if (m.form === 'pie') {
+      for (const p of of('pair')) this.alike([p.label, p.value], env, p);
+      const amounts = flat(of('pair').map((/** @type {Ast} */ p) => p.value));
+      const data = { $fn: '_slices', args: [flat(of('pair').map((/** @type {Ast} */ p) => p.label)), amounts, !!m.showData] };
+      return [...heads, drawnOr([amounts], height, 'No data yet', { type: 'pie', height, 'aria-label': label, options: { maintainAspectRatio: false }, data: { $expr: data } })];
+    }
+
+    const series = m.form === 'radar' ? of('curve') : of('bar', 'line');
+    const along = /** @type {Ast} */ (one(m.form === 'radar' ? 'axis' : 'x'));
+    const labels = this.typeOf(along.value, env);
+    if (!['list', 'any'].includes(labels.t) || labels.of?.t === 'obj') this.fail(`${m.form === 'radar' ? 'axis' : 'x-axis'} takes a list of labels: ${m.form === 'radar' ? 'axis skills.name' : 'x-axis sales.month'}`, along);
+    for (const s of series) {
+      const type = this.typeOf(s.value, env);
+      if (!['list', 'any'].includes(type.t) || !['number', 'any'].includes((type.of ?? ANY).t)) this.fail(`${s.k} takes a list of numbers, one for each label${type.of?.t === 'obj' ? '. Say which field: ' : ': '}${s.k} sales.total`, s);
+    }
+    const args = series.map((/** @type {Ast} */ s) => this.expr(s.value, env));
+    const mixed = m.form === 'xychart' && of('bar').length > 0;
+    const datasets = series.map((/** @type {Ast} */ s, /** @type {number} */ i) => ({
+      label: s.title ? this.expr(s.title, env) : nameOf(s.value),
+      data: args[i],
+      // Filled, one curve can hide another.
+      ...(m.form === 'radar' ? { fill: false } : {}),
+      // Lines are drawn over bars, and say so: a chart of both is a bar chart to the library.
+      ...(mixed ? (s.k === 'line' ? { type: 'line', order: 0, borderWidth: 2, pointRadius: 4 } : { order: 1 }) : {}),
+    }));
+    const data = { $expr: { labels: this.expr(along.value, env), datasets } };
+    const bound = (/** @type {Ast | undefined} */ n) => (n ? { $fn: 'number', args: [this.expr(n, env)] } : undefined);
+    const limits = (/** @type {Ast | undefined} */ min, /** @type {Ast | undefined} */ max) => ({ ...(min ? { min: bound(min) } : {}), ...(max ? { max: bound(max) } : {}) });
+    if (m.form === 'radar') {
+      const options = { $expr: { maintainAspectRatio: false, scales: { r: { beginAtZero: true, ...limits(one('min')?.value, one('max')?.value) } } } };
+      return [...heads, drawnOr(args, height, 'No data yet', { type: 'radar', height, 'aria-label': label, options, data })];
+    }
+    const y = one('y');
+    const named = (/** @type {Ast | undefined} */ n) => (n ? { title: { display: true, text: this.expr(n, env) } } : {});
+    const values = { ticks: { precision: { $fn: '_decimals', args } }, ...named(y?.title), ...limits(y?.min, y?.max) };
+    const options = { $expr: { maintainAspectRatio: false, ...(m.horizontal ? { indexAxis: 'y' } : {}), scales: m.horizontal ? { x: values, y: named(along.title) } : { x: named(along.title), y: values } } };
+    return [...heads, drawnOr(args, height, 'No data yet', { type: mixed ? 'bar' : 'line', height, 'aria-label': label, options, data })];
+  }
+
+  /** The values on one line of a drawing are all lists, or all single. @param {Ast[]} values @param {Env} env @param {Ast} at */
+  alike(values, env, at) {
+    const types = values.map((v) => this.typeOf(v, env));
+    if (types.some((t) => t.t === 'obj' || t.of?.t === 'obj')) this.fail('this is a whole item: say which field, such as costs.name', at);
+    else if (types.some((t) => t.t === 'list') && types.some((t) => t.t !== 'list' && t.t !== 'any')) this.fail('one side is a list and the other a single value: use fields of the same list, such as costs.name and costs.amount', at);
+    else if (types.slice(at.k === 'tie' ? 2 : 1).some((t) => ['text', 'bool', 'date'].includes((t.t === 'list' ? (t.of ?? ANY) : t).t))) this.fail('the amount has to be a number', at);
+  }
+
   /** Until there is something to draw, a chart says so in the space it will take. @param {Ast} m @param {Env} env */
   chart(m, env) {
-    const name = (/** @type {Ast} */ n) => humanize(n.k === 'mem' || n.k === 'name' ? n.name : 'Value');
-    const datasets = m.series.map((/** @type {Ast} */ s) => ({ label: name(s), data: this.expr(s, env) }));
+    const datasets = m.series.map((/** @type {Ast} */ s) => ({ label: nameOf(s), data: this.expr(s, env) }));
     const args = datasets.map((/** @type {any} */ d) => d.data);
     const height = [0, 140, 260, 300, 380][Math.min(m.size, 4)];
     const options = { $expr: { maintainAspectRatio: false, scales: { y: { ticks: { precision: { $fn: '_decimals', args } } } } } };
-    return [
-      {
-        $if: { $fn: '_drawn', args },
-        then: [{ component: 'ui-chart', props: { type: m.size === 3 ? 'bar' : 'line', height, options, data: { $expr: { labels: this.expr(m.by, env), datasets } } } }],
-        else: [{ component: 'telos-empty', props: { height, text: `No ${datasets.length > 1 ? 'data' : datasets[0].label.toLowerCase()} yet` } }],
-      },
-    ];
+    return [drawnOr(args, height, `No ${datasets.length > 1 ? 'data' : datasets[0].label.toLowerCase()} yet`, { type: 'line', height, options, data: { $expr: { labels: this.expr(m.by, env), datasets } } })];
   }
 
   /** Rows that connect things: each is worked out to { from, to, amount }. @param {Ast} m @param {Env} env */
@@ -1122,6 +1220,11 @@ class Compiler {
   }
 }
 
+/** The chart, or words in the space it will take. @param {any[]} args @param {number} height @param {string} text @param {Record<string, any>} props */
+const drawnOr = (args, height, text, props) => ({ $if: { $fn: '_drawn', args }, then: [{ component: 'ui-chart', props }], else: [{ component: 'telos-empty', props: { height, text } }] });
+/** The fields of a list's items that a table can show. @param {Type} type */
+const columnsOf = (type) => (type.t === 'list' ? Object.entries(type.of?.f ?? {}).filter(([, t]) => ['text', 'number', 'date', 'any'].includes(t.t)).map(([k]) => k) : []);
+
 /** @type {Record<string, [string, string]>} */
 const MANNERS = { steps: ['telos-steps', 'telos-step'], slides: ['telos-slides', 'telos-slide'], talk: ['telos-talk', 'telos-said'] };
 /** @param {Ast} m */
@@ -1210,5 +1313,7 @@ const isData = (n) => n.k === 'str' && typeof n.parts[0] === 'string' && n.parts
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 /** @param {string} s */
 const humanize = (s) => capital(s.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
+/** What to call a series nobody named. @param {Ast} n */
+const nameOf = (n) => humanize(n.k === 'mem' || n.k === 'name' ? n.name : 'Value');
 /** @param {string} s */
 const slug = (s) => (s.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^[_0-9]+|_+$/g, '').slice(0, 36).replace(/_+$/, '') || 'act');

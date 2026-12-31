@@ -497,10 +497,41 @@ class Empty extends Piece {
   }
 }
 
-/** Connected things, drawn with D3 (links.js, about 100 KB), which is fetched when first needed. */
-let drawing;
-class Links extends Piece {
+/** A piece drawn with D3, whose code is fetched when the first of its kind is needed. */
+class Drawing extends Piece {
+  /** Several properties change at once; they are drawn as one change. */
+  update() {
+    if (this.due || !this.isConnected) return;
+    this.due = true;
+    queueMicrotask(async () => {
+      this.due = false;
+      const kind = /** @type {any} */ (this.constructor);
+      try {
+        const start = await (kind.code ??= kind.fetch());
+        if (!this.isConnected) return;
+        const next = this.next();
+        const key = JSON.stringify(next);
+        if (this.view && key === this.drawn) return;
+        this.drawn = key;
+        this.view ??= start(this.shadowRoot ?? this.attachShadow({ mode: 'open' }), { still: matchMedia('(prefers-reduced-motion: reduce)').matches });
+        this.view.update(next);
+      } catch (error) {
+        kind.code = undefined;
+        if (this.view) console.error(error);
+        else this.textContent = `This drawing could not be loaded (${error.message}).`;
+      }
+    });
+  }
+  disconnectedCallback() {
+    this.view?.close();
+    this.view = undefined;
+  }
+}
+
+/** Connected things (links.js). */
+class Links extends Drawing {
   static props = ['form', 'size', 'label', 'unit'];
+  static fetch = async () => (await import('./links.js')).drawLinks;
   set links(rows) {
     this.rows = rows ?? [];
     this.update();
@@ -515,31 +546,31 @@ class Links extends Piece {
   get things() {
     return this.about ?? [];
   }
-  /** Several properties change at once; they are drawn as one change. */
-  update() {
-    if (this.due || !this.isConnected) return;
-    this.due = true;
-    queueMicrotask(async () => {
-      this.due = false;
-      try {
-        const { drawLinks } = await (drawing ??= import('./links.js'));
-        if (!this.isConnected) return;
-        const next = { form: this.form ?? 'web', size: Number(this.size ?? 2), label: this.label, unit: this.unit, links: this.links, things: this.things };
-        const key = JSON.stringify(next);
-        if (this.view && key === this.drawn) return;
-        this.drawn = key;
-        this.view ??= drawLinks(this.shadowRoot ?? this.attachShadow({ mode: 'open' }), { still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-        this.view.update(next);
-      } catch (error) {
-        drawing = undefined;
-        if (this.view) console.error(error);
-        else this.textContent = `This drawing could not be loaded (${error.message}).`;
-      }
-    });
+  next() {
+    return { form: this.form ?? 'web', size: Number(this.size ?? 2), label: this.label, unit: this.unit, links: this.links, things: this.things };
   }
-  disconnectedCallback() {
-    this.view?.close();
-    this.view = undefined;
+}
+
+/** Numbers as a chart (charts.js). */
+class Chart extends Drawing {
+  static props = ['form', 'height', 'label'];
+  static fetch = async () => (await import('./charts.js')).drawChart;
+  set data(data) {
+    this.numbers = data ?? {};
+    this.update();
+  }
+  get data() {
+    return this.numbers ?? {};
+  }
+  set options(options) {
+    this.axes = options ?? {};
+    this.update();
+  }
+  get options() {
+    return this.axes ?? {};
+  }
+  next() {
+    return { form: this.form ?? 'line', height: Number(this.height ?? 300), label: this.label, data: this.data, options: this.options };
   }
 }
 
@@ -560,4 +591,5 @@ Gap.define('telos-gap');
 Line.define('telos-line');
 Empty.define('telos-empty');
 Links.define('telos-links');
+Chart.define('telos-chart');
 for (const [name, piece] of Object.entries({ fold: Fold, dialog: Dialog, step: Step, steps: Steps, slides: Slides, slide: class extends Piece {}, talk: Talk, said: Said, why: Why, source: Source, diff: Diff, code: Code, prose: Prose, writing: Writing, range: Range, choices: Choices, views: Views, rating: Rating, toast: Toast })) piece.define(`telos-${name}`);
