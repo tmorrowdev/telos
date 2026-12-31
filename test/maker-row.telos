@@ -38,7 +38,9 @@ voteCounts = map(vendors, if(id == vote, 1, 0))
   ]
 [
   ### "Votes by maker"
-  ### voteCounts by vendors.name
+  xychart
+    x-axis vendors.name
+    bar voteCounts
   # "Only votes in this tab are shown."
 ]
 ==== soft "sell"

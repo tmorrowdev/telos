@@ -62,6 +62,34 @@ days = forecast.daily
 ]
 `,
 
+  'shop-sales': `// See how my shop did this half-year, and what sold
+sales = [{ month: "Jan", online: 4200, shop: 6100 }, { month: "Feb", online: 4600, shop: 5400 }, { month: "Mar", online: 5900, shop: 6300 }, { month: "Apr", online: 6400, shop: 6000 }, { month: "May", online: 7100, shop: 6600 }, { month: "Jun", online: 7900, shop: 6200 }]
+kinds = [{ name: "Coffee", amount: 38200 }, { name: "Cakes", amount: 21900 }, { name: "Gifts", amount: 12600 }]
+target = 11000
+view = "Chart"
+
+### "Shop sales"
+[
+  ?tabs view in ["Chart", "Table"]   ? target in 8000..16000 by 500 "Monthly target"
+  view == "Chart" ->
+    xychart "Sales by month"
+      x-axis sales.month
+      y-axis "USD"
+      bar "Online" sales.online
+      bar "In the shop" sales.shop
+      line "Half the target" map(sales, target / 2)
+  else
+    table sales
+]
+[
+  pie "What sold"
+    kinds.name : kinds.amount
+]   [
+  # "Best month"
+  #### first(sort(map(sales, { month, total: online + shop }), total, desc)).month
+]
+`,
+
   'study-buddy': `// Quiz me on any topic, and let me check my answers
 topic = "The water cycle"
 level = "beginner"

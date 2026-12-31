@@ -134,6 +134,7 @@ export function validateProgram(input, catalog = roles) {
     try {
       const spec = expand(program.ui, { state }, { validate: true, errors: expandErrors });
       errors.push(...expandErrors);
+      checkPositions(spec, errors);
       try {
         validateSpec(/** @type {any} */ (spec), catalog, '$');
       } catch (e) {
@@ -146,6 +147,17 @@ export function validateProgram(input, catalog = roles) {
 
   if (errors.length) return { ok: false, errors: errors.slice(0, MAX_ERRORS) };
   return { ok: true, program: /** @type {any} */ (program) };
+}
+
+/** A quadrant chart runs from 0 to 1 each way; a point beyond that would be missing from it. @param {any} node @param {string[]} errors */
+function checkPositions(node, errors) {
+  if (!node || typeof node !== 'object') return;
+  if (node.component === 'telos-chart' && node.props?.form === 'quadrant') {
+    const off = (node.props.data?.points ?? []).find((/** @type {any} */ p) => [p.x, p.y].some((n) => n !== '' && !(Number(n) >= 0 && Number(n) <= 1)));
+    if (off) errors.push(`quadrantChart: "${off.label}" is at [${off.x}, ${off.y}], but positions run from 0 to 1. Scale them: map(ideas, value / 10)`);
+    return;
+  }
+  for (const child of Object.values(node)) checkPositions(child, errors);
 }
 
 /** @param {unknown} steps @param {string} at @param {string[]} errors */

@@ -66,7 +66,16 @@ There is no Telos server. The page calls the service directly, and your key stay
 | `->` and `else` | Show or do something only when a condition holds | `done -> # "Finished"` |
 | `<~` | Wait for a model or a web API | `ideas <~ "Suggest 3 dinners" as [text]` |
 
-There are also marks for charts, diagrams, pictures and full web pages. [core/prompt.js](core/prompt.js) has the full guide, which is also what the model reads. [core/examples.js](core/examples.js) has complete scripts.
+Charts are named, with [Mermaid](https://mermaid.js.org)'s words and live values, so the script decides what is drawn: `xychart`, `pie`, `radar`, `quadrantChart`, `sankey`, or `table` for the rows themselves.
+
+```
+xychart "Revenue"
+  x-axis sales.month
+  bar sales.revenue
+  line sales.target
+```
+
+There are also marks for diagrams, pictures and full web pages. [core/prompt.js](core/prompt.js) has the full guide, which is also what the model reads. [core/examples.js](core/examples.js) has complete scripts.
 
 ## Make it your own
 

@@ -28,7 +28,17 @@ const SURFACE = new RegExp(`^(\\[)(${SURFACE_TONES.join('|')})(?=\\s|$)`);
 const MANNER = /^([#*?])(code|prose|steps|slides|talk|tabs)(?=[ \t]+[A-Za-z_"'[])/;
 /** What connects: &web is a network, &flow is movement from one thing to the next. */
 const CONNECT = /^(&+)(web|flow)?(?=\s)/;
-const OPS = ['---', '..', '<~', '->', '+=', '-=', '==', '!=', '<=', '>=', '<', '>', '=', '+', '-', '/', '%', '(', ')', '[', ']', '{', '}', ',', ':', ';', '.', '|'];
+/** Drawings named by a word, spelled as Mermaid spells them, and what each may hold. */
+const FIGURES = /** @type {Record<string, string>} */ ({
+  xychart: 'x-axis, y-axis, bar and line',
+  pie: '"Label" : amount',
+  radar: 'axis, curve, min and max',
+  quadrantChart: 'x-axis, y-axis, quadrant-1 to quadrant-4 and "Label" : [x, y]',
+  sankey: 'from, to, amount',
+});
+/** Mermaid's other drawings: named so the error can say they are not here. */
+const NOT_DRAWN = new Set(['flowchart', 'graph', 'gantt', 'timeline', 'mindmap', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'journey', 'gitGraph', 'block', 'treemap', 'kanban', 'barchart', 'linechart', 'piechart', 'chart']);
+const OPS = ['-->', '---', '..', '<~', '->', '+=', '-=', '==', '!=', '<=', '>=', '<', '>', '=', '+', '-', '/', '%', '(', ')', '[', ']', '{', '}', ',', ':', ';', '.', '|'];
 
 /** The one name that would reach past the app's own data. @param {number} line @param {number} col @returns {never} */
 const reserved = (line, col) => {
@@ -373,10 +383,128 @@ class Parser {
       const label = this.is('str') ? this.expr() : undefined;
       return this.node('many', at, { size, tone, list, where, label, lines: this.body(indent) });
     }
+    const figure = this.figure(indent);
+    if (figure) return figure;
     if (!this.startsExpr()) this.fail(`did not expect ${this.show()} here`);
     const value = this.expr();
     if (this.eat('op', '->')) return this.node('when', at, { cond: value, lines: this.body(indent) });
     return this.node('show', at, { size: 2, tone: '', value });
+  }
+
+  // ── named drawings ─────────────────────────────────────────────────────
+
+  /** Two words joined by a dash, such as x-axis: the second one. @param {string} first @returns {string | undefined} */
+  dashed(first) {
+    const [dash, second] = [this.peek(), this.peek(2)];
+    if (!this.is('name', first) || !this.is('op', '-', dash) || dash.space || second.space || !['name', 'num'].includes(second.k)) return undefined;
+    return String(second.v);
+  }
+  lineEnds() {
+    return ['nl', 'end'].includes(this.cur.k) || this.is('op', ']') || this.is('op', ')');
+  }
+  /** A string that names what follows it, rather than being the value itself. */
+  caption() {
+    return this.is('str') && (this.startsExpr(this.peek()) || this.is('op', '[', this.peek())) ? this.expr() : undefined;
+  }
+
+  /**
+   * table list, or a drawing and its parts on the lines indented under it. The
+   * word alone decides what is drawn. The same words are still usable as names:
+   * they only start a drawing when a title, a word or indented lines follow.
+   * @param {number} indent @returns {Ast | undefined}
+   */
+  figure(indent) {
+    const at = this.cur;
+    if (at.k !== 'name') return undefined;
+    const beta = this.dashed(at.v) === 'beta';
+    const next = this.peek(beta ? 3 : 1);
+    if (at.v === 'table') {
+      if (next.k !== 'name' && !(this.is('op', '[', next) && next.space)) return undefined;
+      this.p++;
+      return this.node('table', at, { value: this.expr(), title: this.is('str') ? this.expr() : undefined });
+    }
+    if (!(beta || ['str', 'name'].includes(next.k) || (next.k === 'nl' && next.v > indent))) return undefined;
+    if (NOT_DRAWN.has(at.v)) this.fail(`Telos does not draw "${at.v}": use ${Object.keys(FIGURES).join(', ')} or table`);
+    if (!Object.hasOwn(FIGURES, at.v)) return undefined;
+    this.p += beta ? 3 : 1;
+    /** @type {Ast} */
+    const figure = this.node('figure', at, { form: at.v, parts: [] });
+    if (at.v === 'xychart' && (this.eat('name', 'horizontal') || this.eat('name', 'vertical'))) figure.horizontal = this.t[this.p - 1].v === 'horizontal';
+    if (at.v === 'pie' && this.eat('name', 'showData')) figure.showData = true;
+    this.eat('name', 'title');
+    if (this.is('str')) figure.title = this.expr();
+    if (!this.lineEnds()) this.fail(`did not expect ${this.show()} after "${at.v}": a title goes in quotes, and what it draws on the lines indented under it`);
+    while (this.is('nl') && this.cur.v > indent && !this.is('op', ']', this.peek()) && !this.is('op', ')', this.peek())) {
+      this.p++;
+      if (this.is('name', 'title') && this.is('str', undefined, this.peek())) {
+        this.p++;
+        figure.title = this.expr();
+      } else figure.parts.push(this.part(at.v));
+      if (!this.lineEnds()) this.fail(`did not expect ${this.show()} here: ${at.v} takes ${FIGURES[at.v]}, one to a line`);
+    }
+    return figure;
+  }
+
+  /** One line of a drawing. @param {string} form @returns {Ast} */
+  part(form) {
+    const at = this.cur;
+    const wrong = () => this.fail(`${this.show()} is not part of ${form}: it takes ${FIGURES[form]}`, at);
+    if (form === 'xychart' || form === 'quadrantChart') {
+      const axis = ['x', 'y'].find((a) => this.dashed(a) === 'axis');
+      if (axis) {
+        this.p += 3;
+        return form === 'xychart' ? this.axis(at, axis) : this.sides(at, axis);
+      }
+    }
+    if (form === 'xychart') {
+      if (!this.is('name', 'bar') && !this.is('name', 'line')) wrong();
+      this.p++;
+      return this.node(at.v, at, { title: this.caption(), value: this.expr() });
+    }
+    if (form === 'radar') {
+      if (!this.is('name') || !['axis', 'curve', 'min', 'max'].includes(at.v)) wrong();
+      this.p++;
+      if (at.v !== 'axis') return this.node(at.v, at, { title: at.v === 'curve' ? this.caption() : undefined, value: this.expr() });
+      const items = [this.expr()];
+      while (this.eat('op', ',')) items.push(this.expr());
+      return this.node('axis', at, { value: items.length > 1 ? this.node('list', at, { items }) : items[0] });
+    }
+    const corner = form === 'quadrantChart' ? this.dashed('quadrant') : undefined;
+    if (corner) {
+      if (!['1', '2', '3', '4'].includes(corner)) this.fail('the quadrants are quadrant-1 (top right), quadrant-2 (top left), quadrant-3 (bottom left) and quadrant-4 (bottom right)', at);
+      this.p += 3;
+      return this.node('corner', at, { number: Number(corner), title: this.expr() });
+    }
+    const first = this.expr();
+    if (form === 'sankey') {
+      this.need('op', ',', 'between from, to and amount');
+      const to = this.expr();
+      this.need('op', ',', 'before the amount');
+      return this.node('tie', at, { from: first, to, amount: this.expr() });
+    }
+    this.need('op', ':', form === 'pie' ? 'between a label and its amount' : 'between a label and its [x, y]');
+    return this.node('pair', at, { label: first, value: this.expr() });
+  }
+
+  /** x-axis "Month" months, or y-axis "USD" 0 --> 100. @param {Token} at @param {string} axis @returns {Ast} */
+  axis(at, axis) {
+    if (axis === 'x') {
+      const title = this.caption();
+      const value = this.expr();
+      if (this.is('op', '-->')) this.fail('x-axis takes a list of labels, one for each value: x-axis sales.month');
+      return this.node('x', at, { title, value });
+    }
+    const title = this.is('str') ? this.expr() : undefined;
+    if (title && this.lineEnds()) return this.node('y', at, { title });
+    const min = this.expr();
+    this.need('op', '-->', 'between the lowest and highest value: y-axis "USD" 0 --> 100');
+    return this.node('y', at, { title, min, max: this.expr() });
+  }
+
+  /** x-axis "Low effort" --> "High effort". @param {Token} at @param {string} axis @returns {Ast} */
+  sides(at, axis) {
+    const low = this.expr();
+    return this.node(axis, at, { low, high: this.eat('op', '-->') ? this.expr() : undefined });
   }
 
   /** @param {Token} at @param {number} size @param {string} tone */
@@ -484,8 +612,7 @@ class Parser {
 
   // ── expressions ────────────────────────────────────────────────────────
 
-  startsExpr() {
-    const c = this.cur;
+  startsExpr(c = this.cur) {
     if (c.k === 'key') return ['yes', 'no', 'true', 'false', 'nothing', 'not'].includes(c.v);
     return ['name', 'num', 'str'].includes(c.k) || (c.k === 'op' && c.v === '-');
   }

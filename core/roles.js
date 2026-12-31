@@ -33,6 +33,7 @@ const PIECES = {
   'telos-line': piece({ by: { type: 'string', enum: ['picture', 'words'] } }, true),
   'telos-empty': piece({ text, height: number }),
   'telos-links': piece({ form: { type: 'string', enum: ['web', 'flow'] }, size: number, label: text, unit: text, links: live('array'), things: live('array') }),
+  'telos-chart': piece({ form: { type: 'string', enum: ['line', 'bar', 'pie', 'radar', 'quadrant'] }, height: number, label: text, data: live('object'), options: live('object') }),
   'telos-fold': piece({ label: text }, true),
   'telos-dialog': piece({ label: text }, true),
   'telos-steps': piece({}, true),
@@ -79,3 +80,13 @@ export function withPieces(catalog, prefix = 'ui-') {
 export const ROLES = Object.keys(roles.$defs.components);
 /** What a compiled program is checked against. */
 export const catalog = registerCatalog(withPieces(roles));
+
+/**
+ * ui-chart drawn by the page's own chart piece, for a library that has no chart
+ * or whose chart cannot draw this one.
+ * @param {import('./library.js').Node} node @returns {any}
+ */
+export const chartPiece = ({ props = {} }) => ({
+  component: 'telos-chart',
+  props: { form: props.type, height: props.height, label: props['aria-label'], data: props.data ?? {}, options: props.options ?? {} },
+});
