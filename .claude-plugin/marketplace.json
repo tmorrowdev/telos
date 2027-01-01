@@ -1,0 +1,12 @@
+{
+  "name": "telos",
+  "description": "Write, check and preview Telos, a language for software written by AI.",
+  "owner": { "name": "Tyler Morrow" },
+  "plugins": [
+    {
+      "name": "telos",
+      "source": "./kit/plugin",
+      "description": "Two skills and three tools for writing, checking and previewing Telos."
+    }
+  ]
+}
