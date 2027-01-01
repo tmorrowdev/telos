@@ -1,6 +1,8 @@
 # Telos
 
-Telos is a scripting layer that agents use to generate UI. Instead of writing HTML or component code, the agent writes a short script that says what each part is for. Telos checks the script, draws it with your UI library as the lines arrive, and runs it.
+**Telos — a language for software written by AI, rendered by your design system, and executed under your control.**
+
+Instead of writing HTML or component code, the agent writes a short script that says what each part is for. Telos checks the script, draws it with your UI library as the lines arrive, and runs it.
 
 Here is a complete script:
 
@@ -52,6 +54,16 @@ To have a model write the script, choose a service in the **Model** panel:
 | Ollama, LM Studio, vLLM or another OpenAI-compatible service | Its address and a model name, plus a key if it requires one |
 
 There is no Telos server. The page calls the service directly, and your key stays in the browser tab until you close it.
+
+## Use it from Claude Code
+
+The plugin has two skills, for writing Telos and for mapping it to another component library, and three tools that check, preview and look up Telos on your computer. It needs Node 22 or later.
+
+```
+/plugin install telos --marketplace tmorrowdev/telos
+```
+
+On a Claude Code older than 2.1.275, run `/plugin marketplace add tmorrowdev/telos`, then `/plugin install telos@telos`.
 
 ## The language
 

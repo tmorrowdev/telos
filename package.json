@@ -2,7 +2,7 @@
   "name": "telos",
   "version": "0.1.0",
   "private": true,
-  "description": "A scripting layer agents use to generate UI. Bring your own model and your own UI library.",
+  "description": "A language for software written by AI, rendered by your design system, and executed under your control.",
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
