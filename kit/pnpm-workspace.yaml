@@ -1,0 +1,4 @@
+# Its own workspace, so the tools it needs stay out of Telos itself.
+packages: []
+allowBuilds:
+  esbuild: false

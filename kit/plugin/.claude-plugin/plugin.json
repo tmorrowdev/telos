@@ -1,0 +1,15 @@
+{
+  "name": "telos",
+  "version": "0.2.0",
+  "description": "Telos — a language for software written by AI, rendered by your design system, and executed under your control. Write it, check it and preview it.",
+  "author": { "name": "Tyler Morrow" },
+  "repository": "https://github.com/tmorrowdev/telos",
+  "license": "BSD-3-Clause",
+  "keywords": ["telos", "cre8", "generative-ui", "design-system"],
+  "mcpServers": {
+    "telos": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/telos-mcp.js"]
+    }
+  }
+}

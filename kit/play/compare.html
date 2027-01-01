@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One source, two libraries</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; font: 15px/1.4 system-ui; background: #e7e4df; color: #141210 }
+      p { margin: 0; padding: 10px 16px }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 0 }
+      iframe { width: 100%; height: 100%; border: 0; background: #fff }
+      @media (max-width: 700px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr } }
+    </style>
+  </head>
+  <body>
+    <p id="verdict" role="status">cre8 on the left, plain HTML on the right. Use either side.</p>
+    <main><iframe id="a" title="Drawn with cre8"></iframe><iframe id="b" title="Drawn with plain HTML"></iframe></main>
+    <script type="module">
+      import { pair } from './pair.js';
+      const [a, b, verdict] = ['a', 'b', 'verdict'].map((id) => document.getElementById(id));
+      const say = (text) => (verdict.textContent = text);
+      const both = pair([a, b], {
+        onErrors: (errors) => errors.length && say(errors.join(' ')),
+        onProblem: say,
+        onSame: (same, n) => say(`${same ? 'Both hold the same state' : 'The two states differ'} after ${n} ${n === 1 ? 'action' : 'actions'}.`),
+      });
+      both.use(a, 'cre8');
+      both.use(b, 'html');
+      const res = await fetch(`./apps/${location.hash.slice(1)}.telos`);
+      if (res.ok) both.load(await res.text());
+      else say('This app is no longer in the preview. Render it again.');
+    </script>
+  </body>
+</html>
