@@ -2,7 +2,7 @@
   "name": "telos",
   "version": "0.1.0",
   "private": true,
-  "description": "A language for software written by AI, rendered by your design system, and executed under your control.",
+  "description": "Build front ends with AI, without running its code. An open source language for AI-built screens that keeps you in control.",
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {

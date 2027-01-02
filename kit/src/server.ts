@@ -18,7 +18,7 @@ const say = (text: string, isError = false) => ({ content: [{ type: 'text' as co
 const list = (problems: Problem[]) => ['Not valid yet. Fix each of these and check again:', ...problems.map((p) => `- ${p.message}${p.source ? `\n    ${p.source}` : ''}`)].join('\n');
 const source = z.string().min(1).max(200_000).describe('The whole Telos source, not a part of it.');
 
-const server = new McpServer({ name: 'telos', version: '0.2.0' }, { instructions: 'Telos is a language for software written by AI. It names no components. Read telos_reference before writing it, run telos_validate on every draft, and fix what it reports before showing the result.' });
+const server = new McpServer({ name: 'telos', version: '0.3.0' }, { instructions: 'Telos is a language for front ends written by AI. Telos checks each script and runs it itself, so none of it runs as JavaScript. It names no components. Read telos_reference before writing it, run telos_validate on every draft, and fix what it reports before showing the result.' });
 
 server.registerTool('telos_validate', { title: 'Check Telos', description: 'Compile and check a whole Telos source with the real compiler. Reports every problem with its line, or says what the source became: its memory, formulas, actions and roles.', inputSchema: { source }, annotations: { readOnlyHint: true, openWorldHint: false } }, async ({ source }) => {
   const result = check(source);

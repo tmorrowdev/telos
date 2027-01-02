@@ -1,6 +1,6 @@
 {
   "name": "telos",
-  "description": "Write, check and preview Telos, a language for software written by AI.",
+  "description": "Write, check and preview Telos, an open source language for AI-built screens that keeps you in control.",
   "owner": { "name": "Tyler Morrow" },
   "plugins": [
     {
