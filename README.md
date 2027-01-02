@@ -65,6 +65,24 @@ The plugin has two skills, for writing Telos and for mapping it to another compo
 
 On a Claude Code older than 2.1.275, run `/plugin marketplace add tmorrowdev/telos`, then `/plugin install telos@telos`.
 
+## What keeps it safe
+
+A script is data. Telos reads it, checks it and runs it with its own code, so there is no JavaScript from the model to trust.
+
+- **No generated code runs.** A script can use only the marks, functions and actions Telos has. Text from a script or a model is drawn as text, never as HTML, and no component accepts markup.
+- **Web APIs come from a list.** An app can read only the addresses in [core/hosts.js](core/hosts.js). You change that list in code; a script can't.
+- **Pictures come from a list too.** A picture's address is also a request, so an app loads pictures only from the places in the same file. To decide another way, pass `pictures: (address) => boolean` to `ProgramRuntime`.
+- **Links open web pages, and saved files hold data.** A link can't run a script, and an app can save `.txt`, `.csv`, `.tsv`, `.json`, `.md` and `.ics` files only.
+
+These hold when the app runs, not only when its source is checked. [test/claims.test.ts](test/claims.test.ts) tries to break each one.
+
+What this doesn't cover:
+
+- **The model you connect.** An app can send it what someone typed, and can ask it things without a press. You pay for that.
+- **Links someone presses.** A link's address can include what they typed.
+- **What an app says.** A script can still be wrong, or ask for something it shouldn't.
+- **A library you add.** Telos checks what it hands over, and your components have to treat it as text.
+
 ## The language
 
 | Mark | Meaning | Example |

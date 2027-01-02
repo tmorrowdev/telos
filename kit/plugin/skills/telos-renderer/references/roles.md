@@ -4,7 +4,7 @@ Generated from `core/roles.js`. Do not edit.
 
 ## Roles your library draws
 
-- `ui-danger-button`. Values: text, variant, href, target, rel, svg, size, loading, inverted, type, name, disabled, required, value, iconRotateDegree, iconFlipDirection, iconPosition, hideText, fullWidth, loadingComplete, ariaLive, buttonAriaExpanded, isError, isSuccess
+- `ui-danger-button`. Values: text, variant, href, target, rel, size, loading, inverted, type, name, disabled, required, value, iconRotateDegree, iconFlipDirection, iconPosition, hideText, fullWidth, loadingComplete, ariaLive, buttonAriaExpanded, isError, isSuccess
 - `ui-date-picker`, slots: fieldNote. Values: autocomplete, pattern, placeholder, label, max, min, maxlength, readonly, type, name, disabled, required, value, hasShortcuts, fieldId, fieldNote, ariaLive, ariaDescribedBy, errorText, errorNote, validationAriaDescribedBy, successText, successNote, isError, isSuccess
 - `ui-layout-container`, holds children. Values: fullHeight
 - `ui-grid`, holds children. Values: variant, gap, break
@@ -12,10 +12,10 @@ Generated from `core/roles.js`. Do not edit.
 - `ui-card`, slots: default, header, footer. Values: variant, align, fullHeight
 - `ui-heading`, holds children. Values: type, inverted, tagVariant, brandColor
 - `ui-text-passage`, holds children. Values: inverted, size
-- `ui-badge`. Values: text, status, variant, svg
+- `ui-badge`. Values: text, status, variant
 - `ui-inline-alert`, holds children. Values: variant, status, iconName, fullWidth, iconTitle
 - `ui-divider`. Values: variant, status
-- `ui-button`, slots: before, after. Values: text, variant, neutral, inverse, href, target, rel, svg, size, loading, type, name, disabled, required, value, iconName, iconRotateDegree, iconFlipDirection, iconPosition, hideText, fullWidth, loadingComplete, ariaLive, splitButtonType, buttonAriaExpanded, isError, isSuccess
+- `ui-button`, slots: before, after. Values: text, variant, neutral, inverse, href, target, rel, size, loading, type, name, disabled, required, value, iconName, iconRotateDegree, iconFlipDirection, iconPosition, hideText, fullWidth, loadingComplete, ariaLive, splitButtonType, buttonAriaExpanded, isError, isSuccess
 - `ui-button-group`, holds children. Values: orientation, gap, fullWidth
 - `ui-field`, slots: fieldNote. Values: autocomplete, pattern, placeholder, label, max, min, maxlength, readonly, type, name, disabled, required, value, fieldId, fieldNote, ariaLive, ariaDescribedBy, errorText, errorNote, validationAriaDescribedBy, successText, successNote, isError, isSuccess
 - `ui-select`, slots: fieldNote. Values: items, label, name, disabled, required, value, fieldId, fieldNote, ariaDescribedBy, validationAriaDescribedBy, errorNote, successNote, isError, isSuccess, type

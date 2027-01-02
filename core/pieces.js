@@ -1,12 +1,13 @@
 // The page pieces in roles.js, as custom elements.
 // Sections, surfaces and gaps are styled by pieces.css; pictures and logos draw themselves.
 
+import { isAddress } from './hosts.js';
+
 /** @type {(ask: { about: string, shape: string, signal: AbortSignal }) => Promise<string | undefined>} */
 let pictureSource = async () => undefined;
 export const setPictureSource = (source) => (pictureSource = source);
 
 const INVERSE = new Set(['bold', 'dark']);
-const isAddress = (s) => /^(https:\/\/|\/)/.test(s ?? '');
 
 /** Properties mirror attributes, so the renderer may set or remove either. */
 class Piece extends HTMLElement {

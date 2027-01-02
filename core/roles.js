@@ -54,6 +54,15 @@ const PIECES = {
   'telos-views': piece({ label: text, items: live('array'), value: live('string') }),
   'telos-toast': piece({ text }),
 };
+/** Props a library would write into the page as HTML. No app gets to fill them. */
+const MARKUP = ['svg'];
+/** @param {any} def */
+const withoutMarkup = (def) => {
+  const props = def.properties?.props;
+  if (!props?.properties || !MARKUP.some((name) => name in props.properties)) return def;
+  const kept = Object.fromEntries(Object.entries(props.properties).filter(([name]) => !MARKUP.includes(name)));
+  return { ...def, properties: { ...def.properties, props: { ...props, properties: kept } } };
+};
 const INSIDE = Object.keys(PIECES).filter((name) => !['telos-page', 'telos-section', 'telos-step', 'telos-slide', 'telos-said'].includes(name));
 const HOLDERS = ['layout-container', 'grid-item'];
 
@@ -62,7 +71,8 @@ const HOLDERS = ['layout-container', 'grid-item'];
  * @param {any} catalog @param {string} [prefix]  what its own names start with
  */
 export function withPieces(catalog, prefix = 'ui-') {
-  const components = { ...catalog.$defs.components, ...PIECES };
+  const own = Object.entries(catalog.$defs.components).map(([name, def]) => [name, withoutMarkup(def)]);
+  const components = { ...Object.fromEntries(own), ...PIECES };
   /** @param {any} region */
   const admit = (region) => (Array.isArray(region?.['x-accepts']) ? { ...region, 'x-accepts': [...region['x-accepts'], ...INSIDE] } : region);
   for (const name of HOLDERS.map((holder) => prefix + holder)) {

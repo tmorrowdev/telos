@@ -15,7 +15,7 @@
 
 import { checkExpr } from './expr.js';
 import { DATA_ADDRESS, HTTP_HOSTS, httpHostAllowed } from './hosts.js';
-import { STEP_OPS, TOOL_KINDS, applyDerived } from './tools.js';
+import { FILE_NAME, FILE_RULE, STEP_OPS, TOOL_KINDS, applyDerived } from './tools.js';
 import { collectHandlers, expand } from './template.js';
 import { validateSpec } from './render/registry.js';
 import { catalog as roles } from './roles.js';
@@ -75,8 +75,9 @@ export function validateProgram(input, catalog = roles) {
         if (typeof t.url !== 'string') errors.push(`${at}.url: an http tool needs a url`);
         else {
           checkExpr(t.url, `${at}.url`, errors);
+          // The host has to end before the first hole: "https://api.example.com{x}" goes on.
           const literalBase = t.url.split('{{')[0];
-          const host = /^https:\/\/([^/?#]+)/.exec(literalBase)?.[1];
+          const host = (literalBase === t.url ? /^https:\/\/([^/?#]+)/ : /^https:\/\/([^/?#]+)[/?#]/).exec(literalBase)?.[1];
           if (!DATA_ADDRESS.test(t.url) && (!host || !httpHostAllowed(`https://${host}/`))) {
             errors.push(`${at}.url: the host must be written literally and be one of ${Object.keys(HTTP_HOSTS).join(', ')}`);
           }
@@ -178,6 +179,7 @@ function checkSteps(steps, at, errors) {
       checkSteps(s.then ?? [], `${here}.then`, errors);
       if (s.else !== undefined) checkSteps(s.else, `${here}.else`, errors);
     }
+    if (s.op === 'save' && s.file !== undefined && !(typeof s.file === 'string' && FILE_NAME.test(s.file))) errors.push(`${here}.file: ${FILE_RULE}`);
     if (s.op === 'guard' && !('cond' in s)) errors.push(`${here}.cond: missing`);
     for (const key of ['value', 'by', 'where', 'cond', 'message']) if (key in s) checkExpr(s[key], `${here}.${key}`, errors);
   });

@@ -3,6 +3,7 @@
 
 import { build } from '../core/build.js';
 import '../core/pieces.js';
+import { pictureAllowed } from '../core/hosts.js';
 import { ProgramRuntime } from '../core/runtime.js';
 import { createServices } from '../core/services.js';
 import { compilePartial, compileTelos } from '../core/telos.js';
@@ -22,11 +23,17 @@ const say = (/** @type {string} */ text) => {
 // ── the running app ───────────────────────────────────────────────────────
 
 const connection = createConnection(sessionStorage, localStorage);
+/** Addresses the person wrote. A picture may load from one exactly as written, so nothing can be added to it. @type {Set<string>} */
+const given = new Set();
+const note = (/** @type {string} */ text, before = '') => {
+  for (const [address] of text.matchAll(/(?:https:\/\/|\/)[^\s"'<>]*[^\s"'<>.,;:!?)]/g)) if (!before.includes(address)) given.add(address);
+};
 const runtime = new ProgramRuntime({
   root: $('surface'),
   library: await LIBRARIES.html.load(),
   services: createServices(() => connection.model()),
   download: save,
+  pictures: (address) => given.has(address) || pictureAllowed(address),
   onError: say,
 });
 $('surface').dataset.library = 'html';
@@ -37,9 +44,13 @@ function compile(source) {
   return compiled.ok ? validateProgram(compiled.program) : compiled;
 }
 
+/** The source as it last was, to tell what the person adds to it. */
+let written = '';
+
 /** @param {string} source  empty when there is no app */
 function show(source) {
   if ($('source').value !== source) $('source').value = source;
+  written = source;
   $('errors').textContent = '';
   $('reset').hidden = $('download').hidden = !source;
   $('request-label').textContent = source ? 'What should change?' : 'What do you need?';
@@ -49,6 +60,8 @@ function show(source) {
 
 $('source').addEventListener('input', () => {
   const source = $('source').value;
+  note(source, written);
+  written = source;
   const result = compile(source);
   if (result.ok) {
     runtime.edit(result.program);
@@ -92,6 +105,7 @@ $('ask').addEventListener('submit', async (/** @type {Event} */ event) => {
   const model = connection.model();
   if (!model) return needModel();
   say('');
+  note(request);
   $('activity').replaceChildren();
   const current = runtime.program ? $('source').value : undefined;
   const mine = (run = new AbortController());
@@ -106,7 +120,7 @@ $('ask').addEventListener('submit', async (/** @type {Event} */ event) => {
       onSource: (source) => {
         line.textContent = `Writing (${source.trimEnd().split('\n').length} lines)`;
         if (current) return;
-        $('source').value = source;
+        $('source').value = written = source;
         const partial = compilePartial(source);
         if (partial && validateProgram(partial).ok) runtime.preview(/** @type {any} */ (partial));
       },

@@ -10,11 +10,15 @@
 
 import { SurfaceModel, SurfaceRenderer, diffSpecs } from './render/stream/index.js';
 import { resolvePath } from './expr.js';
+import { guard } from './guard.js';
+import { pictureAllowed } from './hosts.js';
 import { pointerGet, pointerSet } from './pointer.js';
 import { expand, parseHandler } from './template.js';
-import { applyDerived, runTool } from './tools.js';
+import { applyDerived, FILE_NAME, FILE_RULE, runTool } from './tools.js';
 
 /**
+ * `pictures` says which picture addresses may load; hosts.js has the list used without it.
+ *
  * @typedef {import('./tools.js').Program} Program
  * @typedef {import('./tools.js').Services} Services
  * @typedef {{ tool: string, kind: string, ok: boolean, message?: string, ms?: number }} LogEntry
@@ -23,6 +27,7 @@ import { applyDerived, runTool } from './tools.js';
  *   download?: (name: string, text: string) => void,
  *   root: HTMLElement,
  *   services: Services,
+ *   pictures?: (address: string) => boolean,
  *   onHandle?: (handler: string, value: unknown) => void,
  *   onState?: (state: Record<string, unknown>) => void,
  *   onLog?: (entry: LogEntry) => void,
@@ -51,11 +56,22 @@ export class ProgramRuntime {
     this.opened = undefined;
     /** @type {ReturnType<typeof setTimeout> | undefined} */
     this.opening = undefined;
+    /** Sites whose pictures were left out, so each is mentioned once. @type {Set<string>} */
+    this.refused = new Set();
   }
 
   /** The program's ui as it stands: roles, with every value filled in. */
   frame() {
-    return expand(/** @type {Program} */ (this.program).ui, { state: this.state });
+    const spec = expand(/** @type {Program} */ (this.program).ui, { state: this.state });
+    return guard(spec, this.options.pictures ?? ((address) => pictureAllowed(address)), (address) => this.refuse(address));
+  }
+
+  /** @param {string} address */
+  refuse(address) {
+    const from = /^(?:https?:)?[\\/]{2}([^\\/?#]+)/i.exec(address)?.[1] ?? 'this site';
+    if (this.refused.has(from)) return;
+    this.refused.add(from);
+    this.options.onError?.(`A picture from ${from} was left out: this app may not load pictures from there.`);
   }
 
   /** Draw the running app with another component library, keeping its state. @param {import('./library.js').Library} library */
@@ -86,6 +102,7 @@ export class ProgramRuntime {
     this.state = JSON.parse(JSON.stringify(program.state ?? {}));
     applyDerived(program, this.state);
     this.stop();
+    this.refused.clear();
     this.mount();
     this.options.onState?.(this.state);
     this.tick();
@@ -214,7 +231,10 @@ export class ProgramRuntime {
         const copied = globalThis.navigator?.clipboard?.writeText(text) ?? Promise.reject();
         copied.then(() => say('Copied'), () => say('Copying is blocked here')).then(() => this.commit());
       },
-      save: (/** @type {unknown} */ value, /** @type {string} */ file) => this.options.download?.(file, fileText(value, file)),
+      save: (/** @type {unknown} */ value, /** @type {string} */ file) => {
+        if (!FILE_NAME.test(file)) throw new Error(FILE_RULE);
+        this.options.download?.(file, fileText(value, file));
+      },
     };
   }
 
