@@ -1,8 +1,12 @@
 # Telos
 
-**Telos — a language for software written by AI, rendered by your design system, and executed under your control.**
+**Build front ends with AI, without running its code.**
 
-Instead of writing HTML or component code, the agent writes a short script that says what each part is for. Telos checks the script, draws it with your UI library as the lines arrive, and runs it.
+Telos is an open source language for AI-built screens that keeps you in control.
+
+AI can build a front end in seconds. The risky part is running code it wrote inside your product. With Telos, the model writes a short script that says what each part is for. Telos checks the script and runs it itself, so nothing the model writes runs as JavaScript, and an app can read only the web APIs on a list you control.
+
+Your component library draws the result. The model that writes the screens never sees that library's names or code, and the same script runs on a different library without being rewritten.
 
 Here is a complete script:
 
@@ -30,6 +34,24 @@ It draws three inputs and a total that stays up to date. The script never names 
 4. **Telos runs it.** State, formulas and actions work in the page. An action can also ask the model or call a web API.
 
 To change the UI, ask again: the agent gets the current script along with your request.
+
+## What keeps it safe
+
+A script is data. Telos reads it, checks it and runs it with its own code, so there is no JavaScript from the model to trust.
+
+- **No generated code runs.** A script can use only the marks, functions and actions Telos has. Text from a script or a model is drawn as text, never as HTML, and no component accepts markup.
+- **Web APIs come from a list.** An app can read only the addresses in [core/hosts.js](core/hosts.js). You change that list in code; a script can't.
+- **Pictures come from a list too.** A picture's address is also a request, so an app loads pictures only from the places in the same file. To decide another way, pass `pictures: (address) => boolean` to `ProgramRuntime`.
+- **Links open web pages, and saved files hold data.** A link can't run a script, and an app can save `.txt`, `.csv`, `.tsv`, `.json`, `.md` and `.ics` files only.
+
+These hold when the app runs, not only when its source is checked. [test/claims.test.ts](test/claims.test.ts) tries to break each one.
+
+What this doesn't cover:
+
+- **The model you connect.** An app can send it what someone typed, and can ask it things without a press. You pay for that.
+- **Links someone presses.** A link's address can include what they typed.
+- **What an app says.** A script can still be wrong, or ask for something it shouldn't.
+- **A library you add.** Telos checks what it hands over, and your components have to treat it as text.
 
 ## Try it
 
@@ -64,24 +86,6 @@ The plugin has two skills, for writing Telos and for mapping it to another compo
 ```
 
 On a Claude Code older than 2.1.275, run `/plugin marketplace add tmorrowdev/telos`, then `/plugin install telos@telos`.
-
-## What keeps it safe
-
-A script is data. Telos reads it, checks it and runs it with its own code, so there is no JavaScript from the model to trust.
-
-- **No generated code runs.** A script can use only the marks, functions and actions Telos has. Text from a script or a model is drawn as text, never as HTML, and no component accepts markup.
-- **Web APIs come from a list.** An app can read only the addresses in [core/hosts.js](core/hosts.js). You change that list in code; a script can't.
-- **Pictures come from a list too.** A picture's address is also a request, so an app loads pictures only from the places in the same file. To decide another way, pass `pictures: (address) => boolean` to `ProgramRuntime`.
-- **Links open web pages, and saved files hold data.** A link can't run a script, and an app can save `.txt`, `.csv`, `.tsv`, `.json`, `.md` and `.ics` files only.
-
-These hold when the app runs, not only when its source is checked. [test/claims.test.ts](test/claims.test.ts) tries to break each one.
-
-What this doesn't cover:
-
-- **The model you connect.** An app can send it what someone typed, and can ask it things without a press. You pay for that.
-- **Links someone presses.** A link's address can include what they typed.
-- **What an app says.** A script can still be wrong, or ask for something it shouldn't.
-- **A library you add.** Telos checks what it hands over, and your components have to treat it as text.
 
 ## The language
 

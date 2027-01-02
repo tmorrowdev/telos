@@ -1,6 +1,6 @@
 ---
 name: telos-write
-description: Write or change Telos (.telos) source, a language for AI-written software with no component names. Use when asked for a Telos app, tool, chart, page or site, or to edit or fix one.
+description: Write or change Telos (.telos) source, a language for front ends written by AI, where none of the source runs as JavaScript and no component is named. Use when asked for a Telos app, tool, chart, page or site, or to edit or fix one.
 ---
 
 # Write Telos

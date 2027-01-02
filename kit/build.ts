@@ -67,9 +67,9 @@ write(
   at('dist/site/llms.txt'),
   `# Telos
 
-> A language for software written by AI, rendered by your design system, and executed under your control.
+> Build front ends with AI, without running its code. An open source language for AI-built screens that keeps you in control.
 
-Marks say what each part is for, and fixed rules choose the component. The source is at https://github.com/tmorrowdev/telos.
+The model writes a short script. Telos checks it and runs it itself, so nothing the model writes runs as JavaScript. Marks say what each part is for, and your component library draws it. The source is at https://github.com/tmorrowdev/telos.
 
 - [Language reference](language.md): every mark, value, function and action
 - [Roles](roles.md): what a component library has to draw

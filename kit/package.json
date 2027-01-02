@@ -1,6 +1,6 @@
 {
   "name": "@telos/kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "license": "BSD-3-Clause",
   "description": "The Telos docs site, agent tools and skills, built from the compiler and prompt in this repo.",

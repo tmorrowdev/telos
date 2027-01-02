@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Telos docs</title>
-<meta name="description" content="Telos — a language for software written by AI, rendered by your design system, and executed under your control.">
+<meta name="description" content="Build front ends with AI, without running its code. Telos is an open source language for AI-built screens that keeps you in control.">
 <link rel="canonical" href="https://cre8-ui.dev/telos">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cre8-ui.dev/telos">
 <meta property="og:title" content="Telos">
-<meta property="og:description" content="A language for software written by AI, rendered by your design system, and executed under your control.">
+<meta property="og:description" content="Build front ends with AI, without running its code. An open source language for AI-built screens that keeps you in control.">
 <meta property="og:image" content="https://cre8-ui.dev/telos/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="One Telos source drawn as a to-do list by two component libraries">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Documentation site for Telos, a language for software written by AI, rendered by your design system, and executed under your control. Readers edit source in a live playground drawn by two component libraries at once, learn the marks, state, trust, page, connection and chart syntax, and get tools for coding agents. Stone, black and brick reference page; a language reference or developer docs.">
+<meta name="claude:search" content="Documentation site for Telos, a language for building front ends with AI without running the code it writes. Readers edit source in a live playground drawn by two component libraries at once, learn the marks, state, trust, page, connection and chart syntax, and get tools for coding agents. Stone, black and brick reference page; a language reference or developer docs.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f2eee8);--mut:light-dark(#57514a,#b3aba1);--pan:light-dark(#fff,#221f1c);--line:light-dark(#bfb9b0,#443e38);--hot:light-dark(#b8321a,#ff8064);--fill:#c8371e;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
@@ -40,10 +40,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:t
 @media(min-width:1100px){.play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"src a b"}}
 @media(max-width:620px){.play{grid-template-columns:minmax(0,1fr);grid-template-areas:"src" "a" "b"}.pane iframe{flex-basis:440px}}
 </style>
-<nav class="top" aria-label="Sections"><a href="#top">Telos</a><a href="#marks">Marks</a><a href="#scale">Scale</a><a href="#place">Place</a><a href="#behavior">Behavior</a><a href="#trust">Trust</a><a href="#pages">Pages</a><a href="#connections">Connections</a><a href="#charts">Charts</a><a href="#libraries">Libraries</a><a href="#agents">For agents</a><a href="https://github.com/tmorrowdev/telos">GitHub</a></nav>
+<nav class="top" aria-label="Sections"><a href="#top">Telos</a><a href="#safety">Safety</a><a href="#marks">Marks</a><a href="#scale">Scale</a><a href="#place">Place</a><a href="#behavior">Behavior</a><a href="#trust">Trust</a><a href="#pages">Pages</a><a href="#connections">Connections</a><a href="#charts">Charts</a><a href="#libraries">Libraries</a><a href="#agents">For agents</a><a href="https://github.com/tmorrowdev/telos">GitHub</a></nav>
 <header class="band" id="top"><div class="in">
-<h1>A language for software written by AI, rendered by your design system, and executed under your control.</h1>
-<p style="margin-top:16px;font-size:19px">Write what something is for, and fixed rules turn it into a part from your library. Nothing the model writes runs as JavaScript. Edit the source and both sides follow.</p>
+<h1>Build front ends with AI, without running its code.</h1>
+<p style="margin-top:16px;font-size:19px">The AI writes a short script, never JavaScript. Telos checks it and runs it itself, and your component library draws it. Edit the source and both sides follow.</p>
 <div class="play" id="play"><div class="src"><div class="bar"><label for="example">Example<select id="example"><option>To-do list</option></select></label><span id="about"></span></div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Telos source"></textarea><p id="problems" role="status">Loading</p></div>
 <div class="pane" style="grid-area:a"><div class="bar"><label for="lib-a">Drawn with<select id="lib-a"><option value="cre8">cre8</option><option value="html">Plain HTML</option></select></label></div><iframe id="pane-a" title="First preview"></iframe></div>
 <div class="pane" style="grid-area:b"><div class="bar"><label for="lib-b">Drawn with<select id="lib-b"><option value="html">Plain HTML</option><option value="cre8">cre8</option></select></label></div><iframe id="pane-b" title="Second preview"></iframe></div></div>
@@ -51,6 +51,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:t
 </div></header>
 
 <style>.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 32px}.marks div{border-top:3px solid var(--ink);padding:14px 0 24px}.big{display:block;font-weight:600;font-size:38px;line-height:1.2;color:var(--hot)}.marks p{margin:4px 0 0}</style>
+<section class="band dark" id="safety"><div class="in"><h2>The AI’s script is data, not code</h2><p>AI can build a front end in seconds. The risky part is running code it wrote inside your product.</p>
+<div class="trust"><div><h3>No generated code runs</h3><p>A script can use only the marks, functions and actions Telos has. Its text is drawn as text, never as HTML.</p></div><div><h3>You hold the list</h3><p>An app reads web APIs and loads pictures only from the places in <code>core/hosts.js</code>. A script can’t add to it.</p></div><div><h3>Your library stays yours</h3><p>The model that writes a screen never sees your component names or code. It says what each part is for.</p></div></div>
+<p style="margin-top:22px">An app can still send what someone typed to the model you connect. The <a href="https://github.com/tmorrowdev/telos#what-keeps-it-safe">README</a> lists what is covered and what isn’t.</p></div></section>
+
 <section class="band" id="marks" style="background:var(--pan)"><div class="in"><h2>The mark says what you intend</h2><p>Start with an intent. The rest of the line says what it applies to.</p>
 <div class="marks">
 <div><code class="big">#</code><h3>Show</h3><p>Text, a number, a table, a chart</p></div><div><code class="big">?</code><h3>Ask</h3><p>Something the person fills in or picks</p></div><div><code class="big">!</code><h3>Act</h3><p>Something the person can do</p></div><div><code class="big">*</code><h3>Many</h3><p>Repeat over a list</p></div><div><code class="big">[ ]</code><h3>Surface</h3><p>A card or panel that holds things</p></div><div><code class="big">( )</code><h3>Stack</h3><p>A group with no surface of its own</p></div><div><code class="big">-&gt;</code><h3>When</h3><p>Show or do this only if something is true</p></div><div><code class="big">&lt;~</code><h3>Wait for</h3><p>A value from a web API or a model</p></div><div><code class="big">&amp;</code><h3>Connect</h3><p>Things tied to other things</p></div><div><code class="big">^</code><h3>Why</h3><p>A reason, a confidence or a source</p></div><div><code class="big">@</code><h3>Picture</h3><p>Described in words, or an address</p></div><div><code class="big">===</code><h3>Section</h3><p>A full-width stretch of page</p></div></div></div></section>
