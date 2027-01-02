@@ -21,6 +21,9 @@ import { parsePointer, pointerGet, pointerRemove, pointerSet } from './pointer.j
 export const TOOL_KINDS = ['state', 'llm', 'http'];
 export const STEP_OPS = ['set', 'append', 'prepend', 'remove', 'removeWhere', 'toggle', 'increment', 'merge', 'call', 'if', 'guard', 'undo', 'say', 'copy', 'save'];
 const MAX_CALL_DEPTH = 6;
+/** Files an app may save: ones that hold data. A page or a script would run when opened. */
+export const FILE_NAME = /^[^\\/:*?"<>|.\p{Cc}][^\\/:*?"<>|\p{Cc}]{0,99}\.(txt|csv|tsv|json|md|ics)$/iu;
+export const FILE_RULE = 'a saved file is named like "tasks.csv" and ends in .txt, .csv, .tsv, .json, .md or .ics';
 
 /**
  * @typedef {import('./expr.js').Scope} Scope

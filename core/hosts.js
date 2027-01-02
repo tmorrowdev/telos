@@ -26,3 +26,27 @@ export function httpHostAllowed(url) {
     return false;
   }
 }
+
+/**
+ * Where a picture or logo an app names may load from. Each entry starts an
+ * address: a folder of this site, or "https://images.example.com/". An address
+ * is a request, and one built from what a person typed would carry it along, so
+ * anything else is left out. Like HTTP_HOSTS, only a code change adds to it.
+ */
+export const PICTURE_PLACES = Object.freeze(['/pictures/']);
+
+/** Whether a picture's text is where it is, rather than what it shows. @param {string | undefined} text */
+export const isAddress = (text) => /^(https:\/\/|\/)/.test(text ?? '');
+
+/** @param {string} address @param {readonly string[]} [places] @param {string} [page]  the address of this page */
+export function pictureAllowed(address, places = PICTURE_PLACES, page = globalThis.location?.href ?? 'https://this.invalid/') {
+  try {
+    const url = new URL(address, page);
+    return !url.username && !url.password && places.some((place) => {
+      const start = new URL(place, page);
+      return url.origin === start.origin && url.origin !== 'null' && url.pathname.startsWith(start.pathname);
+    });
+  } catch {
+    return false;
+  }
+}

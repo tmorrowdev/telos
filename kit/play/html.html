@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser holds the app to the same list as core/hosts.js. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.frankfurter.dev https://en.wikipedia.org https://openlibrary.org https://api.dictionaryapi.dev https://hacker-news.firebaseio.com; base-uri 'none'; form-action 'none'" />
     <title>Telos app</title>
     <link rel="icon" href="data:," />
     <style>* { box-sizing: border-box } body { margin: 0 } .surface { min-height: 100vh; padding: 20px; background: var(--telos-color-bg-default); color: var(--telos-color-content-default); font-family: var(--telos-font-family-base) } .surface:has(> telos-page) { padding: 0 }</style>

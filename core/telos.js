@@ -16,6 +16,7 @@
 
 import { FUNCTIONS, FUNCTION_NAMES } from './expr.js';
 import { TelosError, closeOpen, parse } from './telos-parse.js';
+import { FILE_NAME, FILE_RULE } from './tools.js';
 
 /** @typedef {import('./telos-parse.js').Ast} Ast */
 /** @typedef {{ t: 'text'|'number'|'bool'|'date'|'any'|'list'|'obj', of?: Type, f?: Record<string, Type> }} Type */
@@ -488,6 +489,7 @@ class Compiler {
         return s.steps;
       case 'tell':
         if (s.op !== 'save') this.speaks = true;
+        if (s.file && !FILE_NAME.test(this.plain(s.file))) this.fail(FILE_RULE, s.file);
         return [{ op: s.op, value: s.op === 'save' ? this.expr(s.value, env) : this.shown(s.value, env), ...(s.op === 'save' ? { file: s.file ? this.plain(s.file) : 'download.txt' } : {}) }];
       case 'run':
         if (s.name === 'undo' && !this.actions.has('undo')) return [{ op: 'undo' }];
